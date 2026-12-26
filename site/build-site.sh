@@ -22,7 +22,7 @@ SERVE=${WASMDROID_IMAGE_DIR:?a folder with android.erofs and android.id}
 SITE=${SITE_DIR:-$R/site/dist} # env override: where the site is assembled
 TEST_KEY=1x00000000000000000000AA
 TURNSTILE_KEY=${TURNSTILE_KEY:-$TEST_KEY} # env override: the real site key for a deploy build (public)
-DISTRO_URL=${DISTRO_URL:-/files/distros/android.erofs} # env override: the image's URL as the page loads it (KW_ANDROID_DISTRO_URL). Same-origin by default: on Vercel, vercel.json rewrites this path to the wasmdroid release asset; a cross-origin URL would need CORS + Cross-Origin-Resource-Policy from its host.
+DISTRO_URL=${DISTRO_URL:-/files/distros/android.erofs} # env override: the image's URL as the page loads it (KW_ANDROID_DISTRO_URL). Same-origin by default: on Vercel, vercel.json rewrites this path to api/distro.mjs, which proxies the wasmdroid release asset with Range forwarding (a plain external rewrite does not reliably forward Range to github.com's redirecting asset store, and a direct cross-origin URL would need CORS + Cross-Origin-Resource-Policy from its host).
 TURNSTILE_TEST=; [ "$TURNSTILE_KEY" != "$TEST_KEY" ] || TURNSTILE_TEST=1
 KERNEL_SHA=${WASMDROID_ANDROID_KERNEL_SHA256:-$(tr -d '[:space:]' <"$R/site/android-kernel.sha256")} # env override or the file
 PREV_SITE=${PREV_SITE:-} # env override: the previous deploy folder, whose kept releases the site keeps
