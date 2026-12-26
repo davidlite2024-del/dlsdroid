@@ -323,20 +323,15 @@ node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0
 [ "$node_major" -ge 24 ] 2>/dev/null || warn "node $(node -v) is older than unkernel's engines (>=24); Vercel selects Node from .nvmrc - set the project's Node.js version to 24"
 # A stale global pnpm must never be picked up: Vercel's image finds /pnpm6/node_modules/.bin/pnpm
 # (6.35.1) first, and that crashes on Node 24 (ERR_PNPM_META_FETCH_FAIL ... URLSearchParams).
-# Install a fresh pnpm 10 into /tmp/pnpm10 and put it first on PATH, so `command -v pnpm` inside
-# site/build-site.sh resolves there; a pnpm 10 already sitting in the prefix is reused as it is.
-PNPM_PREFIX=${WASMDROID_PNPM_PREFIX:-/tmp/pnpm10}
-if [ -x "$PNPM_PREFIX/bin/pnpm" ] && [ "$("$PNPM_PREFIX/bin/pnpm" --version 2>/dev/null | cut -d. -f1)" = "10" ]; then
-	log "reusing pnpm $("$PNPM_PREFIX/bin/pnpm" --version) at $PNPM_PREFIX/bin/pnpm"
-else
-	log "installing pnpm@10 into $PNPM_PREFIX"
-	npm install -g --prefix "$PNPM_PREFIX" pnpm@10 || die "cannot install pnpm@10 into $PNPM_PREFIX"
-fi
-export PATH="$PNPM_PREFIX/bin:$PATH"
+# Always install a fresh pnpm 10 into /tmp/pnpm10 and put it first on PATH, so `command -v pnpm`
+# inside site/build-site.sh resolves there and never to /pnpm6.
+log "installing pnpm@10 into /tmp/pnpm10 (a preinstalled pnpm such as /pnpm6 6.35.1 is not used)"
+npm install -g pnpm@10 --prefix /tmp/pnpm10 || die "cannot install pnpm@10 into /tmp/pnpm10"
+export PATH="/tmp/pnpm10/bin:$PATH"
 hash -r 2>/dev/null || true
-have pnpm || die "pnpm is unavailable after installing pnpm@10 into $PNPM_PREFIX"
+have pnpm || die "pnpm is unavailable after installing pnpm@10 into /tmp/pnpm10"
 PNPM_MAJOR=$(pnpm --version 2>/dev/null | cut -d. -f1)
-[ "$PNPM_MAJOR" = "10" ] || die "pnpm on PATH is $(pnpm --version 2>/dev/null) at $(command -v pnpm); expected the fresh pnpm 10 in $PNPM_PREFIX/bin"
+[ "$PNPM_MAJOR" = "10" ] || die "pnpm on PATH is $(pnpm --version 2>/dev/null) at $(command -v pnpm); expected the fresh pnpm 10 in /tmp/pnpm10/bin"
 log "pnpm $(pnpm --version) at $(command -v pnpm)"
 (cd "$T" && pnpm install --frozen-lockfile) || (cd "$T" && pnpm install --no-frozen-lockfile)
 
