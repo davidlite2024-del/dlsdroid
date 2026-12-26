@@ -7,12 +7,16 @@
 			"destination": "/api/distro"
 		},
 		{
+			"source": "/files/:path*",
+			"destination": "https://wasmdroid.dev/files/:path*"
+		},
+		{
 			"source": "/session",
 			"destination": "/api/session"
 		},
 		{
-			"source": "/lineage/v12/:path*",
-			"destination": "https://wasmdroid.dev/lineage/v12/:path*"
+			"source": "/lineage/:path*",
+			"destination": "https://wasmdroid.dev/lineage/:path*"
 		}
 	],
 	"headers": [

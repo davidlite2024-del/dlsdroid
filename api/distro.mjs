@@ -17,12 +17,16 @@ const DISTRO_URL =
 const UPSTREAMS = {
 	githubAsset: DISTRO_URL,
 	wasmdroidDev: "https://wasmdroid.dev/files/distros/android.erofs",
+	wasmdroidDevSha16: "https://wasmdroid.dev/files/distros/android-25b3694716302df8.erofs",
 };
+// The wasmdroid.dev probes wear a browser UA: its edge answers a bare datacenter client with 403, and a
+// rewrite-proxied browser request would carry one - the probe should tell the two apart.
+const PROBE_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 
 export const config = { maxDuration: 60 };
 
 const headOf = async (url) => {
-	const r = await fetch(url, { method: "HEAD", redirect: "follow" });
+	const r = await fetch(url, { method: "HEAD", redirect: "follow", headers: { "user-agent": PROBE_UA } });
 	return {
 		status: r.status,
 		contentLength: r.headers.get("content-length"),
@@ -33,7 +37,7 @@ const headOf = async (url) => {
 };
 
 const rangeOf = async (url) => {
-	const r = await fetch(url, { headers: { range: "bytes=0-255" }, redirect: "follow" });
+	const r = await fetch(url, { headers: { range: "bytes=0-255", "user-agent": PROBE_UA }, redirect: "follow" });
 	const buf = new Uint8Array(await r.arrayBuffer());
 	return {
 		status: r.status,
