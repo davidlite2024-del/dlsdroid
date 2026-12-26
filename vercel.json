@@ -4,7 +4,7 @@
 	"rewrites": [
 		{
 			"source": "/files/distros/android.erofs",
-			"destination": "https://github.com/Aditya1404Sal/wasmdroid/releases/download/v0.0.1/android-25b3694716302df8.erofs"
+			"destination": "/api/distro"
 		},
 		{
 			"source": "/session",
@@ -22,7 +22,7 @@
 		{
 			"source": "/files/distros/(.*)",
 			"headers": [
-				{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+				{ "key": "Cache-Control", "value": "no-store" }
 			]
 		}
 	]
