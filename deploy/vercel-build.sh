@@ -166,8 +166,8 @@ if [ -f "$PATCH" ]; then
 	log "applied patches/unkernel-webadb-ui.patch onto unkernel $(git -C "$T" rev-parse --short HEAD)"
 fi
 
-# The saved-phone sets (/lineage/v12/**: sets.json, the per-look manifests and the full/data/diff files)
-# are not copied into this build: vercel.json rewrites /lineage/v12/:path* to the upstream wasmdroid
+# The saved-phone sets (/lineage/**: sets.json, the per-look manifests and the full/data/diff files)
+# are not copied into this build: vercel.json rewrites /lineage/:path* to the upstream wasmdroid
 # site (https://wasmdroid.dev), which serves the same tree this page was built for. A fresh build
 # otherwise ships no /lineage at all (assemble-site logs "0 set files at /lineage/") and every
 # restore 404s at /lineage/v12/<ver>/<res>/set.json before falling back to a fresh boot.
