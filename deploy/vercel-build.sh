@@ -353,8 +353,10 @@ log "KW_KERNEL=$KW_KERNEL KW_DISTROS=$KW_DISTROS KW_GL=$KW_GL"
 log "RELAY_BIN_DIR=$RELAY_BIN_DIR"
 # site/build-site.sh passes KW_BASE, KW_ANDROID_KERNEL_URL and KW_ANDROID_DISTRO_URL to the vite build
 # itself, so android-release.json is written when its inputs are whole. The image is never copied into
-# site/dist (the build only reads its hashes); the page loads it later from DISTRO_URL - on Vercel, host
-# android.erofs (~1 GB) on a CDN/R2 and preset DISTRO_URL to its URL.
+# site/dist (the build only reads its hashes); the page loads it later from DISTRO_URL. The default is the
+# same-origin /files/distros/android.erofs, which vercel.json rewrites to the wasmdroid release asset
+# (github.com/Aditya1404Sal/wasmdroid v0.0.1): a direct cross-origin URL would need CORS and
+# Cross-Origin-Resource-Policy from github.com's redirect to its asset store, which it does not send.
 export DISTRO_URL=${DISTRO_URL:-/files/distros/android.erofs}
 log "DISTRO_URL=$DISTRO_URL (the android page's KW_ANDROID_DISTRO_URL; KW_BASE and KW_ANDROID_KERNEL_URL are set by site/build-site.sh)"
 # Fail here, loudly, instead of downstream: with an input missing (or KW_GL off) androidSource() returns
