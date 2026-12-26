@@ -18,7 +18,9 @@
 #      downloaded, and nothing but the Android page's files reaches site/dist;
 #   5. the relay programs + SHA256SUMS from the newest relay-* wasmdroid release, checked against the pins
 #      in relay/relay.sh (a mismatch falls back to relay/build.sh when Go is available);
-#   6. pnpm install in unkernel/ (build-site.sh runs pnpm build:web there), then exec site/build-site.sh.
+#   6. a fresh pnpm 10 in /tmp/pnpm10 at the front of PATH (a preinstalled pnpm - Vercel's image ships the
+#      ancient /pnpm6 6.35.1, which crashes on Node 24 - is never trusted), pnpm install in unkernel/
+#      (build-site.sh runs pnpm build:web there), then exec site/build-site.sh.
 # Downloads land in ${WASMDROID_ARTIFACTS_DIR:-/tmp/wasmdroid-artifacts} and are reused when already present
 # with the right SHA-256. Every artifact can instead be preset with the variable build-site.sh reads
 # (WASMDROID_ANDROID_KERNEL, WASMDROID_IMAGE_DIR, KW_KERNEL, KW_DISTROS, KW_GL, RELAY_BIN_DIR); a preset
@@ -319,21 +321,23 @@ fi
 # --- 6. pnpm (build-site.sh runs pnpm build:web in unkernel/) -----------------------------------------
 node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
 [ "$node_major" -ge 24 ] 2>/dev/null || warn "node $(node -v) is older than unkernel's engines (>=24); Vercel selects Node from .nvmrc - set the project's Node.js version to 24"
-if ! have pnpm; then
-	if have corepack; then
-		COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable >/dev/null 2>&1 || true
-		hash -r 2>/dev/null || true
-	fi
+# A stale global pnpm must never be picked up: Vercel's image finds /pnpm6/node_modules/.bin/pnpm
+# (6.35.1) first, and that crashes on Node 24 (ERR_PNPM_META_FETCH_FAIL ... URLSearchParams).
+# Install a fresh pnpm 10 into /tmp/pnpm10 and put it first on PATH, so `command -v pnpm` inside
+# site/build-site.sh resolves there; a pnpm 10 already sitting in the prefix is reused as it is.
+PNPM_PREFIX=${WASMDROID_PNPM_PREFIX:-/tmp/pnpm10}
+if [ -x "$PNPM_PREFIX/bin/pnpm" ] && [ "$("$PNPM_PREFIX/bin/pnpm" --version 2>/dev/null | cut -d. -f1)" = "10" ]; then
+	log "reusing pnpm $("$PNPM_PREFIX/bin/pnpm" --version) at $PNPM_PREFIX/bin/pnpm"
+else
+	log "installing pnpm@10 into $PNPM_PREFIX"
+	npm install -g --prefix "$PNPM_PREFIX" pnpm@10 || die "cannot install pnpm@10 into $PNPM_PREFIX"
 fi
-if ! have pnpm; then
-	PNPM_VER=$(grep -oE 'pnpm@[0-9]+\.[0-9]+\.[0-9]+' "$T/package.json" | head -n 1 | cut -d@ -f2 || true)
-	PNPM_VER=${PNPM_VER:-12.14.0}
-	log "installing pnpm@$PNPM_VER into $ART/tools"
-	npm install -g --prefix "$ART/tools" "pnpm@$PNPM_VER" || die "cannot install pnpm"
-	export PATH="$ART/tools/bin:$PATH"
-fi
-have pnpm || die "pnpm is unavailable (corepack and npm could not provide it)"
-log "pnpm $(pnpm -v) at $(command -v pnpm)"
+export PATH="$PNPM_PREFIX/bin:$PATH"
+hash -r 2>/dev/null || true
+have pnpm || die "pnpm is unavailable after installing pnpm@10 into $PNPM_PREFIX"
+PNPM_MAJOR=$(pnpm --version 2>/dev/null | cut -d. -f1)
+[ "$PNPM_MAJOR" = "10" ] || die "pnpm on PATH is $(pnpm --version 2>/dev/null) at $(command -v pnpm); expected the fresh pnpm 10 in $PNPM_PREFIX/bin"
+log "pnpm $(pnpm --version) at $(command -v pnpm)"
 (cd "$T" && pnpm install --frozen-lockfile) || (cd "$T" && pnpm install --no-frozen-lockfile)
 
 # --- hand over ---------------------------------------------------------------------------------------
