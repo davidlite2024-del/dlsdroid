@@ -198,7 +198,17 @@ DLS Droid is a static site: build `site/dist` once, then host that folder. The p
 ### 1. Build the static site
 
 `site/build-site.sh` builds the page from `./unkernel` and assembles `site/dist` (the release folder `/<id>/`,
-`/index.html`, `/releases.json`, `_headers`). It takes its inputs from the environment (full outline in
+`/index.html`, `/releases.json`, `_headers`). On Vercel you do not set its inputs by hand: the committed
+`vercel.json` runs [`deploy/vercel-build.sh`](deploy/vercel-build.sh), which initializes the `unkernel`
+submodule, downloads the release artifacts into `/tmp/wasmdroid-artifacts` (the Android kernel out of
+`wasmdroid-page.zip`, checked against `site/android-kernel.sha256`; the base kernel, GL renderer and smallest
+distro image of the unkernel release; the relay programs of the newest `relay-*` release, checked against
+`relay/relay.sh`'s pins; and `android.erofs`), exports the variables below and calls `site/build-site.sh`.
+Any variable preset in the project environment is used as it is instead of being downloaded.
+`WASMDROID_RELEASE_TAG`, `WASMDROID_UNKERNEL_RELEASE_TAG` and `WASMDROID_RELAY_RELEASE` pick other releases.
+The one large download is `android.erofs` (about 1 GB): the build embeds its SHA-256 and per-piece hashes, so
+no index substitutes for it — but the phone snapshot sets (several GB) are never downloaded, and presetting
+`WASMDROID_IMAGE_DIR` skips the image too. Where a manual build sets the inputs itself (full outline in
 [CONTRIBUTING.md](CONTRIBUTING.md#build-and-deploy-outline)):
 
 | Variable | Names |
@@ -209,15 +219,21 @@ DLS Droid is a static site: build `site/dist` once, then host that folder. The p
 | `RELAY_BIN_DIR` | the relay programs and their `SHA256SUMS` (`relay/build.sh OUT`) |
 | `KW_WISP` (optional) | the Wisp server the phone's internet uses |
 | `PREV_SITE` (optional) | the previous deploy folder, whose kept releases the site keeps |
+| `DISTRO_URL` (optional) | where the deployment serves `android.erofs` (default `/files/distros/android.erofs`) |
 
+The built page loads the system image from `DISTRO_URL` with Range requests, and that file is not in
+`site/dist` (far over any static host's per-file limit): host the same `android.erofs` on a CDN or object
+store with Range and CORS enabled and set `DISTRO_URL` to its URL (on the Workers deployment the Worker
+serves the default path itself).
 ### 2. Create the Vercel project
 
 | Setting | Value |
 | --- | --- |
 | Root Directory | the repository root — so the committed `vercel.json` is read |
-| Output Directory | `site/dist` |
+| Output Directory | `site/dist` (already in `vercel.json`) |
 | Framework Preset | Other |
-| Build Command | empty when `site/dist` is built beforehand, or the `site/build-site.sh` invocation with the variables above as project environment variables |
+| Build Command | `bash deploy/vercel-build.sh` (already in `vercel.json`) |
+| Node.js Version | 24 (the committed `.nvmrc`; unkernel's engines ask for >= 24) |
 
 Equivalently, deploy the built folder directly:
 
