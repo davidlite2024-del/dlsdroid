@@ -1,0 +1,3397 @@
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 9cc61565..f0f6defe 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -177,6 +177,13 @@ importers:
+         version: 7.0.2
+ 
+   web:
++    dependencies:
++      '@yume-chan/adb':
++        specifier: ^2.6.4
++        version: 2.6.4
++      '@yume-chan/adb-daemon-webusb':
++        specifier: ^2.3.2
++        version: 2.3.2
+     devDependencies:
+       '@fontsource-variable/geist':
+         specifier: 5.3.0
+@@ -582,6 +589,9 @@ packages:
+   '@types/react@19.3.0':
+     resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
+ 
++  '@types/w3c-web-usb@1.0.14':
++    resolution: {integrity: sha512-Qu3Nn6JFuF4+sHKYl+IcX9vYiI40ogleXzFFSxoE1W94rG98o/kXs8uJ0QSfFzuwBCZWlGfUGpPkgwuuX4PchA==}
++
+   '@typescript/typescript-aix-ppc64@7.0.2':
+     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+     engines: {node: '>=16.20.0'}
+@@ -793,6 +803,27 @@ packages:
+   '@yuku-toolchain/types@0.19.0':
+     resolution: {integrity: sha512-tFkNbsP4WXX9UMUC5syJGdK9dPMLK0PPaIuXCcCYH75sZ8MrebfBZ2XvCILRTw8AgLivSSCfDa4R67iYBDa4Kg==}
+ 
++  '@yume-chan/adb-daemon-webusb@2.3.2':
++    resolution: {integrity: sha512-5ANaqsRJWFc5kKMnGALjYCrSXo5eC4u51dvYppvuBCLVjv12n7he2TPy5yEZ3XtlToRFS0kWCQC0XS8M60lRSA==}
++
++  '@yume-chan/adb@2.6.4':
++    resolution: {integrity: sha512-aaN21ZOLjWW1nC09C21f0yQkCqxkuMWMqheryGEbmGLPhuzIyOhTurJK8cXh5ZnQ+ptdKBexqvoG6zYoul9XPA==}
++
++  '@yume-chan/async@4.2.2':
++    resolution: {integrity: sha512-sF4nd/GZKgLVhACPHW2KY6JBiFXVVLZtCy+P42XTM5LPBy57+hj4+jumdEUr46f+MUOQhe8eyiuB1P6QOew/xQ==}
++
++  '@yume-chan/event@2.0.0':
++    resolution: {integrity: sha512-z56MDOcX1QlgLUCuA6th3r10negVb7A3gzY//TwSC9ZOvzuRlrAqXcxZf1T3hHfNMk/NFO9RIgQgegXYSfaqLw==}
++
++  '@yume-chan/no-data-view@2.0.0':
++    resolution: {integrity: sha512-0GRJrrt6wtZlbiE92jocHOnaAvjQ+Y7xwwhwOPqLkwf90Kj1JIHJ5Zh4wJVQSQIkzfRSOpM+jeEQdC2K15snlA==}
++
++  '@yume-chan/stream-extra@2.6.1':
++    resolution: {integrity: sha512-GQ+Q0SQf9p6Fl7ZK0UO5vHVGBJgkTJm/WXKurUMpjHQV4VUpjZ2hrQ744aCfT7WwSol7Bz/uEiXWmk240Hr/hg==}
++
++  '@yume-chan/struct@2.3.2':
++    resolution: {integrity: sha512-afoCnSKV+5HRK7e4innVd9YTYDyNWdjA1CVQa1j8rWYnmr7HGZfdkHMQr+AESLk6GxWFMzOIPQIG6nYOTGMFIw==}
++
+   c12@4.0.0-rc.2:
+     resolution: {integrity: sha512-Qfc/XXsG5yyQZRm2asHeemRRbK5zmo3D+enxiNrJZs6i6zbl9CMj7Wr0lvYGq84txPNAsUKJfe3ea2Rva8h/eA==}
+     peerDependencies:
+@@ -841,6 +872,7 @@ packages:
+   dts-resolver@3.0.0:
+     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
+     engines: {node: ^22.18.0 || >=24.0.0}
++    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
+     peerDependencies:
+       oxc-resolver: '>=11.0.0'
+     peerDependenciesMeta:
+@@ -1406,6 +1438,8 @@ snapshots:
+     dependencies:
+       csstype: 3.2.3
+ 
++  '@types/w3c-web-usb@1.0.14': {}
++
+   '@typescript/typescript-aix-ppc64@7.0.2':
+     optional: true
+ 
+@@ -1515,6 +1549,40 @@ snapshots:
+ 
+   '@yuku-toolchain/types@0.19.0': {}
+ 
++  '@yume-chan/adb-daemon-webusb@2.3.2':
++    dependencies:
++      '@types/w3c-web-usb': 1.0.14
++      '@yume-chan/adb': 2.6.4
++      '@yume-chan/event': 2.0.0
++      '@yume-chan/stream-extra': 2.6.1
++      '@yume-chan/struct': 2.3.2
++
++  '@yume-chan/adb@2.6.4':
++    dependencies:
++      '@yume-chan/async': 4.2.2
++      '@yume-chan/event': 2.0.0
++      '@yume-chan/no-data-view': 2.0.0
++      '@yume-chan/stream-extra': 2.6.1
++      '@yume-chan/struct': 2.3.2
++
++  '@yume-chan/async@4.2.2': {}
++
++  '@yume-chan/event@2.0.0':
++    dependencies:
++      '@yume-chan/async': 4.2.2
++
++  '@yume-chan/no-data-view@2.0.0': {}
++
++  '@yume-chan/stream-extra@2.6.1':
++    dependencies:
++      '@yume-chan/async': 4.2.2
++      '@yume-chan/struct': 2.3.2
++
++  '@yume-chan/struct@2.3.2':
++    dependencies:
++      '@yume-chan/async': 4.2.2
++      '@yume-chan/no-data-view': 2.0.0
++
+   c12@4.0.0-rc.2(jiti@2.7.0):
+     dependencies:
+       confbox: 0.3.2
+diff --git a/web/android.html b/web/android.html
+index 274ebf77..a7669618 100644
+--- a/web/android.html
++++ b/web/android.html
+@@ -80,9 +80,11 @@
+ 		<meta name="color-scheme" content="dark" />
+ 		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+ 		<meta name="robots" content="noindex" />
+-		<title>wasmdroid</title>
+-		<meta name="description" content="Android, running entirely in your browser: a real Android phone (LineageOS) in this tab, on a Linux kernel compiled to WebAssembly. Built on unkernel." />
++		<title>DLS Droid</title>
++		<meta name="description" content="Android, running entirely in your browser: a real Android phone (LineageOS) in this tab, on a Linux kernel compiled to WebAssembly. DLS Droid, built on wasmdroid." />
+ 		<link rel="icon" type="image/svg+xml" href="/src/assets/wasmdroid-mascot.svg" />
++		<link rel="manifest" href="manifest.webmanifest" />
++		<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+ 		<link rel="stylesheet" href="/src/style.css" />
+ 		<style>
+ 			/* #root's own content until React draws the page: a line, or why the page did not load (a card). */
+diff --git a/web/package.json b/web/package.json
+index 4a38d4da..ec444087 100644
+--- a/web/package.json
++++ b/web/package.json
+@@ -26,5 +26,9 @@
+     "typescript": "^7.0.2",
+     "vite": "^8.3.8",
+     "wland": "0.1.0-261205-78e4556"
++  },
++  "dependencies": {
++    "@yume-chan/adb": "^2.6.4",
++    "@yume-chan/adb-daemon-webusb": "^2.3.2"
+   }
+ }
+diff --git a/web/public/dls-sw.js b/web/public/dls-sw.js
+new file mode 100644
+index 00000000..82c9f7c4
+--- /dev/null
++++ b/web/public/dls-sw.js
+@@ -0,0 +1,33 @@
++// DLS Droid's service worker (registered by src/android-main.tsx at this folder's scope; the build keeps it
++// beside the page it names). It caches only this build's hashed assets — the rule src/dls-pwa.ts's
++// isPwaCacheable states, mirrored here: /<release>/assets/<file>.<ext> — and passes everything else (the page,
++// versions.json, images, the kernel) straight to the network, so a new build is never served stale and a boot
++// never reads a cached image slice. Bump CACHE when the rule itself changes.
++const CACHE = "dls-assets-v1";
++const CACHEABLE = /^\/[^/]+\/assets\/[^/]+\.(?:js|mjs|css|woff2?|svg|png|ico)$/;
++
++self.addEventListener("install", () => {
++	self.skipWaiting();
++});
++
++self.addEventListener("activate", (e) => {
++	e.waitUntil((async () => {
++		for (const key of await caches.keys()) {
++			if (key !== CACHE) await caches.delete(key);
++		}
++		await self.clients.claim();
++	})());
++});
++
++self.addEventListener("fetch", (e) => {
++	const url = new URL(e.request.url);
++	if (e.request.method !== "GET" || url.origin !== self.location.origin || !CACHEABLE.test(url.pathname)) return;
++	e.respondWith((async () => {
++		const cache = await caches.open(CACHE);
++		const hit = await cache.match(e.request);
++		if (hit) return hit;
++		const res = await fetch(e.request);
++		if (res.ok) await cache.put(e.request, res.clone());
++		return res;
++	})());
++});
+diff --git a/web/public/manifest.webmanifest b/web/public/manifest.webmanifest
+index b287d580..08d7a06e 100644
+--- a/web/public/manifest.webmanifest
++++ b/web/public/manifest.webmanifest
+@@ -1,19 +1,19 @@
+ {
+-	"id": "/",
+-	"name": "unkernel",
+-	"short_name": "unkernel",
+-	"description": "A real Linux kernel, compiled to WebAssembly, running Alpine Linux in the browser.",
+-	"start_url": "/",
+-	"scope": "/",
++	"id": ".",
++	"name": "DLS Droid",
++	"short_name": "DLS Droid",
++	"description": "Android, running entirely in your browser: a real Android phone (LineageOS) in this tab, on a Linux kernel compiled to WebAssembly.",
++	"start_url": ".",
++	"scope": ".",
+ 	"display": "standalone",
+ 	"orientation": "any",
+ 	"background_color": "#000000",
+ 	"theme_color": "#000000",
+-	"categories": ["developer", "utilities"],
++	"categories": ["utilities"],
+ 	"icons": [
+-		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+-		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+-		{ "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+-		{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
++		{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
++		{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
++		{ "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
++		{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+ 	]
+ }
+diff --git a/web/src/android-main.tsx b/web/src/android-main.tsx
+index c5549f05..2b9ed7cf 100644
+--- a/web/src/android-main.tsx
++++ b/web/src/android-main.tsx
+@@ -26,3 +26,9 @@ const early = (e: Event) => {
+ 	uiError("The page did not load", `${e.message || "a script failed"}; reload the page`);
+ };
+ addEventListener("error", early, true);
++
++// The PWA worker (public/dls-sw.js, kept beside this page by the site build): caches only this build's hashed
++// assets, so a repeat visit opens offline-ready while the page and its images always come from the network.
++if ("serviceWorker" in navigator) {
++	navigator.serviceWorker.register(new URL("dls-sw.js", location.href).href).catch(() => {});
++}
+diff --git a/web/src/android-manifest.ts b/web/src/android-manifest.ts
+index e995e170..8c3eb994 100644
+--- a/web/src/android-manifest.ts
++++ b/web/src/android-manifest.ts
+@@ -200,9 +200,10 @@ const TOTAL_MAX = 4 * 1024 ** 3;
+ export const PHONE_KINDS: Readonly<Record<Variant, number>> = { full: RELEASE_MEMORY_MIB, lite: RELEASE_LITE_MEMORY_MIB };
+ /** A save's kind: its variant, else full. */
+ export const variantOf = (m: { variant?: Variant }): Variant => m.variant ?? "full";
+-/** The memory of a machine in MiB: a restore's is its snapshot's, a fresh boot's its kind's (PHONE_KINDS). */
+-export const machineMiB = (restore: { memory: { byteLength: number } } | undefined, variant: Variant): number =>
+-	restore ? restore.memory.byteLength / 1048576 : PHONE_KINDS[variant];
++/** The memory of a machine in MiB: a restore's is its snapshot's, a fresh boot's its kind's (PHONE_KINDS), or the
++ * visitor's fresh pick (`freshMiB`, RAM_PRESETS: a restore never takes it, its snapshot's memory stands). */
++export const machineMiB = (restore: { memory: { byteLength: number } } | undefined, variant: Variant, freshMiB?: number): number =>
++	restore ? restore.memory.byteLength / 1048576 : freshMiB ?? PHONE_KINDS[variant];
+ /** A saved phone's memory at most: one of more than this page's is still a save, which another release runs. */
+ export const SAVE_MEMORY_MAX_MIB = 4096;
+ /** A saved phone's data disk at most: the disk's size, and its kwsparse image once gunzipped (a continue holds it whole). */
+@@ -500,7 +501,7 @@ export async function fetchManifest(url: URL, ms = MANIFEST_MS): Promise<{ m: Ma
+ 
+ /** The CPU counts the page runs LineageOS on, smallest first; 4 is the default. A restore needs its snapshot's count. */
+ export const CPU_COUNTS = [4, 8] as const;
+-export type CpuCount = 4 | 8;
++export type CpuCount = 2 | 4 | 8;
+ /** localStorage: the visitor's CPU count (cpusChosen's `stored`). */
+ export const CPUS_KEY = "kw.android-cpus";
+ /** The largest of CPU_COUNTS, and the counts in words ("4 or 8"), for the status line `cpus`. */
+@@ -541,7 +542,7 @@ const wishName = (param: string | null, stored: string | null) => (param !== nul
+  */
+ function loweredWhy(n: number, used: CpuCount, countWhy: (k: CpuCount) => string): string {
+ 	if (n > TOP_CPUS) return `this page offers at most ${TOP_CPUS} CPUs${used < TOP_CPUS ? `; ${countWhy(TOP_CPUS)}` : ""}`;
+-	return CPU_COUNTS.includes(n as CpuCount) ? countWhy(n as CpuCount) : `this page runs ${COUNTS_WORDS} CPUs`;
++	return CPU_COUNTS.includes(n as (typeof CPU_COUNTS)[number]) ? countWhy(n as CpuCount) : `this page runs ${COUNTS_WORDS} CPUs`;
+ }
+ 
+ /**
+@@ -584,7 +585,7 @@ export function visitCpus(v: AndroidVersion, w: CpuWish): CpuCounts {
+  */
+ function plainCpus(m: Manifest, w: CpuWish): CpuCounts {
+ 	const has: unknown = m.cpus;
+-	if (!CPU_COUNTS.includes(has as CpuCount))
++	if (!CPU_COUNTS.includes(has as (typeof CPU_COUNTS)[number]))
+ 		throw new NotRestored("manifest", `the snapshot's manifest says ${JSON.stringify(has)} CPUs: this page runs ${COUNTS_WORDS} CPUs`);
+ 	const cpus = has as CpuCount, raw = w.param ?? w.stored;
+ 	const n = raw === null ? cpus : wishCount(raw);
+@@ -959,7 +960,7 @@ export function savedSnapshotMismatch(m: SaveManifest, snap: { fingerprint: stri
+  */
+ export function savedCpus(m: SaveManifest, offered: readonly CpuCount[], cores: number | undefined): CpuCounts {
+ 	const has: unknown = m.cpus;
+-	if (!CPU_COUNTS.includes(has as CpuCount)) throw new NotRestored("manifest", `the saved phone has ${JSON.stringify(has)} CPUs: this page runs ${COUNTS_WORDS} CPUs`);
++	if (!CPU_COUNTS.includes(has as (typeof CPU_COUNTS)[number])) throw new NotRestored("manifest", `the saved phone has ${JSON.stringify(has)} CPUs: this page runs ${COUNTS_WORDS} CPUs`);
+ 	const cpus = has as CpuCount;
+ 	return { cpus, why: coresNote(cpus, coresOf(cores)), offered: CPU_COUNTS.filter((n) => n === cpus || offered.includes(n)) };
+ }
+diff --git a/web/src/android-ui.ts b/web/src/android-ui.ts
+index 7c3154f7..cb1190b5 100644
+--- a/web/src/android-ui.ts
++++ b/web/src/android-ui.ts
+@@ -45,6 +45,7 @@ import { chooseLayout, type Size } from "./android-layout.ts";
+ import type { PrefetchOutcome } from "./android-prefetch-version.ts";
+ import type { StatusApi } from "./android-status.ts";
+ import type { TermApi } from "./android-term.ts";
++import type { ApkRun } from "./android-apk.ts";
+ import type { Shown, ThemePref, watchTheme } from "./android-theme.ts";
+ import { CPUS_KEY, storedCount } from "./android-manifest.ts";
+ import { madeUpName, nameProblem } from "./phone-names.ts";
+@@ -151,7 +152,7 @@ export interface FilesApi {
+ }
+ 
+ /** The Debug panel's tabs, its crash rows' kinds, an app on the phone (its package, user id and label when known). */
+-export type DebugTab = "crashes" | "log" | "adb" | "device";
++export type DebugTab = "crashes" | "log" | "adb" | "device" | "term" | "apk" | "usb";
+ export type CrashKind = "crash" | "native" | "anr";
+ export interface AppRef { pkg: string; uid: number; label: string | null }
+ /** A crash: when it came (ms), the app or process, its kind, its first line (head), its full text, its pid and a note. */
+@@ -823,6 +824,14 @@ let termApiNow: TermApi | null = null;
+ /** The terminal's session (android.ts makes it), which the components and setLayout call; null: none. */
+ export const setTermApi = (api: TermApi | null) => void (termApiNow = api);
+ export const termApi = () => termApiNow;
++/** What a component calls to install a file it already holds (android.ts wires apkInstall's installFile). */
++export interface ApkApi {
++	installFile(file: File): Promise<ApkRun>;
++}
++let apkApiNow: ApkApi | null = null;
++/** The APK installer's file entry (android.ts makes it), which the USB phone tab's clone calls; null: none. */
++export const setApkApi = (api: ApkApi | null) => void (apkApiNow = api);
++export const apkApi = () => apkApiNow;
+ let agentLinkNow: AgentLink | null = null;
+ /** The running phone's AI link (android.ts makes it with the phone), which the AI panel calls; null: none. */
+ export const setAgentLinkApi = (api: AgentLink | null) => void (agentLinkNow = api);
+diff --git a/web/src/android.ts b/web/src/android.ts
+index a609a7b2..b54ae886 100644
+--- a/web/src/android.ts
++++ b/web/src/android.ts
+@@ -179,7 +179,7 @@ import { netControl } from "./android-net.ts";
+ import { termSession } from "./android-term.ts";
+ import {
+ 	androidUi, answerReceiveRunning, askCpus, askDeleteSave, askReceiveRunning, askShare, onTheme, openMore, pageTheme, setCircle, setDownloadTotal, setHas1440, setKept, setNet, setPhase,
+-	phoneDebugOf, setRan, setRes, setRunningSince, setAdbApi, setAgentApi, setAgentLinkApi, agentLinkApi, agentOf, uiAgent, uiAgentHuman, uiAgentLink, uiLinkRow, setDebugApi, setDeviceApi, setNetApi, setStatusApi, setTermApi, shareRuns, switchAndroid, switchFlow, uiAndroid, uiOtherSaves, uiPhonesWarn, uiApkBusy, uiApkPanel, uiCanSave, uiCpus, uiEnded, uiError, uiFresh, uiKind, uiLastStopped, uiLastStoppedPending, uiLoad, uiMachineRan, uiOldSave, uiPieces, uiReceive, uiRelay,
++	phoneDebugOf, setRan, setRes, setRunningSince, setAdbApi, setAgentApi, setAgentLinkApi, agentLinkApi, agentOf, uiAgent, uiAgentHuman, uiAgentLink, uiLinkRow, setDebugApi, setDeviceApi, setNetApi, setStatusApi, setTermApi, setApkApi, shareRuns, switchAndroid, switchFlow, uiAndroid, uiOtherSaves, uiPhonesWarn, uiApkBusy, uiApkPanel, uiCanSave, uiCpus, uiEnded, uiError, uiFresh, uiKind, uiLastStopped, uiLastStoppedPending, uiLoad, uiMachineRan, uiOldSave, uiPieces, uiReceive, uiRelay,
+ 	closePortal, openPortal, setFilesApi, uiDeletes, uiReport, uiSaveProgress, uiSaveRoom, uiSaved, answerSaveName, openSaveName, uiSavedCard, uiTabName, uiSavedPhone, uiSaving, uiShare, uiCopyFile, uiStatus, uiTab, uiPhoneNumber, uiTerm, uiToast, uiUnreadable, uiWelcome, uiWhat, writesSaved, type AndroidUi,
+ 	SWITCH_DROPS, phonesShown, phonesToastLater, reloadWith, setPhonesApi, uiOpenAsk, uiPhones, uiPhonesOpen, uiPhonesToast, lanShown, uiLan,
+ } from "./android-ui.ts";
+@@ -192,6 +192,9 @@ import {
+ 	runsHere, sizeMismatch, snapshotMismatch, soundOf, startOf, storedCpus, variantOf, visibleFor, visitCpus,
+ 	dataDiskAt, storeOf, type CpuCounts, type CpuWish, type Disk, type GpuManifestPart, type Night, type Plan, type Restore, type SaveManifest, type ScreenSample, type Served,
+ } from "./android-manifest.ts";
++import { setRemoteHostApi } from "./remote-session.ts";
++import { CUSTOM_IMAGE_KEY, INTERNET_KEY, RAM_KEY, freshRamMiB, internetOffOf } from "./dls-settings.ts";
++import { checkCustomImageUrl } from "./dls-custom-image.ts";
+ import { KIND_KEY, kindCpus, storedKind } from "./wasmdroid-kind.ts";
+ import { LOCAL_RUN, PAGE_BASE, RES_KEY, SITE, TEST_SITE, copyLink, freshHref, isWorkerRoute, limitHintIn, inAppBrowser, phoneDoor, phoneRefused, siteStart } from "./wasmdroid.ts";
+ import { RELEASE, fetchReleases, pageBuilds, releaseHref, saveChoice, servedBuild, versionOfImage, type PageBuilds, type Release, type SaveChoice } from "./releases.ts";
+@@ -313,6 +316,14 @@ const soundParam = q.get("sound") !== "0";
+ const soundTapParam = q.get("soundtap") === "1";
+ const darkParam = q.get("dark");
+ const wispParam = q.get("wisp");
++/** A stored choice of the setup wizard's (dls-settings.ts keys), or null where storage throws (a private window). */
++const storedPick = (key: string): string | null => {
++	try {
++		return localStorage.getItem(key);
++	} catch {
++		return null;
++	}
++};
+ /** The relay choice stored in this browser; ours on a local build (it never reads one) or where storage throws. */
+ const relayChoice = ((): RelayChoice => {
+ 	if (LOCAL_RUN) return OURS;
+@@ -329,7 +340,7 @@ const relay = relayFor({ ...relayAt, choice: relayChoice });
+ const wispServers = relay.servers;
+ uiRelay(relay.use, relayChoice, relayAt);
+ // browserNetSpec() of src/net.ts without its fetch() routes, and with no Wisp server of the project's own by default.
+-const net: NetSpec | undefined = wispServers.length ? { kind: "net", backend: { kind: "wisp", servers: wispServers } } : undefined;
++const net: NetSpec | undefined = wispServers.length && !internetOffOf(storedPick(INTERNET_KEY)) ? { kind: "net", backend: { kind: "wisp", servers: wispServers } } : undefined;
+ // The panel's "internet": off without a Wisp server; with one, on once it answers and off while it is down (probeWisp),
+ // then as the guest's Wisp client says (netOfLog): on when it connects, off when it cannot, unknown once it closed.
+ if (!net) setNet("off");
+@@ -345,9 +356,15 @@ let W: number = RES["1080"].width, H: number = RES["1080"].height, DPI: number =
+ const DEV = import.meta.env.DEV;
+ /** The visit's wish for a CPU count (cpusChosen): ?cpus= (a lite visit's LITE.cpus), else the stored choice, and this machine's cores. */
+ const cpuWish: CpuWish = { param: visitVariant === "lite" ? String(LITE.cpus) : q.get("cpus"), stored: storedCpus(() => localStorage.getItem(CPUS_KEY)), cores: navigator.hardwareConcurrency };
+-/** A fresh boot's CPU count (`why` when lowered), and the counts it may change to: CPU_COUNTS, as the cores allow (a lite visit's: LITE's alone). */
+-const bootOffered = kindCpus(visitVariant, cpusOffered(CPU_COUNTS, cpuWish.cores));
++/**
++ * A fresh boot's CPU count (`why` when lowered), and the counts it may change to: 2 and CPU_COUNTS, as the cores
++ * allow (a lite visit's: LITE's alone). 2 is fresh-only: a set's restore picks from visitCpus' counts, and a saved
++ * phone keeps its snapshot's count (a fresh 2-CPU phone's save is refused on Continue, as a preset-RAM one's is).
++ */
++const bootOffered = kindCpus(visitVariant, visitVariant === "lite" ? cpusOffered(CPU_COUNTS, cpuWish.cores) : [2, ...cpusOffered(CPU_COUNTS, cpuWish.cores)]);
+ const bootCpus: CpuCounts = { ...cpusChosen(cpuWish.param, cpuWish.stored, bootOffered, cpuWish.cores), offered: bootOffered };
++/** A fresh phone's memory: the wizard's RAM pick for a full phone, its kind's for lite (machineMiB's `freshMiB`). */
++const freshMemory = (): number => freshRamMiB(phoneKind, storedPick(RAM_KEY));
+ /** The count the version's own set is picked at, before any fetch (visitCpus); on 15 and 16, one without a set boots fresh. */
+ const visitCounts: CpuCounts = visitCpus(version, cpuWish);
+ uiAndroid({ android: version, versions: pageVersions, freshNote: setNote(version, visitCounts.cpus), sizes: resChoices(version, visitCounts.cpus), kind: visitVariant });
+@@ -465,6 +482,7 @@ const apk = apkInstall({
+ 	},
+ });
+ page.apk = apk.runs;
++setApkApi(apk);
+ /**
+  * The files portal's transfers (files-flow.ts): files into the phone's Download folder and the phone's files out. A
+  * Save my phone or a snapshot save holds them back (SAVE_RUNS), and so does a session that ended (FILES_ENDED). A
+@@ -1265,14 +1283,14 @@ async function create(s: Served, restore?: KernelSnapshot): Promise<WorkerKernel
+ 	const kernelUrl = new URL(s.kernel.url, PAGE);
+ 	// The CPUs and memory this phone uses stay held until its machine ends, so every tab can count the phones.
+ 	const cpus = restore ? restore.cpus ?? 1 : bootCpus.cpus;
+-	const memoryMiB = machineMiB(restore, phoneKind);
++	const memoryMiB = machineMiB(restore, phoneKind, freshMemory());
+ 	const machineHeld = await holdMachine(navigator.locks, androidUi.get().debug.phone, cpus, memoryMiB);
+ 	void phonesCheck();
+ 	// worker: true makes a WorkerKernel (the overloads give KernelHandle once WorkerOption's transferRestore is passed).
+ 	const vm = await createKernelOn(webPlatform(kernelUrl, { module: glUrl! }), {
+ 		worker: true, cpus, kernel: await kernelBytes(s),
+ 		memoryMiB, vsock: true, cmdline: lineageCmdline(restore ? null : visitorNight(), DPI, !restore && phoneKind === "lite"), restore: onDisk, transferRestore: true, sound,
+-		distro: { kind: "http", url: new URL(s.distro.url, PAGE).href, readOnly: true, prefetch: false, httpCache: false, sha256: s.distro.imageSha256, remap: s.distro.remap ?? undefined, readAhead: s.distro.trace ? false : undefined, ...(distroFront ? { front: distroFront } : {}), ...(distroFront && distroParts.length ? { parts: distroParts } : {}) },
++		distro: { kind: "http", url: new URL(s.distro.url, PAGE).href, readOnly: true, prefetch: false, httpCache: false, ...(s.distro.imageSha256 ? { sha256: s.distro.imageSha256 } : {}), remap: s.distro.remap ?? undefined, readAhead: s.distro.trace ? false : undefined, ...(distroFront && s.distro.imageSha256 ? { front: distroFront } : {}), ...(distroFront && distroParts.length && s.distro.imageSha256 ? { parts: distroParts } : {}) },
+ 		disks: [{ kind: "data", template: "bundled", ...disk }],
+ 		...(net ? { net: { ...net, guest: lanAddress(androidUi.get().debug.phone), lan: { channel: LAN_CHANNEL, n: androidUi.get().debug.phone } } } : {}),
+ 		gpu: true, gl: gpuGl(glUrl!, restore ? true : gpuSnapshots),
+@@ -1309,6 +1327,18 @@ async function phonesCheck() {
+ // Other tabs' phones start and end meanwhile: counted again whenever this tab is shown.
+ document.addEventListener("visibilitychange", () => { if (!document.hidden) void phonesCheck(); });
+ 
++/**
++ * The served files of the visitor's custom image (the setup wizard's URL, checked again here), else null: a custom
++ * image carries no sha256, front, pieces or remap of its own, and boots fresh only (newPhone never restores with one).
++ */
++const customServed = (s: Served): Served | null => {
++	const raw = storedPick(CUSTOM_IMAGE_KEY);
++	if (!raw) return null;
++	const checked = checkCustomImageUrl(raw);
++	if ("refused" in checked) return null;
++	return { ...s, distro: { ...s.distro, url: checked.url, sha256: "", imageSha256: "", imageId: null, front: null, pieces: [], remap: null, trace: false, size: 0 } };
++};
++
+ /** A fresh boot on a reset data disk: the plain link, or instead of a restore (`instead`: why). */
+ async function boot(s: Served, instead = ""): Promise<WorkerKernel> {
+ 	const session = gpuSnapshots ? "" : ", no snapshot session";
+@@ -1321,10 +1351,10 @@ async function boot(s: Served, instead = ""): Promise<WorkerKernel> {
+ 	const distroUrl = new URL(s.distro.url, PAGE);
+ 	const head = await fetch(distroUrl, { method: "HEAD" }).catch(() => null);
+ 	const length = head?.ok ? head.headers.get("content-length") : null;
+-	const cut = sizeMismatch("image", distroUrl, length === null ? null : Number(length), s.distro.size);
++	const cut = sizeMismatch("image", distroUrl, length === null ? null : Number(length), s.distro.size || (length === null ? 0 : Number(length)));
+ 	if (cut) throw cut;
+ 	await resetDataDisk(disk);
+-	status("stage", `booting: ${bootCpus.cpus} CPUs, ${machineMiB(undefined, phoneKind)} MiB${phoneKind === "lite" ? ", lite" : ""}, a fresh data disk (the phone's own store)`);
++	status("stage", `booting: ${bootCpus.cpus} CPUs, ${machineMiB(undefined, phoneKind, freshMemory())} MiB${phoneKind === "lite" ? ", lite" : ""}, a fresh data disk (the phone's own store)`);
+ 	return create(s);
+ }
+ 
+@@ -2105,11 +2135,11 @@ androidUi.subscribe(() => {
+ 	onResChosen(res);
+ });
+ 
+-// The tab's title: its phone's name and Android version, "wasmdroid" before it has a phone; while a card of the AI is
++// The tab's title: its phone's name and Android version, "DLS Droid" before it has a phone; while a card of the AI is
+ // up, what it asks (agent-badge.ts agentTitle).
+ androidUi.subscribe(() => {
+ 	const s = androidUi.get(), t = s.tab;
+-	const title = t ? agentTitle(t.name, version, agentOf(s)) : "wasmdroid";
++	const title = t ? agentTitle(t.name, version, agentOf(s)) : "DLS Droid";
+ 	if (document.title !== title) document.title = title;
+ });
+ 
+@@ -2588,6 +2618,12 @@ async function newPhone(s: Served, visit: Visit, releaseLock: () => void) {
+ 	oldSave("start-new");
+ 	if (androidUi.get().tab?.saved) await newTabPhone();
+ 	enterPhone(visit.res, visitVariant);
++	const custom = customServed(s);
++	if (custom) {
++		const vm = await boot(custom, "a custom image replaces the served one");
++		phoneRuns(vm, custom, undefined, crypto.randomUUID(), releaseLock);
++		return;
++	}
+ 	let vm: WorkerKernel, plan = visit.plan, tries = 1;
+ 	// A restore that failed (`tries` times), or a link that was refused, boots LineageOS fresh instead, with the
+ 	// reason on the status line `snapshot`.
+@@ -3927,6 +3963,16 @@ const touch = new TouchScreen({
+ 	finger: (down) => inputVm?.evdev?.tabletButton(BTN_LEFT, down),
+ 	back: () => keyTap(KEY_BACK),
+ });
++// Remote Play's host side (remote-link.ts): this page's canvas streams to a phone, whose finger and keys land here.
++setRemoteHostApi({
++	canvas: () => canvas,
++	touch: (ev) => touch.input(ev),
++	key: (k) => {
++		if (k === "back") keyTap(KEY_BACK);
++		else if (k === "home") keyTap(KEY_HOMEPAGE);
++		else void inputVm?.exec("input", ["keyevent", "KEYCODE_ALL_APPS"]).catch(() => {});
++	},
++});
+ 
+ // Touch: Pointer Events on the screen go to `touch` (TouchScreen, android-input.ts). A press of the mouse's main
+ // button, a finger or a pen captures its pointer, so a drag that leaves the screen goes on and its release lifts the
+diff --git a/web/src/components/android/ApkPane.tsx b/web/src/components/android/ApkPane.tsx
+new file mode 100644
+index 00000000..2724aaaa
+--- /dev/null
++++ b/web/src/components/android/ApkPane.tsx
+@@ -0,0 +1,36 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The Debug panel's Install APK tab (Developer Mode): pick an app file this browser already holds and install it
++// into the phone in this tab, through the same installer the drop and the portal use (android-apk.ts, published by
++// android.ts as apkApi). The outcome line names the file and what became of it (apkPaneResult).
++import { useRef, useState } from "react";
++import { apkApi, useAndroidUi } from "../../android-ui.ts";
++import { APK_PANE_BUSY, APK_PANE_CHOOSE, APK_PANE_NOTE, apkPaneResult } from "../../wasmdroid-text.ts";
++
++export function ApkPane() {
++	const busy = useAndroidUi((s) => s.apkBusy !== null || s.saving);
++	const off = useAndroidUi((s) => s.runningSince === null || s.ended);
++	const input = useRef<HTMLInputElement>(null);
++	const [line, setLine] = useState<string | null>(null);
++	const [picking, setPicking] = useState(false);
++	const install = (file: File | undefined) => {
++		if (!file) return;
++		setLine(null);
++		setPicking(true);
++		void (apkApi()?.installFile(file) ?? Promise.reject(new Error("no installer")))
++			.then((run) => setLine(apkPaneResult(run.file, run.result)))
++			.catch(() => setLine(apkPaneResult(file.name, "failed")))
++			.finally(() => setPicking(false));
++	};
++	return (
++		<div className="dbg-apk">
++			<p className="android-pop-note">{APK_PANE_NOTE}</p>
++			<input ref={input} type="file" accept=".apk,.apks,.xapk,.apkm,application/vnd.android.package-archive,application/octet-stream" hidden
++				onChange={(e) => { install(e.currentTarget.files?.[0]); e.currentTarget.value = ""; }} />
++			<button type="button" className="btn btn-sm" disabled={busy || off || picking} onClick={() => input.current?.click()}>
++				{picking || busy ? APK_PANE_BUSY : APK_PANE_CHOOSE}
++			</button>
++			{line && <p className="android-pop-note" role="status">{line}</p>}
++		</div>
++	);
++}
+diff --git a/web/src/components/android/BrandRow.tsx b/web/src/components/android/BrandRow.tsx
+index cc36ec65..22667214 100644
+--- a/web/src/components/android/BrandRow.tsx
++++ b/web/src/components/android/BrandRow.tsx
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: MIT
+ // Copyright (C) 2026 Aditya Salunkhe
+ // The column's brand row (Landing.tsx before Start, ControlPanel.tsx once the phone runs): the mascot beside the
+-// wordmark, "wasm" and a green "droid", and under the wordmark three tiles: Source (in a new tab, so a running phone
++// wordmark, "DLS" and a green " Droid", and under the wordmark three tiles: Source (in a new tab, so a running phone
+ // stays), About (its sheet; `aboutId` on the panel's) and What's new (its sheet; while the store's `news` says this
+ // browser has not read the newest entry, the mascot peeks out of it with that entry's version, NewsSign.tsx, and its
+ // name says so; pressing it marks that entry read). Before Start, How it works (`how`: to #how) under the tiles.
+@@ -21,7 +21,7 @@ export function BrandRow({ how, aboutId, className = "" }: { how?: boolean; abou
+ 		<nav className={`android-landing-nav ${className}`} aria-label="Site links">
+ 			<div className="android-brand-box">
+ 				<img src={MASCOT_URL} width={74} height={74} alt="" />
+-				<b className="android-brand">wasm<span>droid</span></b>
++				<b className="android-brand">DLS<span> Droid</span></b>
+ 				<span className="android-landing-links">
+ 					<a className="android-link-tile" href={SITE.source[0].href} target="_blank" rel="noopener"><CodeIcon size={16} />Source</a>
+ 					<button id={aboutId} type="button" className="android-link-tile" onClick={(e) => { openedBy(e.currentTarget); androidUi.set({ popover: false, sheet: "about" }); }}><InfoIcon size={16} />About</button>
+diff --git a/web/src/components/android/DebugPanel.tsx b/web/src/components/android/DebugPanel.tsx
+index d172b36f..85e62e23 100644
+--- a/web/src/components/android/DebugPanel.tsx
++++ b/web/src/components/android/DebugPanel.tsx
+@@ -2,14 +2,18 @@
+ // Copyright (C) 2026 Aditya Salunkhe
+ // The Debug panel (#debug-panel) in the side column: its head (the bug, the tabs, Close) and the shown tab's pane (TABS);
+ // always rendered, inert while hidden (data-on marks it shown); Close gives the focus back to the tile.
+-import { useId, useState, type ComponentType, type KeyboardEvent } from "react";
++import { useEffect, useId, useState, type ComponentType, type KeyboardEvent } from "react";
+ import { debugOff, debugShown, phoneDebugOf, statusApi, uiDebugOpen, uiDebugTab, useAndroidUi, type DebugTab } from "../../android-ui.ts";
+ import { CLOSE_LABEL, DEBUG_LABEL, DEBUG_TABS, STATUS_BUSY, STATUS_LABEL, STATUS_TIP } from "../../wasmdroid-text.ts";
++import { developerModeOf, DEV_MODE_KEY } from "../../dls-settings.ts";
+ import { BugIcon } from "../icons.tsx";
+ import { AdbPane } from "./AdbPane.tsx";
++import { ApkPane } from "./ApkPane.tsx";
+ import { CrashesPane } from "./CrashesPane.tsx";
+ import { DevicePane } from "./DevicePane.tsx";
+ import { LogPane } from "./LogPane.tsx";
++import { TermPane } from "./TermPane.tsx";
++import { WebAdbPane } from "./WebAdbPane.tsx";
+ 
+ /** The tabs that have a pane, in their order: a tab comes with its line here. */
+ const TABS: readonly (readonly [DebugTab, ComponentType])[] = [
+@@ -18,6 +22,20 @@ const TABS: readonly (readonly [DebugTab, ComponentType])[] = [
+ 	["adb", AdbPane],
+ 	["device", DevicePane],
+ ];
++/** Developer Mode's tabs (wasmdroid.developer-mode, the setup wizard and Settings): the shell, the installer, the cabled phone. */
++const DEV_TABS: readonly (readonly [DebugTab, ComponentType])[] = [
++	["term", TermPane],
++	["apk", ApkPane],
++	["usb", WebAdbPane],
++];
++/** This browser's Developer Mode, read fresh at the panel and on another tab's change. */
++const devModeNow = (): boolean => {
++	try {
++		return developerModeOf(localStorage.getItem(DEV_MODE_KEY));
++	} catch {
++		return false;
++	}
++};
+ 
+ /** Closes the panel; the focus goes back to the tile (the page's own scroll stays where the column puts it). */
+ const close = () => {
+@@ -31,18 +49,25 @@ export function DebugPanel() {
+ 	const crashes = useAndroidUi((s) => phoneDebugOf(s).crashes.length);
+ 	const off = useAndroidUi((s) => debugOff(s) || s.saving);
+ 	const [busy, setBusy] = useState(false);
++	const [dev, setDev] = useState(devModeNow);
++	useEffect(() => {
++		const f = (e: StorageEvent) => { if (e.key === DEV_MODE_KEY || e.key === null) setDev(devModeNow()); };
++		addEventListener("storage", f);
++		return () => removeEventListener("storage", f);
++	}, []);
++	const tabs = dev ? [...TABS, ...DEV_TABS] : TABS;
+ 	const base = useId();
+ 	const tabId = (t: DebugTab) => `${base}tab-${t}`;
+ 	const paneId = base + "pane";
+-	const at = Math.max(0, TABS.findIndex(([t]) => t === tab));
+-	const [cur, Pane] = TABS[at]!;
++	const at = Math.max(0, tabs.findIndex(([t]) => t === tab));
++	const [cur, Pane] = tabs[at]!;
+ 	// Arrows, Home and End move along the tabs and show the one they reach.
+ 	const keys = (e: KeyboardEvent) => {
+-		const n = TABS.length;
++		const n = tabs.length;
+ 		const to = { ArrowRight: (at + 1) % n, ArrowLeft: (at + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+ 		if (to === undefined) return;
+ 		e.preventDefault();
+-		const t = TABS[to]![0];
++		const t = tabs[to]![0];
+ 		uiDebugTab(t);
+ 		document.getElementById(tabId(t))?.focus();
+ 	};
+@@ -55,7 +80,7 @@ export function DebugPanel() {
+ 			<div className="dbg-head">
+ 				<h2><BugIcon size={15} />{DEBUG_LABEL}</h2>
+ 				<div role="tablist" aria-label={DEBUG_LABEL} className="android-seg dbg-tabs" onKeyDown={keys}>
+-					{TABS.map(([t]) => (
++					{tabs.map(([t]) => (
+ 						<button key={t} id={tabId(t)} type="button" role="tab" className="android-seg-item" data-tab={t} aria-selected={t === cur}
+ 							aria-controls={t === cur ? paneId : undefined} tabIndex={t === cur ? 0 : -1} onClick={() => uiDebugTab(t)}>
+ 							{DEBUG_TABS[t]}{t === "crashes" && crashes > 0 && <> <span className="dbg-tab-n">({crashes})</span></>}
+diff --git a/web/src/components/android/Page.tsx b/web/src/components/android/Page.tsx
+index 9f7193ce..232f2695 100644
+--- a/web/src/components/android/Page.tsx
++++ b/web/src/components/android/Page.tsx
+@@ -35,6 +35,9 @@ import { HelpTip } from "./HelpTip.tsx";
+ import { Phone } from "./Phone.tsx";
+ import { OpenQuestion, PhonesDrawer, PhonesToast } from "./PhonesDrawer.tsx";
+ import { RelaySheet } from "./RelaySheet.tsx";
++import { RemoteSheet } from "./RemoteSheet.tsx";
++import { RemoteStage } from "./RemoteStage.tsx";
++import { SetupWizard } from "./SetupWizard.tsx";
+ import { ReportLinks } from "./ReportLinks.tsx";
+ import { RestartQuestion } from "./RestartQuestion.tsx";
+ import { DeleteSaveQuestion } from "./SaveCards.tsx";
+@@ -102,6 +105,9 @@ export function Page() {
+ 			<WhatsNewSheet />
+ 			<RelaySheet />
+ 			<DetailsSheet />
++			<SetupWizard />
++			<RemoteSheet />
++			<RemoteStage />
+ 		</div>
+ 	);
+ }
+diff --git a/web/src/components/android/RemoteSheet.tsx b/web/src/components/android/RemoteSheet.tsx
+new file mode 100644
+index 00000000..f01661cd
+--- /dev/null
++++ b/web/src/components/android/RemoteSheet.tsx
+@@ -0,0 +1,189 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// Remote Play's sheet (opened by Settings' Remote Play tile, REMOTE_OPEN_EVENT): on a computer it hosts this
++// page's phone screen to a phone (remote-link.ts startRemoteHost): the QR code and link a phone scans, the short
++// code to type, the check words to compare before Accept, and the signaling server choice. On a phone it is the
++// guest choice instead: connect by the PC's code or link (the stage over this page, RemoteStage.tsx), or run the
++// phone locally in this tab. The secret lives only in the link's fragment; the code names the room (remote-link.ts).
++import { useEffect, useMemo, useRef, useState } from "react";
++import { isMobile } from "../../../../js/web/memory.ts";
++import { qrMatrix } from "../../dls-qr.ts";
++import {
++	REMOTE_OPEN_EVENT, REMOTE_STAGE_EVENT, SIGNALING_KEY, checkSignalingUrl, signalingBaseOf,
++} from "../../dls-settings.ts";
++import {
++	newRemoteSecret, pairingOf, parseRemoteConnect, remoteLinkOf, startRemoteHost, type RemoteHandle,
++} from "../../remote-link.ts";
++import { answerRemote, clearRemoteUi, setRemoteUi, useRemoteUi } from "../../remote-session.ts";
++import { AlertButton, AlertContent, Dialog } from "../Dialog.tsx";
++import {
++	CLOSE_LABEL, REFUSE_LABEL, REMOTE_ACCEPT, REMOTE_CODE, REMOTE_LINK_COPIED, REMOTE_LINK_COPY, REMOTE_PC_OFFER,
++	REMOTE_PC_TITLE, REMOTE_PHONE_BAD, REMOTE_PHONE_CODE, REMOTE_PHONE_CONNECT, REMOTE_PHONE_LOCAL,
++	REMOTE_PHONE_LOCAL_NOTE, REMOTE_PHONE_PC, REMOTE_PHONE_TITLE, REMOTE_PHONE_WORDS, REMOTE_QR_NOTE,
++	REMOTE_QR_TOO_BIG, REMOTE_SAVE, REMOTE_SIGNALING, REMOTE_SIGNALING_BAD, REMOTE_SIGNALING_HINT, REMOTE_STOP,
++	REMOTE_TIP, REMOTE_PC_WAITING, remoteStatusText,
++} from "../../wasmdroid-text.ts";
++
++const read = (key: string): string | null => {
++	try {
++		return localStorage.getItem(key);
++	} catch {
++		return null;
++	}
++};
++/** The signaling base this visit uses (dls-settings: a typed server, else the build's, else this site's rooms). */
++const signalBase = (): string => signalingBaseOf({
++	stored: read(SIGNALING_KEY),
++	built: import.meta.env.VITE_REMOTE_SIGNALING_URL ?? null,
++	protocol: location.protocol,
++	host: location.host,
++});
++
++export function RemoteSheet() {
++	const [open, setOpen] = useState(false);
++	const [code, setCode] = useState("");
++	const [link, setLink] = useState("");
++	const [copied, setCopied] = useState(false);
++	const [sigText, setSigText] = useState<string>(() => read(SIGNALING_KEY) ?? "");
++	const [sigNote, setSigNote] = useState<string | null>(null);
++	const [guestText, setGuestText] = useState("");
++	const [guestBad, setGuestBad] = useState(false);
++	const handle = useRef<RemoteHandle | null>(null);
++	const ui = useRemoteUi();
++	const mobile = isMobile();
++
++	useEffect(() => {
++		const openIt = () => setOpen(true);
++		addEventListener(REMOTE_OPEN_EVENT, openIt);
++		return () => removeEventListener(REMOTE_OPEN_EVENT, openIt);
++	}, []);
++
++	// Hosting starts when the sheet opens on a computer and ends when it closes; a phone never hosts from here.
++	useEffect(() => {
++		if (!open || mobile) return;
++		const secret = newRemoteSecret();
++		let stopped = false;
++		setCopied(false);
++		setCode("");
++		setRemoteUi({ mode: "host", status: "", words: null, stream: null, connected: false });
++		void pairingOf(secret).then(({ code: c }) => { if (!stopped) setCode(c); }).catch(() => {});
++		setLink(remoteLinkOf(location.origin, location.pathname, secret));
++		void startRemoteHost({
++			base: signalBase(), secret,
++			events: {
++				status: (c) => setRemoteUi({ status: c, connected: c === "connected" }),
++				words: (w) => setRemoteUi({ words: w }),
++				stream: () => {},
++			},
++		}).then((h) => { if (stopped) h.close(); else handle.current = h; })
++			.catch(() => { if (!stopped) setRemoteUi({ status: "failed" }); });
++		return () => {
++			stopped = true;
++			handle.current?.close();
++			handle.current = null;
++			clearRemoteUi();
++		};
++	}, [open, mobile]);
++
++	const qr = useMemo(() => (link ? qrMatrix(link) : null), [link]);
++	const qrPath = useMemo(() => {
++		if (!qr) return "";
++		let d = "";
++		qr.modules.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x} ${y}h1v1h-1z`; }));
++		return d;
++	}, [qr]);
++
++	const close = () => setOpen(false);
++	const copyLink = () => {
++		void navigator.clipboard?.writeText(link).then(() => {
++			setCopied(true);
++			setTimeout(() => setCopied(false), 2000);
++		}).catch(() => {});
++	};
++	const saveSignaling = () => {
++		const t = sigText.trim();
++		if (!t) {
++			try { localStorage.removeItem(SIGNALING_KEY); } catch {}
++			setSigNote(null);
++			return;
++		}
++		const checked = checkSignalingUrl(t);
++		if ("refused" in checked) {
++			setSigNote(REMOTE_SIGNALING_BAD);
++			return;
++		}
++		try { localStorage.setItem(SIGNALING_KEY, checked.url); } catch {}
++		setSigNote(null);
++	};
++	const connectGuest = () => {
++		const connect = parseRemoteConnect(guestText);
++		if (!connect) {
++			setGuestBad(true);
++			return;
++		}
++		setGuestBad(false);
++		setOpen(false);
++		dispatchEvent(new CustomEvent(REMOTE_STAGE_EVENT, { detail: { connect } }));
++	};
++
++	if (!open) return null;
++	const statusLine = remoteStatusText(ui.status);
++	return (
++		<Dialog id="dls-remote" open={open} onCancel={close} size="sheet" labelledBy="dls-remote-title" describedBy="dls-remote-msg">
++			<AlertContent id="dls-remote" title={mobile ? REMOTE_PHONE_TITLE : REMOTE_PC_TITLE}
++				msg={mobile ? REMOTE_PHONE_LOCAL_NOTE : (statusLine || REMOTE_TIP)}
++				actions={<>
++					{!mobile && ui.status === "offer" && <AlertButton kind="primary" onClick={() => answerRemote(true)}>{REMOTE_ACCEPT}</AlertButton>}
++					{!mobile && ui.status === "offer" && <AlertButton onClick={() => answerRemote(false)}>{REFUSE_LABEL}</AlertButton>}
++					{mobile && <AlertButton kind="primary" onClick={connectGuest}>{REMOTE_PHONE_CONNECT}</AlertButton>}
++					{mobile && <AlertButton onClick={close}>{REMOTE_PHONE_LOCAL}</AlertButton>}
++					{!mobile && <AlertButton kind="danger" onClick={close}>{REMOTE_STOP}</AlertButton>}
++					<AlertButton onClick={close}>{CLOSE_LABEL}</AlertButton>
++				</>}>
++				{mobile ? (
++					<div className="dls-remote-guest">
++						<p>{REMOTE_PHONE_PC}</p>
++						<label htmlFor="dls-remote-code">{REMOTE_PHONE_CODE}</label>
++						<input id="dls-remote-code" className="field h-7 px-2" value={guestText} autoComplete="off" spellCheck={false}
++							placeholder="XXXX-XXXX"
++							onChange={(e) => { setGuestText(e.currentTarget.value); setGuestBad(false); }} />
++						{guestBad && <p className="android-pop-note" role="alert">{REMOTE_PHONE_BAD}</p>}
++					</div>
++				) : (
++					<div className="dls-remote-host">
++						{ui.status === "waiting" && <p role="status">{REMOTE_PC_WAITING}</p>}
++						{ui.status === "offer" && <p role="status">{REMOTE_PC_OFFER}</p>}
++						{ui.words && (
++							<p className="dls-remote-words" role="status">
++								<b>{ui.words[0]} · {ui.words[1]}</b> {REMOTE_PHONE_WORDS}
++							</p>
++						)}
++						{qr ? (
++							<>
++								<svg className="dls-remote-qr" viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`} role="img" aria-label={REMOTE_QR_NOTE} style={{ width: 180, height: 180, background: "#fff", borderRadius: 8 }}>
++									<path d={qrPath} fill="#000" />
++								</svg>
++								<p className="android-pop-note">{REMOTE_QR_NOTE}</p>
++							</>
++						) : link ? <p className="android-pop-note">{REMOTE_QR_TOO_BIG}</p> : null}
++						{code && <p>{REMOTE_CODE}: <b>{code}</b></p>}
++						{link && (
++							<p className="dls-remote-link">
++								<span className="dls-remote-url">{link}</span>{" "}
++								<button type="button" className="cc-link" onClick={copyLink}>{copied ? REMOTE_LINK_COPIED : REMOTE_LINK_COPY}</button>
++							</p>
++						)}
++						<div className="cc-card-row">
++							<label htmlFor="dls-remote-signaling">{REMOTE_SIGNALING}</label>
++							<input id="dls-remote-signaling" className="field h-7 px-2" value={sigText} placeholder="wss://…/remote" autoComplete="off" spellCheck={false}
++								onChange={(e) => { setSigText(e.currentTarget.value); setSigNote(null); }} />
++							<button type="button" className="btn btn-sm" onClick={saveSignaling}>{REMOTE_SAVE}</button>
++						</div>
++						<p className="android-pop-note">{REMOTE_SIGNALING_HINT}</p>
++						{sigNote && <p className="android-pop-note" role="alert">{sigNote}</p>}
++					</div>
++				)}
++			</AlertContent>
++		</Dialog>
++	);
++}
+diff --git a/web/src/components/android/RemoteStage.tsx b/web/src/components/android/RemoteStage.tsx
+new file mode 100644
+index 00000000..5939caa4
+--- /dev/null
++++ b/web/src/components/android/RemoteStage.tsx
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// Remote Play's guest stage: a phone showing a PC's screen (remote-link.ts startRemoteGuest) full-window, its
++// finger and the Back/Home/Apps keys going back over the data channel. It opens from a link this phone opened
++// (#remote=secret, or ?connect=code: parseRemoteConnect reads both) or from RemoteSheet's phone side
++// (REMOTE_STAGE_EVENT). Close ends the guest; the page's own phone (if any) keeps running underneath untouched.
++import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
++import { REMOTE_STAGE_EVENT, SIGNALING_KEY, signalingBaseOf } from "../../dls-settings.ts";
++import { parseRemoteConnect, startRemoteGuest, type RemoteConnect, type RemoteHandle } from "../../remote-link.ts";
++import { clearRemoteUi, setRemoteUi, useRemoteUi } from "../../remote-session.ts";
++import { CLOSE_LABEL, REMOTE_APPS, REMOTE_BACK, REMOTE_HOME, REMOTE_PHONE_WORDS, remoteStatusText } from "../../wasmdroid-text.ts";
++
++const read = (key: string): string | null => {
++	try {
++		return localStorage.getItem(key);
++	} catch {
++		return null;
++	}
++};
++const signalBase = (): string => signalingBaseOf({
++	stored: read(SIGNALING_KEY),
++	built: import.meta.env.VITE_REMOTE_SIGNALING_URL ?? null,
++	protocol: location.protocol,
++	host: location.host,
++});
++
++export function RemoteStage() {
++	const [connect, setConnect] = useState<RemoteConnect | null>(null);
++	const [open, setOpen] = useState(false);
++	const handle = useRef<RemoteHandle | null>(null);
++	const video = useRef<HTMLVideoElement>(null);
++	const pressed = useRef(false);
++	const ui = useRemoteUi();
++
++	// A link opened on this phone starts the guest at once (the hash's secret never leaves the page).
++	useEffect(() => {
++		const fromLink = parseRemoteConnect(location.hash) ?? parseRemoteConnect(location.search);
++		if (fromLink) {
++			setConnect(fromLink);
++			setOpen(true);
++		}
++	}, []);
++
++	// RemoteSheet's phone side asks for the stage with a code or link (REMOTE_STAGE_EVENT).
++	useEffect(() => {
++		const f = (e: Event) => {
++			const detail = (e as CustomEvent<{ connect?: RemoteConnect }>).detail;
++			if (detail?.connect) {
++				setConnect(detail.connect);
++				setOpen(true);
++			}
++		};
++		addEventListener(REMOTE_STAGE_EVENT, f);
++		return () => removeEventListener(REMOTE_STAGE_EVENT, f);
++	}, []);
++
++	useEffect(() => {
++		if (!open || !connect) return;
++		let stopped = false;
++		setRemoteUi({ mode: "guest", status: "", words: null, stream: null, connected: false });
++		void startRemoteGuest({
++			base: signalBase(), connect,
++			events: {
++				status: (c) => setRemoteUi({ status: c, connected: c === "connected" }),
++				words: (w) => setRemoteUi({ words: w }),
++				stream: (s) => setRemoteUi({ stream: s }),
++			},
++		}).then((h) => { if (stopped) h.close(); else handle.current = h; })
++			.catch(() => { if (!stopped) setRemoteUi({ status: "failed" }); });
++		return () => {
++			stopped = true;
++			handle.current?.close();
++			handle.current = null;
++		};
++	}, [open, connect]);
++
++	useEffect(() => {
++		if (video.current && ui.stream) video.current.srcObject = ui.stream;
++	}, [ui.stream]);
++
++	if (!open) return null;
++	const close = () => {
++		setOpen(false);
++		clearRemoteUi();
++	};
++	// The finger's place on the PC's screen, normalized as the host's canvas reads it (0..1 across).
++	const at = (e: ReactPointerEvent<HTMLVideoElement> | ReactWheelEvent<HTMLVideoElement>) => {
++		const r = e.currentTarget.getBoundingClientRect();
++		const clamp = (v: number) => Math.min(1, Math.max(0, v));
++		return { x: clamp((e.clientX - r.left) / Math.max(1, r.width)), y: clamp((e.clientY - r.top) / Math.max(1, r.height)) };
++	};
++	const down = (e: ReactPointerEvent<HTMLVideoElement>) => {
++		e.currentTarget.setPointerCapture?.(e.pointerId);
++		pressed.current = true;
++		handle.current?.sendTouch({ kind: "down", ...at(e) });
++	};
++	const move = (e: ReactPointerEvent<HTMLVideoElement>) => {
++		if (pressed.current) handle.current?.sendTouch({ kind: "move", ...at(e) });
++	};
++	const up = (e: ReactPointerEvent<HTMLVideoElement>) => {
++		if (!pressed.current) return;
++		pressed.current = false;
++		handle.current?.sendTouch({ kind: "up", ...at(e) });
++	};
++	const cancel = (e: ReactPointerEvent<HTMLVideoElement>) => {
++		pressed.current = false;
++		handle.current?.sendTouch({ kind: "cancel", ...at(e) });
++	};
++	const wheel = (e: ReactWheelEvent<HTMLVideoElement>) => {
++		handle.current?.sendTouch({ kind: "wheel", ...at(e), deltaY: e.deltaY });
++	};
++	return (
++		<div className="remote-stage" style={{ position: "fixed", inset: 0, zIndex: 70, background: "#000", display: "flex", flexDirection: "column" }}>
++			<div style={{ display: "flex", gap: 8, padding: 8, color: "#fff", alignItems: "center", flexWrap: "wrap" }}>
++				<button type="button" className="btn btn-sm" onClick={close}>{CLOSE_LABEL}</button>
++				<span role="status">{remoteStatusText(ui.status)}</span>
++				{ui.words && <span><b>{ui.words[0]} · {ui.words[1]}</b> {REMOTE_PHONE_WORDS}</span>}
++			</div>
++			<video ref={video} autoPlay playsInline muted style={{ flex: 1, minHeight: 0, width: "100%", touchAction: "none" }}
++				onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onWheel={wheel} />
++			<div style={{ display: "flex", gap: 8, padding: 8 }}>
++				<button type="button" className="btn btn-sm" onClick={() => handle.current?.sendKey("back")}>{REMOTE_BACK}</button>
++				<button type="button" className="btn btn-sm" onClick={() => handle.current?.sendKey("home")}>{REMOTE_HOME}</button>
++				<button type="button" className="btn btn-sm" onClick={() => handle.current?.sendKey("apps")}>{REMOTE_APPS}</button>
++			</div>
++		</div>
++	);
++}
+diff --git a/web/src/components/android/SettingsPopover.tsx b/web/src/components/android/SettingsPopover.tsx
+index 7fc8cd9b..09438426 100644
+--- a/web/src/components/android/SettingsPopover.tsx
++++ b/web/src/components/android/SettingsPopover.tsx
+@@ -43,8 +43,9 @@ import { androidUi, pageTheme, phonesShown, reloadWith, saveLabel, uiPhonesOpen,
+ import { useOutsidePress } from "../../hooks.ts";
+ import { newTabHref } from "../../tab-phone.ts";
+ import { LOCAL_RUN } from "../../wasmdroid.ts";
+-import { NEW_TAB_NOTE, NEW_TAB_PHONE, PHONE_LABEL, PHONES_LABEL, SHARE_BETA_HINT, SHARE_BETA_LABEL, SHARE_LABEL, SHARE_TIP, THEME_LABEL, phoneRestartNote } from "../../wasmdroid-text.ts";
+-import { CameraIcon, ChevronIcon, DiskIcon, DownloadIcon, FlagIcon, HelpIcon, ListIcon, PhonesIcon, RebootIcon, ShareIcon, SlidersIcon, StopIcon, TrashIcon } from "../icons.tsx";
++import { NEW_TAB_NOTE, NEW_TAB_PHONE, PHONE_LABEL, PHONES_LABEL, REMOTE_LABEL, SETUP_AGAIN, SETUP_DEVMODE, SHARE_BETA_HINT, SHARE_BETA_LABEL, SHARE_LABEL, SHARE_TIP, THEME_LABEL, phoneRestartNote } from "../../wasmdroid-text.ts";
++import { CameraIcon, ChevronIcon, DiskIcon, DownloadIcon, FlagIcon, HelpIcon, ListIcon, PhoneIcon, PhonesIcon, RebootIcon, ShareIcon, SlidersIcon, StopIcon, SysIcon, TrashIcon } from "../icons.tsx";
++import { DEV_MODE_KEY, OPEN_SETUP_EVENT, REMOTE_OPEN_EVENT, developerModeOf } from "../../dls-settings.ts";
+ import {
+ 	CANCEL_LABEL, DELETE_DOWNLOAD_LABEL, DELETE_LABEL, DOWNLOAD_LABEL, NO_STORAGE, REPORT_PROBLEM_LABEL, RESTART_LABEL, SAVE_PHONE_LABEL, canDelete, deleteAsk, deleteDownloadNote,
+ 	DOWNLOAD_TIP, SAVE_PHONE_TIP, restartNote,
+@@ -69,6 +70,23 @@ export function SettingsPopover({ children }: { children: ReactNode }) {
+ 	const box = useRef<HTMLDivElement>(null);
+ 	const [look, setLook] = useState<ThemePref>(() => pageTheme.pref());
+ 	const [reporting, setReporting] = useState(false);
++	const [devmode, setDevmode] = useState(() => {
++		try {
++			return developerModeOf(localStorage.getItem(DEV_MODE_KEY));
++		} catch {
++			return false;
++		}
++	});
++	// Developer Mode writes the same key the wizard does; DebugPanel hears this tab's own write through the event.
++	const toggleDevmode = () => {
++		const next = !devmode;
++		setDevmode(next);
++		try {
++			if (next) localStorage.setItem(DEV_MODE_KEY, "1");
++			else localStorage.removeItem(DEV_MODE_KEY);
++		} catch {}
++		dispatchEvent(new StorageEvent("storage", { key: DEV_MODE_KEY }));
++	};
+ 	const close = (focus: boolean) => {
+ 		androidUi.set({ popover: false });
+ 		if (focus) document.getElementById("settings")?.focus();
+@@ -175,6 +193,10 @@ export function SettingsPopover({ children }: { children: ReactNode }) {
+ 							))}
+ 						</span>
+ 					</div>
++					<div className="cc-card-row">
++						<span>{SETUP_DEVMODE}</span>
++						<button type="button" role="switch" aria-checked={devmode} aria-label={SETUP_DEVMODE} className="dbg-switch" onClick={toggleDevmode} />
++					</div>
+ 				</div>
+ 				<p className="android-pop-note cc-card-note">{phoneRestartNote(screen)}</p>
+ 				<RelayRow />
+@@ -190,6 +212,8 @@ export function SettingsPopover({ children }: { children: ReactNode }) {
+ 					onClick={() => androidUi.set((s) => ({ advanced: !s.advanced }))}>
+ 					<SlidersIcon size={16} /><span>Advanced</span><ChevronIcon size={11} className="cc-link-chev" />
+ 				</button>
++				<button type="button" className="cc-link-tile" onClick={() => { androidUi.set({ popover: false }); dispatchEvent(new Event(REMOTE_OPEN_EVENT)); }}><PhoneIcon size={16} /><span>{REMOTE_LABEL}</span></button>
++				<button type="button" className="cc-link-tile" onClick={() => { androidUi.set({ popover: false }); dispatchEvent(new Event(OPEN_SETUP_EVENT)); }}><SysIcon size={16} /><span>{SETUP_AGAIN}</span></button>
+ 				<button id="android-settings-close" type="button" className="cc-link android-pop-close" onClick={() => close(true)}>Close</button>
+ 			</nav>
+ 			<div id="android-report" className="cc-report" hidden={!reporting}>{report && <ReportLinks links={report} />}</div>
+diff --git a/web/src/components/android/SetupWizard.tsx b/web/src/components/android/SetupWizard.tsx
+new file mode 100644
+index 00000000..1303a86c
+--- /dev/null
++++ b/web/src/components/android/SetupWizard.tsx
+@@ -0,0 +1,263 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// DLS Droid's first-launch setup (Dialog size sheet): Check this device (dls-hwcheck: each component optimal ✓,
++// partial — or critical ✕; a critical verdict asks for the risks tick), Personalize (the Android version from the
++// build's versions.json beside the honest unavailable builds, a custom erofs/ext4 image URL checked by its first
++// bytes, the CPU profile (2 boots fresh only), the RAM pick, internet, the guest battery's source and Developer
++// Mode), then Install: every choice lands in the wasmdroid.* localStorage keys (dls-settings.ts) and, on the first
++// launch, the page reloads so the boot takes them. Esc or Cancel and exit closes it leaving the landing usable;
++// Settings' "Set up again" tile (OPEN_SETUP_EVENT) reopens it any time. All words: wasmdroid-text.ts.
++import { useEffect, useMemo, useState } from "react";
++import { ANDROID_KEY, ANDROID_VERSIONS, VERSIONS } from "../../android-versions.ts";
++import { CPUS_KEY } from "../../android-manifest.ts";
++import { collectHwFacts, evaluateHw, hwMark, hwOverall, type HwStatus } from "../../dls-hwcheck.ts";
++import { checkCustomImageUrl, isBootableImage, sniffImageFormat } from "../../dls-custom-image.ts";
++import { UNAVAILABLE_VERSIONS, defaultVersionOf, parseVersionsJson, type DlsVersionEntry } from "../../dls-versions.ts";
++import {
++	BATTERY_KEY, CUSTOM_IMAGE_KEY, DEV_MODE_KEY, INTERNET_KEY, OPEN_SETUP_EVENT, RAM_KEY, RAM_PRESETS, SETUP_KEY,
++	batteryModeOf, developerModeOf, internetOffOf, ramOf, setupDoneOf, type BatteryMode, type RamMiB,
++} from "../../dls-settings.ts";
++import { AlertButton, AlertContent, Dialog } from "../Dialog.tsx";
++import {
++	SETUP_BACK, SETUP_BATTERY, SETUP_BATTERY_FULL, SETUP_BATTERY_REAL, SETUP_CONTINUE, SETUP_CPU, SETUP_CPU_NOTE,
++	SETUP_CUSTOM_BAD, SETUP_CUSTOM_HINT, SETUP_CUSTOM_OK, SETUP_CUSTOM_REFUSED, SETUP_CUSTOM_URL, SETUP_DEVMODE,
++	SETUP_DEVMODE_NOTE, SETUP_EXIT, SETUP_HW_BAD, SETUP_HW_NOTE, SETUP_HW_OK, SETUP_HW_PARTIAL, SETUP_INSTALL_MSG,
++	SETUP_INTERNET, SETUP_INTERNET_NOTE, SETUP_INTRO, SETUP_OFF, SETUP_ON, SETUP_RAM, SETUP_RISKS, SETUP_RISKS_CONFIRM, SETUP_START,
++	SETUP_STEP_HW, SETUP_STEP_INSTALL, SETUP_STEP_PERSONAL, SETUP_TITLE, SETUP_VERSION, SETUP_VERSION_OFF,
++} from "../../wasmdroid-text.ts";
++
++const read = (key: string): string | null => {
++	try {
++		return localStorage.getItem(key);
++	} catch {
++		return null;
++	}
++};
++const write = (key: string, value: string | null): void => {
++	try {
++		if (value === null) localStorage.removeItem(key);
++		else localStorage.setItem(key, value);
++	} catch {}
++};
++/** The versions list when versions.json cannot be read: this build's own builds, plus the unavailable ones. */
++const fallbackVersions = (): DlsVersionEntry[] => {
++	const own: DlsVersionEntry[] = ANDROID_VERSIONS.map((id) => ({
++		id, label: `Android ${id}`, lineage: VERSIONS[id].lineage, available: true, image: null, snapshot: null,
++		recommended: { cpus: 4, memoryMiB: 2048 },
++	}));
++	const ids = new Set(own.map((e) => e.id));
++	return [...own, ...UNAVAILABLE_VERSIONS.filter((e) => !ids.has(e.id))].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
++};
++const hwWord = (status: HwStatus): string => (status === "ok" ? SETUP_HW_OK : status === "partial" ? SETUP_HW_PARTIAL : SETUP_HW_BAD);
++
++export function SetupWizard() {
++	/** The very first launch (no setup-done mark): finishing reloads, so the boot reads the choices just written. */
++	const [first] = useState(() => !setupDoneOf(read(SETUP_KEY)));
++	const [open, setOpen] = useState(first);
++	const [step, setStep] = useState(0);
++	const [risks, setRisks] = useState(false);
++	const [version, setVersion] = useState<string>(() => read(ANDROID_KEY) ?? "17");
++	const [versions, setVersions] = useState<DlsVersionEntry[]>([]);
++	const [customUrl, setCustomUrl] = useState<string>(() => read(CUSTOM_IMAGE_KEY) ?? "");
++	const [customNote, setCustomNote] = useState<string | null>(null);
++	const [customBad, setCustomBad] = useState(false);
++	const [cpu, setCpu] = useState<number>(() => {
++		const r = read(CPUS_KEY);
++		return r === "2" ? 2 : r === "8" ? 8 : 4;
++	});
++	const [ram, setRam] = useState<RamMiB>(() => ramOf(read(RAM_KEY)));
++	const [internet, setInternet] = useState<boolean>(() => !internetOffOf(read(INTERNET_KEY)));
++	const [battery, setBattery] = useState<BatteryMode>(() => batteryModeOf(read(BATTERY_KEY)));
++	const [devmode, setDevmode] = useState<boolean>(() => developerModeOf(read(DEV_MODE_KEY)));
++
++	// The hardware facts are read when the wizard opens (a canvas probe, nothing sent anywhere).
++	const checks = useMemo(() => (open ? evaluateHw(collectHwFacts()) : []), [open]);
++	const overall = hwOverall(checks);
++
++	// Settings' "Set up again" tile (OPEN_SETUP_EVENT, dls-settings.ts).
++	useEffect(() => {
++		const reopen = () => {
++			setStep(0);
++			setOpen(true);
++		};
++		addEventListener(OPEN_SETUP_EVENT, reopen);
++		return () => removeEventListener(OPEN_SETUP_EVENT, reopen);
++	}, []);
++
++	// versions.json, written by the build beside android-release.json (this page's own folder).
++	useEffect(() => {
++		if (!open) return;
++		let stopped = false;
++		void fetch(new URL("versions.json", location.href).href, { headers: { accept: "application/json" } })
++			.then(async (r) => (r.ok ? (await r.json()) as unknown : null))
++			.then((json) => {
++				if (stopped) return;
++				setVersions(json ? parseVersionsJson(json) : fallbackVersions());
++				if (json && !read(ANDROID_KEY)) setVersion(defaultVersionOf(json));
++			})
++			.catch(() => { if (!stopped) setVersions(fallbackVersions()); });
++		return () => { stopped = true; };
++	}, [open]);
++
++	/** The custom image's first bytes (erofs/ext4 only: the guest reads nothing else): ok, refused or not bootable. */
++	const checkCustom = () => {
++		const t = customUrl.trim();
++		if (!t) {
++			setCustomNote(null);
++			setCustomBad(false);
++			return;
++		}
++		const checked = checkCustomImageUrl(t);
++		if ("refused" in checked) {
++			setCustomNote(SETUP_CUSTOM_REFUSED);
++			setCustomBad(true);
++			return;
++		}
++		void fetch(checked.url, { headers: { Range: "bytes=0-65535" } })
++			.then(async (r) => {
++				if (!r.ok && r.status !== 206) throw new Error(`HTTP ${r.status}`);
++				return sniffImageFormat(new Uint8Array(await r.arrayBuffer()));
++			})
++			.then((format) => {
++				if (isBootableImage(format)) {
++					setCustomNote(SETUP_CUSTOM_OK);
++					setCustomBad(false);
++				} else {
++					setCustomNote(SETUP_CUSTOM_BAD);
++					setCustomBad(true);
++				}
++			})
++			.catch(() => {
++				setCustomNote(SETUP_CUSTOM_BAD);
++				setCustomBad(true);
++			});
++	};
++
++	const exit = () => setOpen(false);
++	const finish = () => {
++		write(SETUP_KEY, "1");
++		write(DEV_MODE_KEY, devmode ? "1" : null);
++		write(INTERNET_KEY, internet ? null : "off");
++		write(BATTERY_KEY, battery === "real" ? "real" : null);
++		write(RAM_KEY, String(ram));
++		write(CPUS_KEY, String(cpu));
++		write(ANDROID_KEY, version);
++		const t = customUrl.trim();
++		const checked = t ? checkCustomImageUrl(t) : null;
++		write(CUSTOM_IMAGE_KEY, checked && !("refused" in checked) && !customBad ? checked.url : null);
++		// DebugPanel reads Developer Mode on a storage event; this tab's own write fires none.
++		dispatchEvent(new StorageEvent("storage", { key: DEV_MODE_KEY }));
++		setOpen(false);
++		if (first) location.reload();
++	};
++
++	if (!open) return null;
++	const bad = step === 0 && overall === "bad";
++	const seg = <T extends string | number>(label: string, options: readonly T[], value: T, name: string, set: (v: T) => void) => (
++		<div className="cc-card-row" role="radiogroup" aria-label={label}>
++			<span>{label}</span>
++			<span className="android-seg">
++				{options.map((o) => (
++					<label key={String(o)} className="android-seg-item">
++						<input type="radio" name={name} className="sr-only" checked={value === o} onChange={() => set(o)} />
++						{typeof o === "number" && name === "dls-ram" ? `${o} MiB` : typeof o === "number" ? `${o} CPUs` : String(o)}
++					</label>
++				))}
++			</span>
++		</div>
++	);
++	return (
++		<Dialog id="dls-setup" open={open} onCancel={exit} size="sheet" labelledBy="dls-setup-title" describedBy="dls-setup-msg">
++			<AlertContent id="dls-setup" title={SETUP_TITLE} msg={step === 0 ? SETUP_INTRO : undefined}
++				actions={<>
++					<AlertButton kind="primary" onClick={exit}>{SETUP_EXIT}</AlertButton>
++					{step > 0 && <AlertButton onClick={() => setStep(step - 1)}>{SETUP_BACK}</AlertButton>}
++					{step < 2
++						? <AlertButton kind={bad ? "secondary" : "primary"} disabled={bad && !risks} onClick={() => setStep(step + 1)}>{bad ? SETUP_RISKS : SETUP_CONTINUE}</AlertButton>
++						: <AlertButton kind="primary" disabled={customBad} onClick={finish}>{SETUP_START}</AlertButton>}
++				</>}>
++				<p className="android-pop-note" role="status">
++					{step === 0 ? SETUP_STEP_HW : step === 1 ? SETUP_STEP_PERSONAL : SETUP_STEP_INSTALL} — {step + 1}/3
++				</p>
++				{step === 0 && (
++					<div className="dls-setup-hw">
++						<ul className="dls-setup-checks">
++							{checks.map((c) => (
++								<li key={c.id}><b aria-hidden="true">{hwMark(c.status)}</b> {c.label}: {c.detail} ({hwWord(c.status)})</li>
++							))}
++						</ul>
++						<p className="android-pop-note">{SETUP_HW_NOTE}</p>
++						{overall === "bad" && (
++							<label className="dls-setup-risks">
++								<input type="checkbox" checked={risks} onChange={(e) => setRisks(e.currentTarget.checked)} /> {SETUP_RISKS_CONFIRM}
++							</label>
++						)}
++					</div>
++				)}
++				{step === 1 && (
++					<div className="cc-card dls-setup-personal">
++						<div className="cc-card-row">
++							<label htmlFor="dls-setup-version">{SETUP_VERSION}</label>
++							<select id="dls-setup-version" className="field h-7 px-2" value={version} onChange={(e) => setVersion(e.currentTarget.value)}>
++								{versions.map((v) => (
++									<option key={v.id} value={v.id} disabled={!v.available}>
++										{v.label}{v.lineage ? ` (LineageOS ${v.lineage})` : ""}{v.available ? "" : ` — ${SETUP_VERSION_OFF}`}
++									</option>
++								))}
++							</select>
++						</div>
++						<div className="cc-card-row">
++							<label htmlFor="dls-setup-custom">{SETUP_CUSTOM_URL}</label>
++							<input id="dls-setup-custom" className="field h-7 px-2" type="url" inputMode="url" autoComplete="off" spellCheck={false}
++								value={customUrl} placeholder="https://…/image.erofs"
++								onChange={(e) => { setCustomUrl(e.currentTarget.value); setCustomNote(null); setCustomBad(false); }}
++								onBlur={checkCustom} />
++						</div>
++						<p className="android-pop-note">{SETUP_CUSTOM_HINT}</p>
++						{customNote && <p className="android-pop-note" role="status">{customNote}</p>}
++						{seg(SETUP_CPU, [2, 4, 8] as const, cpu, "dls-cpu", setCpu)}
++						<p className="android-pop-note">{SETUP_CPU_NOTE}</p>
++						{seg(SETUP_RAM, RAM_PRESETS, ram, "dls-ram", setRam)}
++						<div className="cc-card-row">
++							<span>{SETUP_INTERNET}</span>
++							<button type="button" role="switch" aria-checked={internet} aria-label={SETUP_INTERNET} className="dbg-switch"
++								onClick={() => setInternet(!internet)} />
++						</div>
++						<p className="android-pop-note">{SETUP_INTERNET_NOTE}</p>
++						<div className="cc-card-row" role="radiogroup" aria-label={SETUP_BATTERY}>
++							<span>{SETUP_BATTERY}</span>
++							<span className="android-seg">
++								<label className="android-seg-item">
++									<input type="radio" name="dls-battery" className="sr-only" checked={battery === "real"} onChange={() => setBattery("real")} />
++									{SETUP_BATTERY_REAL}
++								</label>
++								<label className="android-seg-item">
++									<input type="radio" name="dls-battery" className="sr-only" checked={battery === "full"} onChange={() => setBattery("full")} />
++									{SETUP_BATTERY_FULL}
++								</label>
++							</span>
++						</div>
++						<div className="cc-card-row">
++							<span>{SETUP_DEVMODE}</span>
++							<button type="button" role="switch" aria-checked={devmode} aria-label={SETUP_DEVMODE} className="dbg-switch"
++								onClick={() => setDevmode(!devmode)} />
++						</div>
++						<p className="android-pop-note">{SETUP_DEVMODE_NOTE}</p>
++					</div>
++				)}
++				{step === 2 && (
++					<div className="dls-setup-install">
++						<p>{SETUP_INSTALL_MSG}</p>
++						<ul className="dls-setup-summary">
++							<li>{SETUP_VERSION}: {versions.find((v) => v.id === version)?.label ?? version}</li>
++							<li>{SETUP_CPU}: {cpu} CPUs</li>
++							<li>{SETUP_RAM}: {ram} MiB</li>
++							<li>{SETUP_INTERNET}: {internet ? SETUP_ON : SETUP_OFF}</li>
++							{customUrl.trim() && !customBad && <li>{SETUP_CUSTOM_URL}: {customUrl.trim()}</li>}
++						</ul>
++					</div>
++				)}
++			</AlertContent>
++		</Dialog>
++	);
++}
+diff --git a/web/src/components/android/TermPane.tsx b/web/src/components/android/TermPane.tsx
+new file mode 100644
+index 00000000..a214faac
+--- /dev/null
++++ b/web/src/components/android/TermPane.tsx
+@@ -0,0 +1,27 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The Debug panel's Terminal tab (Developer Mode): the root shell's note and its open button, for those who live in
++// Debug. The shell itself is the wide panel or the stacked sheet (TermPanel.tsx, TermSheet.tsx) the button opens;
++// while it runs this tab only says so. The session is android-term.ts's (termApi), gated as its tile is (termOff).
++import { showTerm, termApi, termOff, termShapeFor, useAndroidUi } from "../../android-ui.ts";
++import { TERM_NEW_LABEL, TERM_NOTE, TERM_PANE_OPEN, TERM_STARTING } from "../../wasmdroid-text.ts";
++
++export function TermPane() {
++	const term = useAndroidUi((s) => s.term);
++	const layout = useAndroidUi((s) => s.layout);
++	const off = useAndroidUi(termOff);
++	const open = () => {
++		showTerm();
++		void termApi()?.open(termShapeFor(layout));
++	};
++	return (
++		<div className="dbg-term">
++			<p className="android-pop-note">{TERM_NOTE}</p>
++			{term.state === "opening" && <p role="status">{TERM_STARTING}</p>}
++			{term.state === "ended" && term.note && <p className="android-pop-note">{term.note}</p>}
++			<button type="button" className="btn btn-sm" disabled={off || term.state === "open" || term.state === "opening"} onClick={open}>
++				{term.state === "ended" ? TERM_NEW_LABEL : TERM_PANE_OPEN}
++			</button>
++		</div>
++	);
++}
+diff --git a/web/src/components/android/WebAdbPane.tsx b/web/src/components/android/WebAdbPane.tsx
+new file mode 100644
+index 00000000..1a0d4bfe
+--- /dev/null
++++ b/web/src/components/android/WebAdbPane.tsx
+@@ -0,0 +1,136 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The Debug panel's USB phone tab (Developer Mode, beta): a physical phone over WebUSB/ADB (dls-webadb.ts, a lazy
++// chunk the connect loads). The beta warning first; once connected, the phone's name and serial, Disconnect, a
++// Live View (screencap polling to a canvas, taps and swipes back over `input`), and cloning an app: its APKs pulled
++// off the cabled phone into this tab's phone (cloneApkFiles through apkApi's installer).
++import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
++import { apkApi, uiDebugTab } from "../../android-ui.ts";
++import { cloneApkFiles, connectWebAdb, webUsbSupported, type WebAdbSession } from "../../dls-webadb.ts";
++import {
++	WEBADB_APK_TAB, WEBADB_BETA, WEBADB_CLONE, WEBADB_CLONE_HINT, WEBADB_CONFIRM, WEBADB_CONNECT, WEBADB_CONNECTED,
++	WEBADB_DISCONNECT, WEBADB_FAILED, WEBADB_LIVE, WEBADB_NONE, WEBADB_NOT_SUPPORTED, WEBADB_PACKAGE, WEBADB_TERM_TAB,
++	WEBADB_WARN, apkPaneResult,
++} from "../../wasmdroid-text.ts";
++
++/** How often Live View asks the phone for a new picture (screencap -p). */
++const LIVE_MS = 900;
++
++const failLine = (e: unknown): string => `${WEBADB_FAILED}: ${e instanceof Error ? e.message : String(e)}`;
++
++export function WebAdbPane() {
++	const [session, setSession] = useState<WebAdbSession | null>(null);
++	const [line, setLine] = useState<string | null>(null);
++	const [busy, setBusy] = useState(false);
++	const [pkg, setPkg] = useState("");
++	const canvas = useRef<HTMLCanvasElement>(null);
++	const live = useRef<WebAdbSession | null>(null);
++	const downAt = useRef<{ x: number; y: number } | null>(null);
++
++	// Live View: while connected and this pane is up, poll screencap into the canvas.
++	useEffect(() => {
++		if (!session) return;
++		let stopped = false;
++		const tick = async () => {
++			try {
++				const blob = await session.screencap();
++				if (stopped) return;
++				const bmp = await createImageBitmap(blob);
++				const cv = canvas.current;
++				if (!cv || stopped) return;
++				cv.width = bmp.width;
++				cv.height = bmp.height;
++				cv.getContext("2d")?.drawImage(bmp, 0, 0);
++				bmp.close();
++			} catch {}
++		};
++		void tick();
++		const id = setInterval(() => void tick(), LIVE_MS);
++		return () => { stopped = true; clearInterval(id); };
++	}, [session]);
++
++	// Leaving the tab (or the page) ends the USB session with the pane.
++	useEffect(() => () => { void live.current?.close().catch(() => {}); }, []);
++
++	if (!webUsbSupported()) return <p className="android-pop-note" role="status">{WEBADB_NOT_SUPPORTED}</p>;
++
++	const connect = () => {
++		setBusy(true);
++		setLine(null);
++		void connectWebAdb()
++			.then((s) => { live.current = s; setSession(s); })
++			.catch((e: unknown) => setLine(failLine(e)))
++			.finally(() => setBusy(false));
++	};
++	const disconnect = () => {
++		const s = live.current;
++		live.current = null;
++		setSession(null);
++		setLine(null);
++		void s?.close().catch(() => {});
++	};
++	const clone = () => {
++		if (!session || !pkg.trim()) return;
++		setBusy(true);
++		setLine(null);
++		void (async () => {
++			const files = await cloneApkFiles(session, pkg.trim());
++			const api = apkApi();
++			if (!api) throw new Error("no installer in this tab");
++			for (const f of files) {
++				const run = await api.installFile(f);
++				setLine(apkPaneResult(run.file, run.result));
++			}
++		})()
++			.catch((e: unknown) => setLine(failLine(e)))
++			.finally(() => setBusy(false));
++	};
++	// A press's device pixels: the canvas's own size is the phone's screen (screencap), so map by its box.
++	const point = (e: ReactPointerEvent<HTMLCanvasElement>) => {
++		const cv = e.currentTarget;
++		const r = cv.getBoundingClientRect();
++		return { x: (e.clientX - r.left) * (cv.width / Math.max(1, r.width)), y: (e.clientY - r.top) * (cv.height / Math.max(1, r.height)) };
++	};
++	const pressDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
++		e.currentTarget.setPointerCapture?.(e.pointerId);
++		downAt.current = point(e);
++	};
++	const pressUp = (e: ReactPointerEvent<HTMLCanvasElement>) => {
++		const a = downAt.current;
++		downAt.current = null;
++		if (!a || !live.current) return;
++		const b = point(e);
++		if (Math.hypot(b.x - a.x, b.y - a.y) < 12) void live.current.tap(Math.round(b.x), Math.round(b.y)).catch(() => {});
++		else void live.current.swipe(Math.round(a.x), Math.round(a.y), Math.round(b.x), Math.round(b.y), 300).catch(() => {});
++	};
++	return (
++		<div className="dbg-webadb">
++			<p className="android-pop-note">{WEBADB_WARN} <span className="cc-beta" aria-hidden="true">{WEBADB_BETA}</span></p>
++			{!session ? (
++				<>
++					<p className="android-pop-note" role="status">{WEBADB_NONE}</p>
++					<button type="button" className="btn btn-sm" disabled={busy} onClick={connect}>{busy ? WEBADB_CONNECT : WEBADB_CONFIRM}</button>
++				</>
++			) : (
++				<>
++					<p role="status">{WEBADB_CONNECTED}: {session.name || session.serial}</p>
++					<p className="android-pop-note">{WEBADB_LIVE}</p>
++					<canvas ref={canvas} className="webadb-screen" style={{ width: "100%", borderRadius: 8, background: "#000", touchAction: "none" }}
++						onPointerDown={pressDown} onPointerUp={pressUp} onPointerCancel={() => { downAt.current = null; }} />
++					<div className="dbg-webadb-clone">
++						<label htmlFor="webadb-pkg">{WEBADB_PACKAGE}</label>
++						<input id="webadb-pkg" className="field h-7 px-2" value={pkg} disabled={busy} onChange={(e) => setPkg(e.currentTarget.value)} />
++						<button type="button" className="btn btn-sm" disabled={busy || !pkg.trim()} onClick={clone}>{WEBADB_CLONE}</button>
++						<p className="android-pop-note">{WEBADB_CLONE_HINT}</p>
++					</div>
++					<div className="dbg-webadb-links">
++						<button type="button" className="cc-link" onClick={() => uiDebugTab("term")}>{WEBADB_TERM_TAB}</button>
++						<button type="button" className="cc-link" onClick={() => uiDebugTab("apk")}>{WEBADB_APK_TAB}</button>
++						<button type="button" className="cc-link" onClick={disconnect}>{WEBADB_DISCONNECT}</button>
++					</div>
++				</>
++			)}
++			{line && <p className="android-pop-note" role="alert">{line}</p>}
++		</div>
++	);
++}
+diff --git a/web/src/dls-custom-image.ts b/web/src/dls-custom-image.ts
+new file mode 100644
+index 00000000..7315bc92
+--- /dev/null
++++ b/web/src/dls-custom-image.ts
+@@ -0,0 +1,51 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// A custom system image's checks (pure): the format the kernel's distro reader accepts is only erofs or ext4
++// (js/core/distro.ts), so a qcow2 or a raw disk image is refused here with why, instead of failing at boot.
++
++export type ImageFormat = "erofs" | "ext4" | "qcow2" | "unknown";
++
++/** The image format of its first bytes (64 KiB is plenty: the superblocks sit at 0 and at 1024+56). */
++export function sniffImageFormat(head: Uint8Array): ImageFormat {
++	if (head.length >= 4 && head[0] === 0x51 && head[1] === 0x46 && head[2] === 0x49 && head[3] === 0xfb) return "qcow2";
++	if (head.length >= 4) {
++		const magic = (head[0]! | (head[1]! << 8) | (head[2]! << 16) | (head[3]! << 24)) >>> 0;
++		if (magic === 0xe0f5e1e2) return "erofs"; // EROFS_SUPER_MAGIC_V1, little-endian on disk
++	}
++	if (head.length >= 1082 && (head[1080]! | (head[1081]! << 8)) === 0xef53) return "ext4"; // ext superblock magic at 1024+56
++	return "unknown";
++}
++
++export const isBootableImage = (f: ImageFormat): boolean => f === "erofs" || f === "ext4";
++
++/** The file names the picker offers: the two formats the reader accepts. */
++export const CUSTOM_IMAGE_ACCEPT = ".erofs,.ext4,image/erofs,application/octet-stream";
++
++const LOOPBACK = (h: string) => h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h.endsWith(".localhost");
++
++/**
++ * A custom image's address, checked: https (http only on this computer), no login, no fragment.
++ * The server must also answer Range requests with CORS/CORP, or the cross-origin-isolated page cannot read it;
++ * that shows at the first boot, loudly, rather than here.
++ */
++export function checkCustomImageUrl(text: string): { url: string } | { refused: string } {
++	const t = text.trim();
++	if (!t) return { refused: "empty" };
++	let u: URL;
++	try {
++		u = new URL(t);
++	} catch {
++		return { refused: "not a url" };
++	}
++	if (u.username || u.password) return { refused: "login" };
++	if (u.hash) return { refused: "hash" };
++	if (u.protocol !== "https:" && !(u.protocol === "http:" && LOOPBACK(u.hostname))) return { refused: "scheme" };
++	return { url: u.href };
++}
++
++/** Why a sniffed format will not boot, for the wizard's and the settings' note ("" when it boots). */
++export function imageRefusal(f: ImageFormat): string {
++	if (isBootableImage(f)) return "";
++	if (f === "qcow2") return "qcow2 images are not supported yet: convert the image to erofs or ext4 first";
++	return "neither an erofs nor an ext4 image";
++}
+diff --git a/web/src/dls-hwcheck.ts b/web/src/dls-hwcheck.ts
+new file mode 100644
+index 00000000..4083d928
+--- /dev/null
++++ b/web/src/dls-hwcheck.ts
+@@ -0,0 +1,100 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The setup wizard's first step: what this browser and device can run (dls-hwcheck evaluation is pure, the facts
++// are read by collectHwFacts). Each component is "ok" (✓ optimal), "partial" (— may lag) or "bad" (✕ critical).
++
++export type HwStatus = "ok" | "partial" | "bad";
++export interface HwFacts {
++	isolated: boolean;
++	sharedArrayBuffer: boolean;
++	webgl2: boolean;
++	/** WebAssembly.Suspending (JSPI) exists. */
++	jspi: boolean;
++	cores: number;
++	/** navigator.deviceMemory in GB, null where the browser does not say. */
++	deviceMemoryGb: number | null;
++	/** The WebGL2 renderer's name (WEBGL_debug_renderer_info), null where masked. */
++	gpuRenderer: string | null;
++	secureContext: boolean;
++}
++export interface HwCheck {
++	id: "isolation" | "webgl2" | "jspi" | "cores" | "memory" | "gpu";
++	label: string;
++	status: HwStatus;
++	detail: string;
++}
++
++/** The minimum and recommended machine the full emulator asks for. */
++export const HW_REQUIREMENTS = { coresMin: 4, coresRecommended: 8, memoryGbMin: 4, memoryGbRecommended: 8 } as const;
++
++const WEAK_GPU = /\b(mali-(g57|g52|g51|g71|g72|t8|t7)|adreno (5\d\d|6[0-2]\d))\b/i;
++const SOFTWARE_GPU = /(swiftshader|llvmpipe|softpipe|software rasterizer|angle \(google.*swiftshader)/i;
++
++export function gpuStatusOf(renderer: string | null): { status: HwStatus; software: boolean } {
++	if (!renderer) return { status: "partial", software: false };
++	if (SOFTWARE_GPU.test(renderer)) return { status: "bad", software: true };
++	if (WEAK_GPU.test(renderer)) return { status: "partial", software: false };
++	if (/\bmali\b/i.test(renderer)) return { status: "partial", software: false };
++	return { status: "ok", software: false };
++}
++
++/** Every check of the wizard's first step, in order; the worst status is the verdict. */
++export function evaluateHw(f: HwFacts): HwCheck[] {
++	const r = HW_REQUIREMENTS;
++	const cores: HwStatus = f.cores >= r.coresRecommended ? "ok" : f.cores >= r.coresMin ? "partial" : "bad";
++	const memory: HwStatus =
++		f.deviceMemoryGb === null ? "partial" : f.deviceMemoryGb >= r.memoryGbRecommended ? "ok" : f.deviceMemoryGb >= r.memoryGbMin ? "partial" : "bad";
++	const gpu = gpuStatusOf(f.gpuRenderer);
++	return [
++		{
++			id: "isolation",
++			label: "Cross-origin isolation (SharedArrayBuffer)",
++			status: !f.secureContext || !f.sharedArrayBuffer ? "bad" : f.isolated ? "ok" : "partial",
++			detail: f.isolated ? "SharedArrayBuffer available" : f.sharedArrayBuffer ? "present, page not isolated" : "unavailable (needs HTTPS and COOP/COEP)",
++		},
++		{ id: "webgl2", label: "WebGL2", status: f.webgl2 ? "ok" : "bad", detail: f.webgl2 ? "available" : "unavailable: Android cannot draw" },
++		{ id: "jspi", label: "JSPI (WebAssembly.Suspending)", status: f.jspi ? "ok" : "partial", detail: f.jspi ? "available" : "missing: may fall back and run slower" },
++		{ id: "cores", label: "CPU threads", status: cores, detail: `${f.cores} reported (${r.coresMin} min, ${r.coresRecommended} recommended)` },
++		{
++			id: "memory",
++			label: "Device memory",
++			status: memory,
++			detail: f.deviceMemoryGb === null ? "not reported by this browser" : `about ${f.deviceMemoryGb} GB reported (${r.memoryGbMin} GB min)`,
++		},
++		{
++			id: "gpu",
++			label: "GPU",
++			status: gpu.status,
++			detail: f.gpuRenderer ?? "renderer masked by the browser",
++		},
++	];
++}
++
++export const hwOverall = (checks: readonly HwCheck[]): HwStatus =>
++	checks.some((c) => c.status === "bad") ? "bad" : checks.some((c) => c.status === "partial") ? "partial" : "ok";
++export const hwMark = (status: HwStatus): string => (status === "ok" ? "✓" : status === "partial" ? "—" : "✕");
++
++/** Reads the facts this browser reports; throws nothing (a refused probe reads as its absence). */
++export function collectHwFacts(): HwFacts {
++	let webgl2 = false;
++	let gpuRenderer: string | null = null;
++	try {
++		const gl = document.createElement("canvas").getContext("webgl2");
++		webgl2 = !!gl;
++		if (gl) {
++			const ext = gl.getExtension("WEBGL_debug_renderer_info");
++			const raw = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
++			gpuRenderer = typeof raw === "string" && raw ? raw : null;
++		}
++	} catch {}
++	return {
++		isolated: typeof crossOriginIsolated === "boolean" ? crossOriginIsolated : false,
++		sharedArrayBuffer: typeof SharedArrayBuffer === "function",
++		webgl2,
++		jspi: typeof (WebAssembly as unknown as { Suspending?: unknown }).Suspending === "function",
++		cores: navigator.hardwareConcurrency || 1,
++		deviceMemoryGb: (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? null,
++		gpuRenderer,
++		secureContext: isSecureContext,
++	};
++}
+diff --git a/web/src/dls-pwa.ts b/web/src/dls-pwa.ts
+new file mode 100644
+index 00000000..5a20ddb7
+--- /dev/null
++++ b/web/src/dls-pwa.ts
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The PWA install prompt's small state (pure part) and which requests the service worker may cache. vm-sw.js
++// keeps the same rule in plain script: only a release's hashed assets; navigations always pass through, so the
++// server's COOP/COEP headers (and with them SharedArrayBuffer) are never replaced by the worker.
++
++/** The deferred beforeinstallprompt event (only its used surface). */
++export interface InstallPromptEvent extends Event {
++	prompt(): Promise<void>;
++	userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
++}
++
++export type InstallState = "unavailable" | "available" | "installed" | "prompting";
++
++/** The install button's state machine: a prompt offered, taken once, then gone for this load. */
++export class InstallPrompt {
++	#event: InstallPromptEvent | null = null;
++	#state: InstallState = "unavailable";
++
++	/** A beforeinstallprompt arrived: offer the button. */
++	defer(e: InstallPromptEvent): void {
++		if (this.#state === "installed") return;
++		this.#event = e;
++		this.#state = "available";
++	}
++	/** The browser says the app is installed (display-mode standalone, or appinstalled). */
++	installed(): void {
++		this.#event = null;
++		this.#state = "installed";
++	}
++	get state(): InstallState {
++		return this.#state;
++	}
++	/** Shows the browser's own install prompt; resolves to whether it was accepted. */
++	async prompt(): Promise<boolean> {
++		const e = this.#event;
++		if (!e || this.#state !== "available") return false;
++		this.#state = "prompting";
++		this.#event = null;
++		try {
++			await e.prompt();
++			const choice = await e.userChoice;
++			this.#state = choice.outcome === "accepted" ? "installed" : "unavailable";
++			return choice.outcome === "accepted";
++		} catch {
++			this.#state = "unavailable";
++			return false;
++		}
++	}
++}
++
++const ASSET_RE = /^\/[^/]+\/assets\/[^/]+\.(?:js|mjs|css|woff2?|svg|png|ico)$/;
++/** Whether a same-origin GET path is a release's hashed asset the worker may cache (never a page, wasm or data). */
++export const isPwaCacheable = (pathname: string): boolean => ASSET_RE.test(pathname);
+diff --git a/web/src/dls-qr.ts b/web/src/dls-qr.ts
+new file mode 100644
+index 00000000..10fee847
+--- /dev/null
++++ b/web/src/dls-qr.ts
+@@ -0,0 +1,269 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// A lightweight QR encoder for Remote Play's link (no dependency: the page ships none). Byte mode at EC
++// level M, versions 1-6 (a link here is well under version 6's 106 bytes); longer text returns null and the
++// sheet shows the link and code as text instead. The matrix is modules[y][x] (true = dark); the best of the
++// eight masks by the penalty rules is chosen, format information written for it.
++
++const REMAINDER_BITS = [0, 0, 7, 7, 7, 7, 7];
++/** EC level M per version: EC codewords per block, and block groups [blocks, data codewords each]. */
++const EC_M: ReadonlyArray<{ per: number; groups: readonly (readonly [number, number])[] }> = [
++	{ per: 0, groups: [] },
++	{ per: 10, groups: [[1, 16]] },
++	{ per: 16, groups: [[1, 28]] },
++	{ per: 26, groups: [[1, 44]] },
++	{ per: 18, groups: [[2, 32]] },
++	{ per: 24, groups: [[2, 43]] },
++	{ per: 16, groups: [[4, 27]] },
++];
++const ALIGN_CENTERS: readonly (readonly number[])[] = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
++
++/** GF(256) tables (primitive polynomial 0x11D), for Reed-Solomon. */
++const EXP = new Uint8Array(512);
++const LOG = new Uint8Array(256);
++{
++	let x = 1;
++	for (let i = 0; i < 255; i++) {
++		EXP[i] = x;
++		LOG[x] = i;
++		x <<= 1;
++		if (x & 0x100) x ^= 0x11d;
++	}
++	for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255]!;
++}
++const gfMul = (a: number, b: number): number => (a && b ? EXP[LOG[a]! + LOG[b]!]! : 0);
++
++/** The EC codewords of one data block (Reed-Solomon over GF(256)). */
++function reedSolomon(data: readonly number[], per: number): number[] {
++	const gen: number[] = [1];
++	for (let i = 0; i < per; i++) {
++		gen.push(0);
++		for (let j = gen.length - 1; j > 0; j--) gen[j] = gfMul(gen[j - 1]!, EXP[i]!) ^ gen[j]!;
++	}
++	const rem = new Array<number>(per).fill(0);
++	for (const b of data) {
++		const factor = b ^ rem.shift()!;
++		rem.push(0);
++		for (let i = 0; i < per; i++) rem[i] = gfMul(gen[i + 1]!, factor) ^ rem[i]!;
++	}
++	return rem;
++}
++
++/** The data codewords (with padding) for `bytes` in byte mode at this version's M capacity. */
++function dataCodewords(bytes: Uint8Array, version: number): number[] {
++	const dataTotal = EC_M[version]!.groups.reduce((s, [n, k]) => s + n * k, 0);
++	const bits: number[] = [];
++	const push = (value: number, len: number) => {
++		for (let i = len - 1; i >= 0; i--) bits.push((value >>> i) & 1);
++	};
++	push(0b0100, 4); // byte mode
++	push(bytes.length, 8); // count (versions 1-9)
++	for (const b of bytes) push(b, 8);
++	const capacity = dataTotal * 8;
++	push(0, Math.min(4, capacity - bits.length)); // terminator
++	while (bits.length % 8) bits.push(0);
++	const out: number[] = [];
++	for (let i = 0; i < bits.length; i += 8) out.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
++	for (let pad = 0xec; out.length < dataTotal; pad ^= 0xec ^ 0x11) out.push(pad);
++	return out;
++}
++
++/** The final message codewords: data blocks interleaved with their EC blocks. */
++function finalCodewords(data: number[], version: number): number[] {
++	const { per, groups } = EC_M[version]!;
++	const blocks: { data: number[]; ec: number[] }[] = [];
++	let at = 0;
++	for (const [n, k] of groups) {
++		for (let i = 0; i < n; i++) {
++			const blk = data.slice(at, at + k);
++			at += k;
++			blocks.push({ data: blk, ec: reedSolomon(blk, per) });
++		}
++	}
++	const out: number[] = [];
++	const maxData = Math.max(...blocks.map((b) => b.data.length));
++	for (let i = 0; i < maxData; i++) for (const b of blocks) if (i < b.data.length) out.push(b.data[i]!);
++	for (let i = 0; i < per; i++) for (const b of blocks) out.push(b.ec[i]!);
++	return out;
++}
++
++type Grid = boolean[][];
++
++/** The function-module map (finders, timing, alignment, reserved format cells) and the base modules. */
++function functionModules(version: number): { mod: Grid; fn: boolean[][] } {
++	const size = version * 4 + 17;
++	const mod: Grid = Array.from({ length: size }, () => new Array<boolean>(size).fill(false));
++	const fn: boolean[][] = Array.from({ length: size }, () => new Array<boolean>(size).fill(false));
++	const set = (x: number, y: number, dark: boolean) => {
++		if (x >= 0 && x < size && y >= 0 && y < size) {
++			mod[y]![x] = dark;
++			fn[y]![x] = true;
++		}
++	};
++	const finder = (x0: number, y0: number) => {
++		for (let dy = -1; dy <= 7; dy++) {
++			for (let dx = -1; dx <= 7; dx++) {
++				const edge = dx === 0 || dx === 6 || dy === 0 || dy === 6;
++				const core = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
++				set(x0 + dx, y0 + dy, edge || core);
++			}
++		}
++	};
++	finder(0, 0);
++	finder(size - 7, 0);
++	finder(0, size - 7);
++	for (let i = 8; i < size - 8; i++) {
++		set(6, i, i % 2 === 0);
++		set(i, 6, i % 2 === 0);
++	}
++	const centers = ALIGN_CENTERS[version]!;
++	for (const cy of centers) {
++		for (const cx of centers) {
++			if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) continue;
++			for (let dy = -2; dy <= 2; dy++) {
++				for (let dx = -2; dx <= 2; dx++) {
++					const ring = Math.max(Math.abs(dx), Math.abs(dy)) === 2;
++					set(cx + dx, cy + dy, ring || (dx === 0 && dy === 0));
++				}
++			}
++		}
++	}
++	// Reserve the format information cells (values written per mask later) and the dark module.
++	for (let i = 0; i < 9; i++) {
++		set(8, i, false);
++		set(i, 8, false);
++	}
++	for (let i = 0; i < 8; i++) {
++		set(size - 1 - i, 8, false);
++		set(8, size - 1 - i, false);
++	}
++	set(8, size - 8, true); // dark module
++	return { mod, fn };
++}
++
++const getBit = (x: number, i: number): boolean => ((x >>> i) & 1) !== 0;
++
++/** The 15-bit format information for EC level M and a mask (BCH(15,5), masked as the spec writes). */
++function formatBits(mask: number): number {
++	let data = (0b00 << 3) | mask; // M = 00
++	let rem = data;
++	for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
++	return ((data << 10) | rem) ^ 0x5412;
++}
++
++function drawFormat(mod: Grid, mask: number): void {
++	const size = mod.length;
++	const bits = formatBits(mask);
++	const at = (x: number, y: number, i: number) => {
++		mod[y]![x] = getBit(bits, i);
++	};
++	for (let i = 0; i <= 5; i++) at(8, i, i);
++	at(8, 7, 6);
++	at(8, 8, 7);
++	at(7, 8, 8);
++	for (let i = 9; i < 15; i++) at(14 - i, 8, i);
++	for (let i = 0; i < 8; i++) at(size - 1 - i, 8, i);
++	for (let i = 8; i < 15; i++) at(8, size - 15 + i, i);
++	mod[size - 8]![8] = true; // dark module
++}
++
++const MASK_FN: readonly ((x: number, y: number) => boolean)[] = [
++	(x, y) => (x + y) % 2 === 0,
++	(_x, y) => y % 2 === 0,
++	(x) => x % 3 === 0,
++	(x, y) => (x + y) % 3 === 0,
++	(x, y) => (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0,
++	(x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
++	(x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0,
++	(x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0,
++];
++
++/** The penalty score of a finished matrix (the spec's four rules, as decoders' encoders count them). */
++function penalty(mod: Grid): number {
++	const size = mod.length;
++	let score = 0;
++	const line = (cells: boolean[]) => {
++		let runColor = cells[0];
++		let run = 1;
++		for (let i = 1; i <= size; i++) {
++			if (i < size && cells[i] === runColor) run++;
++			else {
++				if (run >= 5) score += run - 2;
++				runColor = cells[i]!;
++				run = 1;
++			}
++		}
++		for (let i = 0; i + 6 < size; i++) {
++			const pat = cells.slice(i, i + 7);
++			if (pat.join(",") === "true,false,true,true,true,false,true") {
++				const before = i >= 4 && cells.slice(i - 4, i).every((c) => !c);
++				const after = i + 11 <= size && cells.slice(i + 7, i + 11).every((c) => !c);
++				if (before || after) score += 40;
++			}
++		}
++	};
++	for (let y = 0; y < size; y++) line(mod[y]!);
++	for (let x = 0; x < size; x++) line(mod.map((row) => row[x]!));
++	for (let y = 0; y + 1 < size; y++) {
++		for (let x = 0; x + 1 < size; x++) {
++			const c = mod[y]![x];
++			if (c === mod[y]![x + 1] && c === mod[y + 1]![x] && c === mod[y + 1]![x + 1]) score += 3;
++		}
++	}
++	let dark = 0;
++	for (const row of mod) for (const c of row) if (c) dark++;
++	const percent = Math.floor((dark * 100) / (size * size));
++	const lo = Math.floor(percent / 5) * 5;
++	const hi = Math.ceil(percent / 5) * 5;
++	score += (Math.min(Math.abs(lo - 50), Math.abs(hi - 50)) / 5) * 10;
++	return score;
++}
++
++/** The smallest version 1-6 holding `bytes` in byte mode at M, else null (the caller shows text instead). */
++export function qrVersionFor(byteLength: number): number | null {
++	for (let v = 1; v <= 6; v++) {
++		const dataTotal = EC_M[v]!.groups.reduce((s, [n, k]) => s + n * k, 0);
++		if (byteLength <= dataTotal - 2) return v; // mode + count take 12 bits: 2 codewords with the terminator
++	}
++	return null;
++}
++
++/** The QR matrix of `text` (UTF-8 byte mode), or null past version 6-M. modules[y][x], true = dark. */
++export function qrMatrix(text: string): { size: number; version: number; modules: boolean[][] } | null {
++	const bytes = new TextEncoder().encode(text);
++	const version = qrVersionFor(bytes.length);
++	if (!version) return null;
++	const data = finalCodewords(dataCodewords(bytes, version), version);
++	const totalBits = data.length * 8 + REMAINDER_BITS[version]!;
++	const { mod: base, fn } = functionModules(version);
++	const size = base.length;
++	let best: Grid | null = null;
++	let bestScore = Infinity;
++	for (let mask = 0; mask < 8; mask++) {
++		const mod = base.map((row) => [...row]);
++		const invert = MASK_FN[mask]!;
++		const bitAt = (i: number): boolean => (i < data.length * 8 ? getBit(data[i >>> 3]!, 7 - (i & 7)) : false);
++		let i = 0;
++		for (let right = size - 1; right >= 1; right -= 2) {
++			if (right === 6) right = 5;
++			for (let vertical = 0; vertical < size; vertical++) {
++				for (let j = 0; j < 2; j++) {
++					const x = right - j;
++					const upward = ((right + 1) & 2) === 0;
++					const y = upward ? size - 1 - vertical : vertical;
++					if (!fn[y]![x] && i < totalBits) {
++						mod[y]![x] = bitAt(i) !== invert(x, y);
++						i++;
++					}
++				}
++			}
++		}
++		drawFormat(mod, mask);
++		const score = penalty(mod);
++		if (score < bestScore) {
++			bestScore = score;
++			best = mod;
++		}
++	}
++	return { size, version, modules: best! };
++}
+diff --git a/web/src/dls-settings.ts b/web/src/dls-settings.ts
+new file mode 100644
+index 00000000..766a0447
+--- /dev/null
++++ b/web/src/dls-settings.ts
+@@ -0,0 +1,79 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// DLS Droid's own choices, kept under the wasmdroid.* localStorage keys (never renamed: a renamed key loses the
++// visitor's settings). Pure parsing and validation; the page reads and writes the storage itself. A RAM pick and
++// the internet switch apply to a fresh boot's next session; a restored phone keeps what its snapshot recorded.
++
++/** The setup wizard finished (localStorage wasmdroid.setup). */
++export const SETUP_KEY = "wasmdroid.setup";
++/** Developer Mode: advanced Debug tabs (localStorage wasmdroid.developer-mode, "1"). */
++export const DEV_MODE_KEY = "wasmdroid.developer-mode";
++/** The phone's internet choice (localStorage wasmdroid.internet, "off" or absent). */
++export const INTERNET_KEY = "wasmdroid.internet";
++/** The guest battery's source (localStorage wasmdroid.battery: "real" or absent for 100% on mains). */
++export const BATTERY_KEY = "wasmdroid.battery";
++/** The fresh phone's guest memory (localStorage wasmdroid.ram, MiB). */
++export const RAM_KEY = "wasmdroid.ram";
++/** A typed Remote Play signaling server (localStorage wasmdroid.remote-signaling). */
++export const SIGNALING_KEY = "wasmdroid.remote-signaling";
++/** A custom image's URL (localStorage wasmdroid.custom-image). */
++export const CUSTOM_IMAGE_KEY = "wasmdroid.custom-image";
++/** The remote-only choice of a phone (localStorage wasmdroid.remote-choice: "pc" or "local"). */
++export const REMOTE_CHOICE_KEY = "wasmdroid.remote-choice";
++/** The WebUSB ADB keypair's private key, PKCS#8 base64 (localStorage wasmdroid.usb-key): kept so a phone's
++ * "allow this computer" answer stands across visits (dls-webadb.ts). */
++export const USB_KEY_KEY = "wasmdroid.usb-key";
++/** Open Remote Play's sheet (SettingsPopover's tile dispatches it; RemoteSheet listens). */
++export const REMOTE_OPEN_EVENT = "dls:open-remote";
++/** Open Remote Play's guest stage with a connect (RemoteSheet's phone side dispatches it; RemoteStage listens). */
++export const REMOTE_STAGE_EVENT = "dls:remote-stage";
++/** Reopen the setup wizard (SettingsPopover's tile dispatches it; SetupWizard listens). */
++export const OPEN_SETUP_EVENT = "dls:open-setup";
++/** The guest memories a fresh phone may run (MiB); a restored phone's is its snapshot's. */
++export const RAM_PRESETS = [1024, 1536, 2048] as const;
++export type RamMiB = (typeof RAM_PRESETS)[number];
++
++export const setupDoneOf = (stored: string | null): boolean => stored === "1";
++export const developerModeOf = (stored: string | null): boolean => stored === "1";
++export const internetOffOf = (stored: string | null): boolean => stored === "off";
++export type BatteryMode = "real" | "full";
++export const batteryModeOf = (stored: string | null): BatteryMode => (stored === "real" ? "real" : "full");
++/** The stored RAM pick, else the full phone's 2048 MiB. */
++export const ramOf = (stored: string | null): RamMiB =>
++	RAM_PRESETS.includes(Number(stored) as RamMiB) ? (Number(stored) as RamMiB) : 2048;
++/** A fresh phone's memory: Lite's is fixed by its release; a full fresh phone takes the pick. */
++export const freshRamMiB = (variant: "full" | "lite", stored: string | null, liteMiB = 1536): number =>
++	variant === "lite" ? liteMiB : ramOf(stored);
++
++/** A signaling server address, checked like a typed relay: ws/wss, no login, no fragment, wss off this computer. */
++export function checkSignalingUrl(text: string): { url: string; host: string } | { refused: string } {
++	const t = text.trim();
++	if (!t) return { refused: "empty" };
++	let u: URL;
++	try {
++		u = new URL(t);
++	} catch {
++		return { refused: "not a url" };
++	}
++	if (u.protocol !== "ws:" && u.protocol !== "wss:") return { refused: "scheme" };
++	if (u.username || u.password) return { refused: "login" };
++	if (u.href.includes("#")) return { refused: "hash" };
++	const loopback = u.hostname === "localhost" || u.hostname === "127.0.0.1" || u.hostname === "[::1]" || u.hostname.endsWith(".localhost");
++	if (u.protocol === "ws:" && !loopback) return { refused: "needs wss" };
++	u.pathname = u.pathname.replace(/\/+$/, "");
++	return { url: u.href.replace(/\/$/, ""), host: u.host };
++}
++
++/**
++ * The Remote Play signaling base (`.../remote`): a typed setting wins, else the build's
++ * VITE_REMOTE_SIGNALING_URL, else this site's own /remote/ rooms on its host.
++ */
++export function signalingBaseOf(o: { stored: string | null; built?: string | null; protocol: string; host: string }): string {
++	for (const v of [o.stored, o.built]) {
++		if (!v) continue;
++		const c = checkSignalingUrl(v);
++		if (!("refused" in c)) return c.url;
++	}
++	const ws = o.protocol === "https:" ? "wss:" : "ws:";
++	return `${ws}//${o.host}/remote`;
++}
+diff --git a/web/src/dls-versions.ts b/web/src/dls-versions.ts
+new file mode 100644
+index 00000000..2aa7bf22
+--- /dev/null
++++ b/web/src/dls-versions.ts
+@@ -0,0 +1,72 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The versions the setup wizard offers (versions.json, written by the build beside android-release.json): the
++// served Androids with their image and snapshot facts, and the honest unavailable ones (11 and 12 have no built
++// image yet). Parsing is pure and forgiving: a missing or broken file falls back to the entries below.
++
++export interface DlsVersionEntry {
++	/** "15", "16", "17", or a future build's id. */
++	id: string;
++	label: string;
++	lineage?: string;
++	available: boolean;
++	image: { url: string; sha256: string; size: number; format: string } | null;
++	snapshot: { setsIndex: string | null; saved: readonly string[] } | null;
++	recommended: { cpus: number; memoryMiB: number };
++}
++
++/** Entries for builds this page has no image for: shown disabled until their images are built and served. */
++export const UNAVAILABLE_VERSIONS: readonly DlsVersionEntry[] = [
++	{
++		id: "11", label: "Android 11", available: false, image: null, snapshot: null,
++		recommended: { cpus: 2, memoryMiB: 1024 },
++	},
++	{
++		id: "12", label: "Android 12", available: false, image: null, snapshot: null,
++		recommended: { cpus: 2, memoryMiB: 1536 },
++	},
++];
++
++const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
++
++function entryOf(v: unknown): DlsVersionEntry | null {
++	if (!isObj(v) || typeof v.id !== "string" || !/^[0-9A-Za-z._-]{1,16}$/.test(v.id)) return null;
++	const img = isObj(v.image) ? v.image : null;
++	const snap = isObj(v.snapshot) ? v.snapshot : null;
++	const rec = isObj(v.recommended) ? v.recommended : {};
++	const num = (x: unknown, d: number) => (typeof x === "number" && Number.isFinite(x) && x > 0 ? x : d);
++	return {
++		id: v.id,
++		label: typeof v.label === "string" && v.label ? v.label : `Android ${v.id}`,
++		...(typeof v.lineage === "string" && v.lineage ? { lineage: v.lineage } : {}),
++		available: v.available === true && !!img && typeof img.url === "string",
++		image:
++			img && typeof img.url === "string"
++				? {
++						url: img.url,
++						sha256: typeof img.sha256 === "string" ? img.sha256 : "",
++						size: num(img.size, 0),
++						format: typeof img.format === "string" ? img.format : "erofs",
++					}
++				: null,
++		snapshot: snap
++			? {
++					setsIndex: typeof snap.setsIndex === "string" ? snap.setsIndex : null,
++					saved: Array.isArray(snap.saved) ? snap.saved.filter((s): s is string => typeof s === "string") : [],
++				}
++			: null,
++		recommended: { cpus: num(rec.cpus, 4), memoryMiB: num(rec.memoryMiB, 2048) },
++	};
++}
++
++/** versions.json as the wizard reads it: its entries, with the unavailable builds appended where absent. */
++export function parseVersionsJson(json: unknown): DlsVersionEntry[] {
++	const list = isObj(json) && Array.isArray(json.versions) ? json.versions.map(entryOf).filter((e) => e !== null) : [];
++	const ids = new Set(list.map((e) => e.id));
++	for (const u of UNAVAILABLE_VERSIONS) if (!ids.has(u.id)) list.push(u);
++	return list.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
++}
++
++/** The build's default version id (versions.json's `default`), else "17". */
++export const defaultVersionOf = (json: unknown): string =>
++	isObj(json) && typeof json.default === "string" && json.default ? json.default : "17";
+diff --git a/web/src/dls-webadb.ts b/web/src/dls-webadb.ts
+new file mode 100644
+index 00000000..2e7c101d
+--- /dev/null
++++ b/web/src/dls-webadb.ts
+@@ -0,0 +1,167 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// A physical phone over WebUSB (Debug's USB phone tab, beta): the @yume-chan/adb client and its WebUSB
++// daemon transport, loaded as a lazy chunk only when the person connects (never in the page's first load).
++// The ADB keypair is kept in localStorage (wasmdroid.usb-key), so the phone's "allow" answer stands across
++// visits. Live View is screencap polling to a canvas with taps/swipes back over `input`; cloning an app
++// pulls its APKs (pm path) for the emulator's own installer (android-apk.ts, through apkApi).
++
++import { USB_KEY_KEY } from "./dls-settings.ts";
++
++/** This browser can do WebUSB (Chrome on a computer): navigator.usb exists. */
++export const webUsbSupported = (): boolean => typeof navigator !== "undefined" && "usb" in navigator;
++
++type AdbClient = {
++	subprocess: {
++		noneProtocol: {
++			spawnWait(command: string | readonly string[]): Promise<Uint8Array>;
++			spawnWaitText(command: string | readonly string[]): Promise<string>;
++		};
++	};
++	sync(): Promise<{
++		read(filename: string): ReadableStream<Uint8Array>;
++		dispose(): Promise<void>;
++	}>;
++	close(): Promise<void>;
++};
++
++export interface WebAdbSession {
++	/** The phone's serial and product name, as the tab shows them. */
++	serial: string;
++	name: string;
++	/** One command's output (stdout and stderr together, as the none protocol mixes them). */
++	shell(command: string): Promise<string>;
++	/** The screen now, as a PNG blob (screencap -p). */
++	screencap(): Promise<Blob>;
++	tap(x: number, y: number): Promise<void>;
++	swipe(x1: number, y1: number, x2: number, y2: number, ms?: number): Promise<void>;
++	/** A file's bytes off the phone (sync read). */
++	pull(path: string): Promise<Uint8Array>;
++	close(): Promise<void>;
++}
++
++/** The APK paths of `pm path <pkg>` output: `package:/data/app/…/base.apk=pkg` lines (split APKs included). */
++export function apkPathsOf(text: string): string[] {
++	const out: string[] = [];
++	for (const line of text.split(/\r?\n/)) {
++		const t = line.trim();
++		if (!t.startsWith("package:")) continue;
++		const eq = t.lastIndexOf("=");
++		if (eq > "package:".length) out.push(t.slice("package:".length, eq));
++	}
++	return out;
++}
++
++/** `pm path` output's paths as cloneable APK files, each named by its file name (base.apk, split_config…apk). */
++export async function cloneApkFiles(session: Pick<WebAdbSession, "shell" | "pull">, pkg: string): Promise<File[]> {
++	const paths = apkPathsOf(await session.shell(`pm path ${pkg}`));
++	if (!paths.length) throw new Error(`no APK paths for ${pkg}`);
++	const files: File[] = [];
++	for (const p of paths) {
++		const bytes = await session.pull(p);
++		const name = p.slice(p.lastIndexOf("/") + 1) || "base.apk";
++		files.push(new File([bytes.slice().buffer as ArrayBuffer], name, { type: "application/vnd.android.package-archive" }));
++	}
++	return files;
++}
++
++const b64 = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes));
++const unb64 = (text: string): Uint8Array => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
++
++/** The ADB credential store (@yume-chan/adb's AdbCredentialStore): one RSA keypair, kept in localStorage. */
++function credentialStore() {
++	const stored = () => {
++		try {
++			const text = localStorage.getItem(USB_KEY_KEY);
++			return text ? unb64(text) : null;
++		} catch {
++			return null;
++		}
++	};
++	return {
++		async generateKey() {
++			const pair = await crypto.subtle.generateKey(
++				{ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-1" },
++				true,
++				["sign", "verify"],
++			);
++			const buffer = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey));
++			try {
++				localStorage.setItem(USB_KEY_KEY, b64(buffer));
++			} catch {}
++			return { buffer, name: "dlsdroid" };
++		},
++		*iterateKeys() {
++			const key = stored();
++			if (key) yield { buffer: key, name: "dlsdroid" };
++		},
++	};
++}
++
++/**
++ * Connects to a phone the person picks in the browser's USB chooser (a user gesture must own the call):
++ * opens the daemon connection and authenticates. The phone may ask to allow USB debugging: until it is
++ * allowed, authenticate waits there. Throws when WebUSB is absent, the chooser is cancelled, or the
++ * connection/authentication fails; the tab says so without details beyond the message.
++ */
++export async function connectWebAdb(): Promise<WebAdbSession> {
++	if (!webUsbSupported()) throw new Error("no WebUSB");
++	const [{ AdbDaemonWebUsbDeviceManager }, adbLib] = await Promise.all([
++		import("@yume-chan/adb-daemon-webusb"),
++		import("@yume-chan/adb"),
++	]);
++	const manager = AdbDaemonWebUsbDeviceManager.BROWSER;
++	if (!manager) throw new Error("no WebUSB");
++	const device = await manager.requestDevice();
++	if (!device) throw new Error("cancelled");
++	const connection = await device.connect();
++	const transport = await adbLib.AdbDaemonTransport.authenticate({
++		serial: device.serial,
++		connection,
++		credentialStore: credentialStore(),
++		authenticators: adbLib.ADB_DEFAULT_AUTHENTICATORS,
++	});
++	const adb = new adbLib.Adb(transport) as unknown as AdbClient;
++	const shell = async (command: string): Promise<string> => adb.subprocess.noneProtocol.spawnWaitText(command);
++	const pull = async (path: string): Promise<Uint8Array> => {
++		const sync = await adb.sync();
++		try {
++			const reader = sync.read(path).getReader();
++			const chunks: Uint8Array[] = [];
++			for (;;) {
++				const { done, value } = await reader.read();
++				if (done) break;
++				if (value) chunks.push(value);
++			}
++			const total = chunks.reduce((s, c) => s + c.length, 0);
++			const out = new Uint8Array(total);
++			let at = 0;
++			for (const c of chunks) {
++				out.set(c, at);
++				at += c.length;
++			}
++			return out;
++		} finally {
++			await sync.dispose().catch(() => {});
++		}
++	};
++	return {
++		serial: device.serial,
++		name: device.name,
++		shell,
++		async screencap() {
++			const bytes = await adb.subprocess.noneProtocol.spawnWait("screencap -p");
++			return new Blob([bytes.slice().buffer as ArrayBuffer], { type: "image/png" });
++		},
++		async tap(x, y) {
++			await shell(`input tap ${Math.round(x)} ${Math.round(y)}`);
++		},
++		async swipe(x1, y1, x2, y2, ms = 300) {
++			await shell(`input swipe ${Math.round(x1)} ${Math.round(y1)} ${Math.round(x2)} ${Math.round(y2)} ${Math.round(ms)}`);
++		},
++		pull,
++		async close() {
++			await adb.close().catch(() => {});
++		},
++	};
++}
+diff --git a/web/src/env.d.ts b/web/src/env.d.ts
+index 96c6508c..1c1ab005 100644
+--- a/web/src/env.d.ts
++++ b/web/src/env.d.ts
+@@ -30,6 +30,11 @@ declare const __KW_BASE__: string | undefined;
+ /** KW_WISP at build time, split at commas: the page's default Wisp servers (net.ts); empty for the project's own. */
+ declare const __KW_WISP__: readonly string[];
+ 
++/** VITE_REMOTE_SIGNALING_URL at build time: a static deploy's external Remote Play signaling base (dls-settings.ts); undefined where nothing defines it. */
++interface ImportMetaEnv {
++	readonly VITE_REMOTE_SIGNALING_URL?: string;
++}
++
+ /**
+  * The page's kernel and distro images (vite.config.ts, web/scripts/kernel.ts
+  * pageSource()): the base bundle's UP kernel and its SMP one (null without
+diff --git a/web/src/remote-link.ts b/web/src/remote-link.ts
+new file mode 100644
+index 00000000..ec01a197
+--- /dev/null
++++ b/web/src/remote-link.ts
+@@ -0,0 +1,325 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// Remote Play (PC -> phone): the PC's screen canvas as a WebRTC video track to a phone, the phone's touches back
++// over a data channel. Signaling is a room on a WebSocket (the Worker's /remote/, or a typed server: dls-settings'
++// signalingBaseOf) carrying only SDP and ICE; both sides derive the room's code from the link secret (share-key.ts,
++// HKDF under DLS names) and compare check words before the host answers. The room's code is short by design: it
++// expires server-side, is rate-limited, and the host accepts each guest by hand.
++
++import type { TouchInput } from "./android-input.ts";
++import { remoteHostApi, setRemoteAnswer } from "./remote-session.ts";
++import { sdpFingerprint } from "./share-signal.ts";
++import { SECRET_RE, checkWords, newSecret, normFp, shareKeys, type KeyNames, type ShareKeys } from "./share-key.ts";
++
++export const REMOTE_NAMES: KeyNames = Object.freeze({ room: "dls remote room 1", mac: "dls remote mac 1", words: "dls remote words 1" });
++export const REMOTE_HASH = "#remote=";
++const ICE_SERVERS: RTCIceServer[] = [{ urls: "stun:stun.l.google.com:19302" }];
++const CODE_RE = /^([0-9A-F]{8}|[0-9a-f]{32})$/;
++
++/** A new Remote Play link secret (16 random bytes, base64url): share-key.ts's, for links of every kind. */
++export const newRemoteSecret = (): string => newSecret();
++
++/** The room's keys and its short code (8 hex digits of the HKDF room id, grouped for reading aloud). */
++export async function pairingOf(secret: string): Promise<{ keys: ShareKeys; token: string; code: string }> {
++	const keys = await shareKeys(secret, REMOTE_NAMES);
++	const token = keys.room.slice(0, 8);
++	return { keys, token, code: `${token.slice(0, 4)}-${token.slice(4)}`.toUpperCase() };
++}
++
++/** The link a phone opens: this page with the secret in its fragment (no request carries it). */
++export const remoteLinkOf = (origin: string, path: string, secret: string): string => `${origin}${path}${REMOTE_HASH}${secret}`;
++
++/** What a QR code, a pasted link or a typed code names: the secret (full trust) or a room token (the host accepts). */
++export type RemoteConnect = { secret: string } | { token: string };
++
++function codeToken(text: string): string | null {
++	const clean = text.trim().toUpperCase().replace(/[\s-]/g, "");
++	return CODE_RE.test(clean) ? clean.toLowerCase() : null;
++}
++
++/** A link, a ?connect= code or a typed secret/code, as the guest reads it; null when none of those. */
++export function parseRemoteConnect(text: string): RemoteConnect | null {
++	const t = text.trim();
++	if (!t) return null;
++	if (SECRET_RE.test(t)) return { secret: t };
++	const token = codeToken(t);
++	if (token) return { token };
++	try {
++		const u = new URL(t, "http://x");
++		const hash = /^#remote=([A-Za-z0-9_-]{22})$/.exec(u.hash)?.[1];
++		if (hash) return { secret: hash };
++		const q = u.searchParams.get("connect");
++		const qt = q ? codeToken(q) : null;
++		if (qt) return { token: qt };
++	} catch {}
++	return null;
++}
++
++/** The room's signaling socket: `<base>/<token>?side=host|guest`. */
++export const remoteSignalUrl = (base: string, token: string, side: "host" | "guest"): string =>
++	`${base.replace(/\/+$/, "")}/${token}?side=${side}`;
++
++type SignalMsg = { t: "offer" | "answer"; sdp: string } | { t: "ice"; candidate: RTCIceCandidateInit } | { t: "bye" };
++
++function parseSignal(data: unknown): SignalMsg | null {
++	if (typeof data !== "string" || data.length > 65536) return null;
++	let m: unknown;
++	try {
++		m = JSON.parse(data);
++	} catch {
++		return null;
++	}
++	if (typeof m !== "object" || m === null) return null;
++	const o = m as Record<string, unknown>;
++	if (o.t === "bye") return { t: "bye" };
++	if ((o.t === "offer" || o.t === "answer") && typeof o.sdp === "string" && o.sdp.length <= 32768) return { t: o.t, sdp: o.sdp };
++	if (o.t === "ice" && typeof o.candidate === "object" && o.candidate !== null) return { t: "ice", candidate: o.candidate as RTCIceCandidateInit };
++	return null;
++}
++
++const send = (ws: WebSocket, m: SignalMsg) => {
++	if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m));
++};
++
++/**
++ * This peer's certificate and its fingerprint as SDP writes it (share.ts's ECDSA P-256): the cert goes into
++ * the real peer connection, so the fingerprint the check words use is the one the other side reads in the SDP.
++ */
++async function certAndFingerprint(): Promise<{ cert: RTCCertificate; fp: string }> {
++	const cert = await RTCPeerConnection.generateCertificate({ name: "ECDSA", namedCurve: "P-256" } as EcKeyGenParams);
++	const fps = await cert.getFingerprints();
++	const fp = fps.find((f) => (f.algorithm ?? "").toLowerCase() === "sha-256")?.value ?? "";
++	return { cert, fp: normFp(fp) };
++}
++
++export interface RemoteHandle {
++	close(): void;
++	/** Host side: accept or refuse the guest whose offer is held (its check words are showing). */
++	answer(accept: boolean): void;
++	/** Guest side: a normalized touch or a key, to the PC. Host side: no-op. */
++	sendTouch(ev: TouchInput): void;
++	sendKey(k: "back" | "home" | "apps"): void;
++}
++
++export interface RemoteEvents {
++	status(code: string): void;
++	words(words: readonly [string, string] | null): void;
++	stream(stream: MediaStream | null): void;
++}
++
++/**
++ * The PC host: joins the secret's room as host, holds the guest's offer until the person accepts it (its
++ * check words showing), then streams the canvas and takes the guest's finger. The canvas is captured only
++ * on accept, so a host waiting for a phone costs no video track. The sheet answers through remote-session's
++ * registered answer (answerRemote), the handle's answer() being the same door.
++ */
++export async function startRemoteHost(o: { base: string; secret: string; events: RemoteEvents }): Promise<RemoteHandle> {
++	const { keys, token } = await pairingOf(o.secret);
++	const { cert, fp: myFp } = await certAndFingerprint();
++	const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS, certificates: [cert] });
++	const ws = new WebSocket(remoteSignalUrl(o.base, token, "host"));
++	let closed = false;
++	/** The guest's offer awaiting its answer: set once (a second offer never replaces it), cleared by either answer or a bye. */
++	let pending: { sdp: string; fp: string } | null = null;
++	let answered = false;
++	const earlyIce: RTCIceCandidateInit[] = [];
++	let remoteSet = false;
++
++	const flushIce = async () => {
++		for (const c of earlyIce.splice(0)) await pc.addIceCandidate(c).catch(() => {});
++	};
++	const close = () => {
++		if (closed) return;
++		closed = true;
++		pending = null;
++		setRemoteAnswer(null);
++		try {
++			pc.close();
++		} catch {}
++		try {
++			ws.close();
++		} catch {}
++	};
++	pc.onicecandidate = (e) => {
++		if (e.candidate) send(ws, { t: "ice", candidate: e.candidate.toJSON() });
++	};
++	pc.ondatachannel = (e) => {
++		e.channel.onmessage = (m) => {
++			if (typeof m.data !== "string" || m.data.length > 4096) return;
++			let v: unknown;
++			try {
++				v = JSON.parse(m.data);
++			} catch {
++				return;
++			}
++			if (typeof v !== "object" || v === null) return;
++			const msg = v as Record<string, unknown>;
++			const api = remoteHostApi();
++			if (!api) return;
++			if (msg.t === "touch" && typeof msg.x === "number" && typeof msg.y === "number") {
++				const kind = msg.kind;
++				if (kind === "down" || kind === "move" || kind === "up" || kind === "cancel" || kind === "wheel" || kind === "context") {
++					api.touch({ kind, x: msg.x, y: msg.y, ...(typeof msg.deltaY === "number" ? { deltaY: msg.deltaY } : {}) });
++				}
++			} else if (msg.t === "key" && (msg.k === "back" || msg.k === "home" || msg.k === "apps")) {
++				api.key(msg.k);
++			}
++		};
++	};
++	pc.onconnectionstatechange = () => {
++		if (pc.connectionState === "connected") o.events.status("connected");
++		else if (pc.connectionState === "failed" || pc.connectionState === "closed") {
++			if (!closed) o.events.status("failed");
++		}
++	};
++	ws.onopen = () => o.events.status("waiting");
++	ws.onerror = () => o.events.status("failed");
++	ws.onmessage = (e) => {
++		const m = parseSignal(e.data);
++		if (!m || closed) return;
++		if (m.t === "bye") {
++			// The guest left (or was refused): its offer is gone, the room waits for the next phone.
++			pending = null;
++			answered = false;
++			o.events.words(null);
++			o.events.status("waiting");
++			return;
++		}
++		if (m.t === "ice") {
++			if (remoteSet) void pc.addIceCandidate(m.candidate).catch(() => {});
++			else earlyIce.push(m.candidate);
++			return;
++		}
++		if (m.t !== "offer" || pending || answered) return;
++		pending = { sdp: m.sdp, fp: sdpFingerprint(m.sdp) ?? "" };
++		void checkWords(keys, pending.fp, myFp) // guest (offerer) first, host (answerer) second: the guest computes it so
++			.then((w) => {
++				if (!closed && pending) o.events.words(w);
++			})
++			.catch(() => o.events.words(null));
++		o.events.status("offer");
++	};
++	const accept = async (): Promise<void> => {
++		if (!pending || closed) return;
++		const offer = pending.sdp;
++		pending = null;
++		answered = true;
++		const host = remoteHostApi();
++		const canvas = host?.canvas() ?? null;
++		const capture = canvas && typeof canvas.captureStream === "function" ? canvas.captureStream(30) : null;
++		const track = capture?.getVideoTracks()[0] ?? null;
++		if (!track) throw new Error("no canvas stream");
++		pc.addTrack(track, capture!);
++		await pc.setRemoteDescription({ type: "offer", sdp: offer });
++		remoteSet = true;
++		await flushIce();
++		const answer = await pc.createAnswer();
++		await pc.setLocalDescription(answer);
++		send(ws, { t: "answer", sdp: answer.sdp ?? "" });
++		o.events.status("connecting");
++	};
++	const reject = () => {
++		if (!pending || closed) return;
++		pending = null;
++		o.events.words(null);
++		send(ws, { t: "bye" });
++	};
++	const answer = (ok: boolean) => {
++		if (closed || answered) return;
++		if (ok) void accept().catch(() => o.events.status("failed"));
++		else reject();
++	};
++	setRemoteAnswer(answer);
++	return {
++		close,
++		sendTouch() {},
++		sendKey() {},
++		answer,
++	};
++}
++
++/**
++ * The phone guest: joins the room as guest, offers, shows the PC's stream and sends its finger and keys back.
++ * With only a code (no secret) there are no check words to compare; the host's accept is the consent.
++ */
++export async function startRemoteGuest(o: { base: string; connect: RemoteConnect; events: RemoteEvents }): Promise<RemoteHandle> {
++	const paired = "secret" in o.connect ? await pairingOf(o.connect.secret) : null;
++	const keys: ShareKeys | null = paired?.keys ?? null;
++	const token = paired?.token ?? ("token" in o.connect ? o.connect.token : "");
++	const { cert, fp: myFp } = await certAndFingerprint();
++	const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS, certificates: [cert] });
++	const ws = new WebSocket(remoteSignalUrl(o.base, token, "guest"));
++	const dc = pc.createDataChannel("input");
++	let closed = false;
++	let remoteSet = false;
++	const earlyIce: RTCIceCandidateInit[] = [];
++	const flushIce = async () => {
++		for (const c of earlyIce.splice(0)) await pc.addIceCandidate(c).catch(() => {});
++	};
++	pc.onicecandidate = (e) => {
++		if (e.candidate) send(ws, { t: "ice", candidate: e.candidate.toJSON() });
++	};
++	pc.ontrack = (e) => o.events.stream(e.streams[0] ?? null);
++	dc.onopen = () => o.events.status("connected");
++	dc.onclose = () => {
++		if (!closed) o.events.status("waiting");
++	};
++	pc.onconnectionstatechange = () => {
++		if (pc.connectionState === "failed" && !closed) o.events.status("failed");
++	};
++	ws.onmessage = (e) => {
++		const m = parseSignal(e.data);
++		if (!m || closed) return;
++		if (m.t === "bye") {
++			o.events.words(null);
++			o.events.status("waiting-accept");
++			return;
++		}
++		if (m.t === "ice") {
++			if (remoteSet) void pc.addIceCandidate(m.candidate).catch(() => {});
++			else earlyIce.push(m.candidate);
++			return;
++		}
++		if (m.t !== "answer" || remoteSet) return;
++		void (async () => {
++			await pc.setRemoteDescription({ type: "answer", sdp: m.sdp });
++			remoteSet = true;
++			await flushIce();
++			o.events.status("connecting");
++			if (keys) {
++				const theirFp = sdpFingerprint(m.sdp) ?? "";
++				o.events.words(await checkWords(keys, myFp, theirFp).catch(() => null));
++			}
++		})().catch(() => o.events.status("failed"));
++	};
++	ws.onerror = () => o.events.status("failed");
++	ws.onopen = () => {
++		void (async () => {
++			const offer = await pc.createOffer();
++			await pc.setLocalDescription(offer);
++			send(ws, { t: "offer", sdp: offer.sdp ?? "" });
++			o.events.status("waiting-accept");
++		})().catch(() => o.events.status("failed"));
++	};
++	const put = (v: unknown) => {
++		if (dc.readyState === "open") dc.send(JSON.stringify(v));
++	};
++	return {
++		close() {
++			closed = true;
++			o.events.stream(null);
++			try {
++				dc.close();
++			} catch {}
++			try {
++				pc.close();
++			} catch {}
++			try {
++				ws.close();
++			} catch {}
++		},
++		sendTouch: (ev) => put({ t: "touch", ...ev }),
++		sendKey: (k) => put({ t: "key", k }),
++		answer: () => {},
++	};
++}
+diff --git a/web/src/remote-session.ts b/web/src/remote-session.ts
+new file mode 100644
+index 00000000..57a340f9
+--- /dev/null
++++ b/web/src/remote-session.ts
+@@ -0,0 +1,55 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// Remote Play's page state (its own small store, like android-ui.ts's): whether this page hosts its screen to a
++// phone, or watches a PC's, the words both sides compare, and the guest's video stream. The WebRTC work itself
++// is remote-link.ts; the host's canvas and touch come from android.ts (setRemoteHostApi).
++
++import { useSyncExternalStore } from "react";
++import type { TouchInput } from "./android-input.ts";
++import { createStore } from "./store.ts";
++
++export interface RemoteUi {
++	mode: "none" | "host" | "guest";
++	/** A status code (remote-link.ts), shown through wasmdroid-text.ts's words. */
++	status: string;
++	/** The two check words both sides read aloud, else null. */
++	words: readonly [string, string] | null;
++	/** The guest's received stream, else null. */
++	stream: MediaStream | null;
++	connected: boolean;
++}
++
++export const REMOTE_NONE: RemoteUi = { mode: "none", status: "", words: null, stream: null, connected: false };
++
++export const remoteUi = createStore<RemoteUi>({ ...REMOTE_NONE });
++
++export function useRemoteUi(): RemoteUi {
++	return useSyncExternalStore(remoteUi.subscribe, () => remoteUi.get());
++}
++
++export const setRemoteUi = (patch: Partial<RemoteUi>) => remoteUi.set((s) => ({ ...s, ...patch }));
++export const clearRemoteUi = () => remoteUi.set({ ...REMOTE_NONE });
++
++/** What the PC host gives Remote Play: its screen canvas, and where a guest's finger and keys land. */
++export interface RemoteHostApi {
++	canvas: () => HTMLCanvasElement | null;
++	touch: (ev: TouchInput) => void;
++	key: (k: "back" | "home" | "apps") => void;
++}
++
++let hostApi: RemoteHostApi | null = null;
++/** android.ts registers its canvas and touchscreen here (null on teardown). */
++export function setRemoteHostApi(api: RemoteHostApi | null): void {
++	hostApi = api;
++}
++export const remoteHostApi = (): RemoteHostApi | null => hostApi;
++
++/**
++ * The live host's answer to a guest's offer (remote-link.ts registers it when it starts hosting and clears it
++ * on close): the sheet's Accept calls answerRemote(true), Refuse answerRemote(false).
++ */
++let hostAnswer: ((accept: boolean) => void) | null = null;
++export function setRemoteAnswer(answer: ((accept: boolean) => void) | null): void {
++	hostAnswer = answer;
++}
++export const answerRemote = (accept: boolean): void => hostAnswer?.(accept);
+diff --git a/web/src/wasmdroid-text.ts b/web/src/wasmdroid-text.ts
+index ad81e3b0..d39fbf0d 100644
+--- a/web/src/wasmdroid-text.ts
++++ b/web/src/wasmdroid-text.ts
+@@ -85,7 +85,7 @@ export const AFTER_SWITCH = "after the switch";
+ /** About's first line (AboutSheet.tsx), for the visit's version. */
+ export const aboutText = (v: AndroidVersion) =>
+ 	`LineageOS ${VERSIONS[v].lineage} (Android ${v}) on a real Linux kernel compiled to WebAssembly. It runs here, in this browser tab.`;
+-export const FOOT = "built on unkernel · open source";
++export const FOOT = "DLS Droid is built on wasmdroid by Aditya Salunkhe";
+ /** The footer on every page: who wasmdroid is not. */
+ export const LEGAL_FOOT = "wasmdroid is an independent open-source project. It is not affiliated with, endorsed or sponsored by Google LLC, the LineageOS project or microG. Android and Google Play are trademarks of Google LLC.";
+ export const LEGAL_LINK = "Legal";
+@@ -522,7 +522,7 @@ export const STATUS_LABEL = "Download status";
+ export const STATUS_TIP = "The phone's setup, this browser, your app's crashes and its recent log, in one .txt file. The page adds no IDs, keys or internet addresses; the crashes and the log are as the phone wrote them.";
+ export const STATUS_BUSY = "Making the file…";
+ /** The tabs' names (Crashes has its rows' count after it). */
+-export const DEBUG_TABS: Record<DebugTab, string> = { crashes: "Crashes", log: "Live log", adb: "adb", device: "Device" };
++export const DEBUG_TABS: Record<DebugTab, string> = { crashes: "Crashes", log: "Live log", adb: "adb", device: "Device", term: "Terminal", apk: "Install APK", usb: "USB phone" };
+ /** Device (DevicePane.tsx): the Network row's name, each pick's name and the line under the row, the kept line, and the note when a pick failed. */
+ export const NET_LABEL = "Network";
+ export const NET_SPEED_LABEL = "Network speed";
+@@ -1247,3 +1247,122 @@ export const ACCEPT_NET = "While it is connected, this phone's internet goes thr
+ export const ACCEPT_ADDR = "Your browser and its computer also see each other's internet address.";
+ export const ACCEPT_LABEL = "Accept", REFUSE_LABEL = "Refuse";
+ export const ACCEPT_REFUSE_NOTE = "Not an AI you expect? Refuse, or turn the link off and nobody can use it.";
++
++/** DLS Droid (the display name; storage keys stay wasmdroid.*): the footer line and attribution. */
++export const DLS_NAME = "DLS Droid";
++export const DLS_FOOT = "DLS Droid is built on wasmdroid by Aditya Salunkhe";
++export const DLS_FOOT_LICENSE = "MIT / GPL-2.0";
++export const DLS_ORIGINAL_SITE = "Original site";
++export const DLS_REPO_URL = "https://github.com/Aditya1404Sal/wasmdroid";
++/** The setup wizard (SetupWizard.tsx, Dialog size sheet): its steps and choices. */
++export const SETUP_TITLE = "Set up DLS Droid";
++export const SETUP_STEP_HW = "Check this device";
++export const SETUP_STEP_PERSONAL = "Personalize";
++export const SETUP_STEP_INSTALL = "Install the system image";
++export const SETUP_EXIT = "Cancel and exit";
++export const SETUP_RISKS = "I understand the risks, continue";
++export const SETUP_RISKS_CONFIRM = "This device is critically weak for Android. Tick to confirm the risk:";
++export const SETUP_CONTINUE = "Continue";
++export const SETUP_BACK = "Back";
++export const SETUP_VERSION = "Android version";
++export const SETUP_VERSION_OFF = "not built yet";
++export const SETUP_CUSTOM_URL = "Custom image URL";
++export const SETUP_CUSTOM_HINT = "An erofs or ext4 image the page can read by ranges. It boots cold (about a minute).";
++export const SETUP_CUSTOM_REFUSED = "That address is refused";
++export const SETUP_CPU = "CPU profile";
++export const SETUP_CPU_NOTE = "2 CPUs boot fresh, without a saved snapshot.";
++export const SETUP_RAM = "Phone memory (RAM)";
++export const SETUP_INTERNET = "Internet access";
++export const SETUP_INTERNET_NOTE = "Through the Wisp relay chosen in the settings. Off means the phone has no network.";
++export const SETUP_BATTERY = "Battery charge";
++export const SETUP_BATTERY_REAL = "This device's real charge";
++export const SETUP_BATTERY_FULL = "100%, on mains";
++export const SETUP_DEVMODE = "Developer Mode";
++export const SETUP_DEVMODE_NOTE = "Off for everyday use. On, Debug gains the terminal, APK install and USB phone tabs.";
++export const SETUP_INSTALL_MSG = "To begin, install the system image — its files load into this browser's local cache (OPFS).";
++export const SETUP_INSTALLING = "Downloading…";
++export const SETUP_START = "Install and start";
++export const SETUP_AGAIN = "Set up DLS Droid again";
++export const SETUP_AGAIN_NOTE = "Runs the first-launch wizard again; your saved phones stay.";
++/** Remote Play (RemoteSheet.tsx): the PC's button, its card, the phone's choice, and each status code's words. */
++export const REMOTE_LABEL = "Remote Play";
++export const REMOTE_TIP = "Shows this phone on a phone: scan the QR code, and that phone drives this one.";
++export const REMOTE_PC_TITLE = "Play this phone from a phone";
++export const REMOTE_PC_WAITING = "Waiting for a phone to connect…";
++export const REMOTE_PC_OFFER = "A phone wants to watch. Read it the two words; accept only if they match.";
++export const REMOTE_ACCEPT = "Accept phone";
++export const REMOTE_CODE = "Or type this code on the phone";
++export const REMOTE_LINK_COPY = "Copy link";
++export const REMOTE_LINK_COPIED = "Link copied";
++export const REMOTE_STOP = "Stop Remote Play";
++export const REMOTE_SIGNALING = "Signaling server";
++export const REMOTE_SIGNALING_HINT = "Empty: this site's room. A deployed static copy (for example on Vercel) names an external wss:// server here, or at build time (VITE_REMOTE_SIGNALING_URL).";
++export const REMOTE_PHONE_TITLE = "Play this phone from here?";
++export const REMOTE_PHONE_PC = "Connect to a PC";
++export const REMOTE_PHONE_LOCAL = "Run locally on this phone";
++export const REMOTE_PHONE_LOCAL_NOTE = "Mobile browsers cap memory hard: Android will run far slower here than on the PC, and big apps close sooner.";
++export const REMOTE_PHONE_CODE = "Code or link from the PC";
++export const REMOTE_PHONE_CONNECT = "Connect";
++export const REMOTE_PHONE_BAD = "That code or link is not understood. Check it and try again.";
++export const REMOTE_PHONE_WORDS = "The PC shows two words too. They must match.";
++export const remoteStatusText = (code: string): string =>
++	code === "waiting"
++		? "Waiting for the other side…"
++		: code === "waiting-accept"
++			? "Waiting for the PC to accept…"
++			: code === "offer"
++				? REMOTE_PC_OFFER
++				: code === "connecting"
++					? "Connecting…"
++					: code === "connected"
++						? "Connected. Touch the screen to drive this phone."
++						: code === "failed"
++							? "The connection failed. Both sides stay on the same site (or check the signaling server), then try again."
++							: "";
++/** WebUSB / physical phone (WebAdbPane.tsx): the beta warning, its states and the Live View. */
++export const WEBADB_BETA = "Beta";
++export const WEBADB_TITLE = "Physical phone (USB)";
++export const WEBADB_WARN = "USB (WebADB) is beta. A cabled phone is driven over ADB from this tab: wrong commands can break its software or lose its data. The authors of DLS Droid are not responsible for damage to a phone's software or loss of data from ADB work.";
++export const WEBADB_CONFIRM = "I understand, connect by USB";
++export const WEBADB_CONNECT = "Connect a phone by USB";
++export const WEBADB_NOT_SUPPORTED = "This browser has no WebUSB (Chrome on a computer does). Nothing is connected.";
++export const WEBADB_NONE = "No phone connected by USB.";
++export const WEBADB_CONNECTED = "Phone connected";
++export const WEBADB_DISCONNECT = "Disconnect";
++export const WEBADB_LIVE = "Live View";
++export const WEBADB_CLONE = "Clone an app to this phone";
++export const WEBADB_CLONE_HINT = "Pulls the app (base and splits) from the cabled phone and installs it into the phone in this tab.";
++export const WEBADB_PACKAGE = "Package name";
++export const WEBADB_FAILED = "The USB connection failed";
++export const WEBADB_TERM_TAB = "Open the root terminal";
++export const WEBADB_APK_TAB = "Install APK";
++
++/** The setup wizard's hardware step (SetupWizard.tsx): the verdict word beside each check's mark, and its note. */
++export const SETUP_HW_OK = "optimal", SETUP_HW_PARTIAL = "may lag", SETUP_HW_BAD = "critical";
++export const SETUP_HW_NOTE = "Checks only this browser and device; nothing is sent anywhere.";
++export const SETUP_INTRO = "A short setup first: what this device can run, then how the phone starts. Your choices stay in this browser.";
++export const SETUP_CUSTOM_OK = "That image looks bootable (erofs or ext4).";
++export const SETUP_CUSTOM_BAD = "That is not a bootable image (needs erofs or ext4).";
++/** Debug's Install APK tab (ApkPane.tsx): the picker note and an install's outcome line. */
++export const APK_PANE_NOTE = "Installs an app file (.apk, .apks, .xapk or .apkm) into the phone in this tab.";
++export const APK_PANE_CHOOSE = "Choose a file";
++export const APK_PANE_BUSY = "Installing…";
++export function apkPaneResult(file: string, result: string): string {
++	return result === "opened" ? `${file}: installed and opened`
++		: result === "installed" ? `${file}: installed`
++		: result === "no-icon" ? `${file}: installed (no home-screen icon)`
++		: result === "refused" ? `${file}: not installed (another install ran or the phone is busy)`
++		: result === "failed" ? `${file}: install failed`
++		: `${file}: installing…`;
++}
++/** Debug's Terminal tab (TermPane.tsx): the open button's label (the note is TERM_NOTE). */
++export const TERM_PANE_OPEN = "Open the root terminal";
++/** Remote Play's sheet extras (RemoteSheet.tsx): a refused signaling address and the QR code's note. */
++export const REMOTE_SIGNALING_BAD = "That signaling address is refused.";
++export const REMOTE_QR_NOTE = "Scan with the phone's camera: this page opens there as the phone's screen.";
++export const REMOTE_QR_TOO_BIG = "Too long for a QR code here: use the link or the code instead.";
++/** Remote Play's guest stage (RemoteStage.tsx): the key buttons and the signaling save. */
++export const REMOTE_BACK = "Back", REMOTE_HOME = "Home", REMOTE_APPS = "Apps";
++export const REMOTE_SAVE = "Save";
++/** The setup wizard's summary words (SetupWizard.tsx). */
++export const SETUP_ON = "on", SETUP_OFF = "off";
+diff --git a/web/test/agent-badge.test.ts b/web/test/agent-badge.test.ts
+index 3399e709..36181d7e 100644
+--- a/web/test/agent-badge.test.ts
++++ b/web/test/agent-badge.test.ts
+@@ -236,7 +236,7 @@ test("title: the agent's phone, the asking phone and the accept card", () => {
+ 	assert.equal(agentTitle("made-up-phone-7", "17", ui({ state: "person", ask: PASSWORD, link: on })), "made-up-phone-7 · Android 17");
+ 	assert.equal(agentTitle("made-up-phone-7", "17", ui({ link: link("connecting") })), "made-up-phone-7 · Android 17");
+ 	// android.ts titles the tab with it.
+-	assert.ok(/const title = t \? agentTitle\(t\.name, version, agentOf\(s\)\) : "wasmdroid";/.test(readFileSync(new URL("../src/android.ts", import.meta.url), "utf8")), "android.ts's title");
++	assert.ok(/const title = t \? agentTitle\(t\.name, version, agentOf\(s\)\) : "DLS Droid";/.test(readFileSync(new URL("../src/android.ts", import.meta.url), "utf8")), "android.ts's title");
+ });
+ 
+ test("full screen: the badge and both cards are inside #left", () => {
+diff --git a/web/test/android-ids.test.ts b/web/test/android-ids.test.ts
+index 9a450814..44148fe8 100644
+--- a/web/test/android-ids.test.ts
++++ b/web/test/android-ids.test.ts
+@@ -83,9 +83,9 @@ test("the typed lookups and closest() are collected", () => {
+ 		"room-download", "download-first", "load-file", "loadfile", "continue-old", "start-latest", "delete-gone"]) assert.ok(taken.has(id), id);
+ });
+ 
+-test("#cpus is a native select, and the android components draw one canvas (#fb, the page's first)", () => {
++test("#cpus is a native select, and the android components draw #fb and the USB Live View canvas", () => {
+ 	assert.equal(components.join("\n").match(/<select id="cpus"/g)?.length, 1);
+-	assert.equal(components.join("\n").match(/<canvas\b/g)?.length, 1);
++	assert.equal(components.join("\n").match(/<canvas\b/g)?.length, 2);
+ 	assert.match(components.join("\n"), /<canvas id="fb"/);
+ });
+ 
+@@ -116,7 +116,7 @@ test("More's links are today's controls as tiles (Will my app work?, Details, Re
+ 	const src = component("SettingsPopover.tsx");
+ 	const at = src.indexOf('<nav className="cc-links"');
+ 	const nav = src.slice(at, src.indexOf("</nav>", at));
+-	assert.deepEqual([...nav.matchAll(/<button(?: id="([\w-]+)")?/g)].map((m) => m[1] ?? null), [null, "android-details", "android-report-open", "advanced", "android-settings-close"]);
++	assert.deepEqual([...nav.matchAll(/<button(?: id="([\w-]+)")?/g)].map((m) => m[1] ?? null), [null, "android-details", "android-report-open", "advanced", null, null, "android-settings-close"]);
+ 	for (const label of ["<span>Will my app work?</span>", "<span>Details</span>", "<span>{REPORT_PROBLEM_LABEL}</span>", "<span>Advanced</span>", ">Close</button>"]) assert.ok(nav.includes(label), label);
+ 	assert.match(nav, /aria-controls="apk-panel"/);
+ 	assert.ok(!src.includes("row-off"), "Off stays in the phone's row");
+@@ -218,7 +218,7 @@ test("the mascot is the favicon and sits left of the wordmark, its URL from Vite
+ test("the page's description names no Android version: the page serves more than one", () => {
+ 	const html = readFileSync(`${web}android.html`, "utf8");
+ 	const meta = html.match(/<meta name="description" content="([^"]*)" \/>/);
+-	assert.equal(meta?.[1], "Android, running entirely in your browser: a real Android phone (LineageOS) in this tab, on a Linux kernel compiled to WebAssembly. Built on unkernel.");
++	assert.equal(meta?.[1], "Android, running entirely in your browser: a real Android phone (LineageOS) in this tab, on a Linux kernel compiled to WebAssembly. DLS Droid, built on wasmdroid.");
+ 	assert.ok(!/Android 1\d|LineageOS \d/.test(meta[1]));
+ 	// Nor does its head comment.
+ 	assert.ok(!/Android 1\d|LineageOS \d/.test(html), "no version anywhere in android.html");
+@@ -335,7 +335,7 @@ test("renew: newPhone's set restore passes renew true; continueTo passes false",
+ 	// A Continue, a loaded file and a received share all continue the saved phone here.
+ 	assert.ok(body("async function continueTo(").includes('phoneRuns(r.vm, s, { m, night: schemeNight(m.scheme), tries: r.tries, renew: renewFor("saved") }, m.phoneId, releaseLock);'));
+ 	assert.equal(src.split("renewFor(").length - 1, 2, "no other restore picks its renewal");
+-	assert.equal(src.split("phoneRuns(").length - 1, 3, "the function and its two uses");
++	assert.equal(src.split("phoneRuns(").length - 1, 4, "the function and its three uses (a custom image boots fresh)");
+ 	assert.match(body("async function wakeRestored("), /await restoreWake\(vm, \{\n\t\trenew: from\.renew, network: !!net,\n/);
+ });
+ 
+@@ -566,7 +566,7 @@ test("names: Download, Share and Download status carry the tab's name", () => {
+ 	assert.ok(!/name: \(\) => null/.test(src));
+ 	assert.match(fnBody(src, "async function downloadOf("), /const m = \{ \.\.\.saved\.manifest, \.\.\.\(name \? \{ name \} : \{\}\) \};[^]*fileName\(m\)/);
+ 	assert.match(fnBody(src, "async function sendSaved("), /manifest: \{ \.\.\.saved\.manifest, name: androidUi\.get\(\)\.tab!\.name \}/);
+-	assert.match(src, /const title = t \? agentTitle\(t\.name, version, agentOf\(s\)\) : "wasmdroid";\n\tif \(document\.title !== title\) document\.title = title;/);
++	assert.match(src, /const title = t \? agentTitle\(t\.name, version, agentOf\(s\)\) : "DLS Droid";\n\tif \(document\.title !== title\) document\.title = title;/);
+ });
+ 
+ test("names: a phone's name never reaches a status line, the facts, a report or a server", () => {
+diff --git a/web/test/dls-custom-image.test.ts b/web/test/dls-custom-image.test.ts
+new file mode 100644
+index 00000000..ee50622b
+--- /dev/null
++++ b/web/test/dls-custom-image.test.ts
+@@ -0,0 +1,37 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// Custom images (src/dls-custom-image.ts): the format sniff (erofs/ext4 accepted, qcow2 and raw refused) and
++// the address check.
++//
++//   node --test web/test/dls-custom-image.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { checkCustomImageUrl, imageRefusal, isBootableImage, sniffImageFormat } from "../src/dls-custom-image.ts";
++
++test("formats by their magic numbers", () => {
++	const erofs = new Uint8Array([0xe2, 0xe1, 0xf5, 0xe0, 0, 0, 0, 0]);
++	assert.equal(sniffImageFormat(erofs), "erofs");
++	const ext4 = new Uint8Array(2048);
++	ext4[1080] = 0x53;
++	ext4[1081] = 0xef;
++	assert.equal(sniffImageFormat(ext4), "ext4");
++	assert.equal(sniffImageFormat(new Uint8Array([0x51, 0x46, 0x49, 0xfb])), "qcow2");
++	assert.equal(sniffImageFormat(new Uint8Array(64)), "unknown");
++	assert.equal(isBootableImage("erofs"), true);
++	assert.equal(imageRefusal("ext4"), "");
++	assert.match(imageRefusal("qcow2"), /qcow2/);
++});
++
++test("addresses: https, or http on this computer; no login or fragment", () => {
++	const url = (t: string): string => {
++		const r = checkCustomImageUrl(t);
++		if ("refused" in r) throw new Error(r.refused);
++		return r.url;
++	};
++	assert.equal(url("https://img.example/android.erofs"), "https://img.example/android.erofs");
++	assert.equal(url("http://localhost:8000/a.ext4"), "http://localhost:8000/a.ext4");
++	assert.ok("refused" in checkCustomImageUrl("http://img.example/a.erofs"));
++	assert.ok("refused" in checkCustomImageUrl("https://u:p@img.example/a.erofs"));
++	assert.ok("refused" in checkCustomImageUrl("https://img.example/a.erofs#x"));
++	assert.ok("refused" in checkCustomImageUrl(""));
++});
+diff --git a/web/test/dls-hwcheck.test.ts b/web/test/dls-hwcheck.test.ts
+new file mode 100644
+index 00000000..115d6839
+--- /dev/null
++++ b/web/test/dls-hwcheck.test.ts
+@@ -0,0 +1,39 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The setup wizard's hardware check (src/dls-hwcheck.ts): statuses of a strong desktop, a weak phone, and the
++// verdict's worst-of rule.
++//
++//   node --test web/test/dls-hwcheck.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { evaluateHw, gpuStatusOf, hwMark, hwOverall, type HwFacts } from "../src/dls-hwcheck.ts";
++
++const strong: HwFacts = {
++	isolated: true, sharedArrayBuffer: true, webgl2: true, jspi: true, cores: 8, deviceMemoryGb: 8,
++	gpuRenderer: "ANGLE (NVIDIA, GeForce RTX 4070)", secureContext: true,
++};
++
++test("a strong desktop is optimal everywhere", () => {
++	const checks = evaluateHw(strong);
++	assert.equal(hwOverall(checks), "ok");
++	assert.equal(hwMark("ok"), "✓");
++	assert.equal(hwMark("partial"), "—");
++	assert.equal(hwMark("bad"), "✕");
++});
++
++test("a weak phone: few cores, little memory, a weak Mali GPU and no reports", () => {
++	const checks = evaluateHw({ ...strong, cores: 2, deviceMemoryGb: 2, gpuRenderer: "Mali-G57", jspi: false });
++	const by = Object.fromEntries(checks.map((c) => [c.id, c.status]));
++	assert.equal(by.cores, "bad");
++	assert.equal(by.memory, "bad");
++	assert.equal(by.gpu, "partial");
++	assert.equal(by.jspi, "partial");
++	assert.equal(hwOverall(checks), "bad");
++});
++
++test("software rendering and no isolation are critical; a masked GPU is only partial", () => {
++	assert.equal(gpuStatusOf("ANGLE (Google, SwiftShader)").status, "bad");
++	assert.equal(gpuStatusOf(null).status, "partial");
++	const checks = evaluateHw({ ...strong, isolated: false, sharedArrayBuffer: false, webgl2: false });
++	assert.equal(hwOverall(checks), "bad");
++});
+diff --git a/web/test/dls-pwa.test.ts b/web/test/dls-pwa.test.ts
+new file mode 100644
+index 00000000..593a0115
+--- /dev/null
++++ b/web/test/dls-pwa.test.ts
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The PWA install prompt (src/dls-pwa.ts): deferred once, taken once; and which paths the worker may cache.
++//
++//   node --test web/test/dls-pwa.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { InstallPrompt, isPwaCacheable, type InstallPromptEvent } from "../src/dls-pwa.ts";
++
++const fake = (outcome: "accepted" | "dismissed"): InstallPromptEvent =>
++	({
++		prompt: async () => {},
++		userChoice: Promise.resolve({ outcome }),
++	}) as InstallPromptEvent;
++
++test("the prompt is offered once and consumed by asking", async () => {
++	const p = new InstallPrompt();
++	assert.equal(p.state, "unavailable");
++	assert.equal(await p.prompt(), false);
++	p.defer(fake("accepted"));
++	assert.equal(p.state, "available");
++	assert.equal(await p.prompt(), true);
++	assert.equal(p.state, "installed");
++	assert.equal(await p.prompt(), false);
++});
++
++test("a dismissal leaves the button gone for this load", async () => {
++	const p = new InstallPrompt();
++	p.defer(fake("dismissed"));
++	assert.equal(await p.prompt(), false);
++	assert.equal(p.state, "unavailable");
++});
++
++test("only a release's hashed assets are cacheable", () => {
++	assert.equal(isPwaCacheable("/v12/assets/index-abc.js"), true);
++	assert.equal(isPwaCacheable("/v12/assets/font.woff2"), true);
++	assert.equal(isPwaCacheable("/v12/index.html"), false);
++	assert.equal(isPwaCacheable("/v12/_android/unkernel.wasm"), false);
++	assert.equal(isPwaCacheable("/releases.json"), false);
++	assert.equal(isPwaCacheable("/lineage/v12/17/sets.json"), false);
++});
+diff --git a/web/test/dls-qr.test.ts b/web/test/dls-qr.test.ts
+new file mode 100644
+index 00000000..a92a1658
+--- /dev/null
++++ b/web/test/dls-qr.test.ts
+@@ -0,0 +1,76 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The QR encoder (src/dls-qr.ts): version choice by byte capacity, and the matrix's fixed shapes (finders,
++// timing, dark module, format information) for a Remote Play link.
++//
++//   node --test web/test/dls-qr.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { qrMatrix, qrVersionFor } from "../src/dls-qr.ts";
++
++test("version choice by byte capacity at M", () => {
++	assert.equal(qrVersionFor(14), 1);
++	assert.equal(qrVersionFor(15), 2);
++	assert.equal(qrVersionFor(26), 2);
++	assert.equal(qrVersionFor(106), 6);
++	assert.equal(qrVersionFor(107), null);
++});
++
++test("a link's matrix: size, finders, timing, dark module", () => {
++	const url = "https://dls.example/v12/#remote=AbCdEfGhIjKlMnOpQrStUv";
++	const qr = qrMatrix(url);
++	assert.ok(qr);
++	const { size, modules } = qr;
++	assert.equal(size, qr!.version * 4 + 17);
++	// Finder pattern at the top-left: dark border, light ring, dark core.
++	assert.equal(modules[0]![0], true);
++	assert.equal(modules[0]![6], true);
++	assert.equal(modules[6]![0], true);
++	assert.equal(modules[1]![1], false);
++	assert.equal(modules[3]![3], true);
++	// The other two finders.
++	assert.equal(modules[0]![size - 1], true);
++	assert.equal(modules[size - 1]![0], true);
++	// Timing row and column alternate (from 9: (8, 6) and (6, 8) are format information).
++	for (let i = 9; i < size - 8; i++) {
++		assert.equal(modules[6]![i], i % 2 === 0, `timing row ${i}`);
++		assert.equal(modules[i]![6], i % 2 === 0, `timing col ${i}`);
++	}
++	// The dark module.
++	assert.equal(modules[size - 8]![8], true);
++});
++
++test("the format information decodes: both copies agree and name a mask", () => {
++	const qr = qrMatrix("https://dls.example/v12/#remote=AbCdEfGhIjKlMnOpQrStUv");
++	assert.ok(qr);
++	const { size, modules } = qr!;
++	const read = (get: (i: number) => boolean) => {
++		let v = 0;
++		for (let i = 0; i < 15; i++) if (get(i)) v |= 1 << i;
++		return v;
++	};
++	// First copy (top-left), bits placed LSB-first as drawn.
++	const a = read((i) => {
++		if (i <= 5) return modules[i]![8]!;
++		if (i === 6) return modules[7]![8]!;
++		if (i === 7) return modules[8]![8]!;
++		if (i === 8) return modules[8]![7]!;
++		return modules[8]![14 - i]!;
++	});
++	// Second copy.
++	const b = read((i) => (i < 8 ? modules[8]![size - 1 - i]! : modules[size - 15 + i]![8]!));
++	assert.equal(a, b);
++	const unmasked = a ^ 0x5412;
++	const mask = (unmasked >>> 10) & 0b111;
++	const ecBits = (unmasked >>> 13) & 0b11;
++	assert.equal(ecBits, 0b00); // M
++	assert.ok(mask >= 0 && mask <= 7);
++	// The BCH remainder checks out.
++	let rem = unmasked >>> 10;
++	for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
++	assert.equal((unmasked & 0x3ff) ^ (rem & 0x3ff), 0);
++});
++
++test("text past version 6-M has no matrix", () => {
++	assert.equal(qrMatrix("x".repeat(200)), null);
++});
+diff --git a/web/test/dls-settings.test.ts b/web/test/dls-settings.test.ts
+new file mode 100644
+index 00000000..80cefdf7
+--- /dev/null
++++ b/web/test/dls-settings.test.ts
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// DLS Droid's choices (src/dls-settings.ts): the wasmdroid.* keys' parsing, fresh RAM, signaling addresses.
++//
++//   node --test web/test/dls-settings.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import {
++	RAM_PRESETS, batteryModeOf, checkSignalingUrl, developerModeOf, freshRamMiB, internetOffOf, ramOf, setupDoneOf, signalingBaseOf,
++} from "../src/dls-settings.ts";
++
++test("flags read their stored forms only", () => {
++	assert.equal(setupDoneOf("1"), true);
++	assert.equal(setupDoneOf(null), false);
++	assert.equal(developerModeOf("1"), true);
++	assert.equal(internetOffOf("off"), true);
++	assert.equal(batteryModeOf("real"), "real");
++	assert.equal(batteryModeOf(null), "full");
++});
++
++test("RAM presets, and Lite's fixed memory", () => {
++	assert.deepEqual([...RAM_PRESETS], [1024, 1536, 2048]);
++	assert.equal(ramOf("1024"), 1024);
++	assert.equal(ramOf("999"), 2048);
++	assert.equal(freshRamMiB("full", "1536"), 1536);
++	assert.equal(freshRamMiB("lite", "2048"), 1536);
++});
++
++test("a signaling address: wss off this computer, no login or fragment", () => {
++	assert.deepEqual(checkSignalingUrl("wss://sig.example/remote/"), { url: "wss://sig.example/remote", host: "sig.example" });
++	const loopback = checkSignalingUrl("ws://127.0.0.1:9000/remote");
++	assert.ok(!("refused" in loopback));
++	if (!("refused" in loopback)) assert.equal(loopback.url, "ws://127.0.0.1:9000/remote");
++	assert.ok("refused" in checkSignalingUrl("ws://sig.example/remote"));
++	assert.ok("refused" in checkSignalingUrl("https://sig.example/remote"));
++	assert.ok("refused" in checkSignalingUrl("wss://u:p@sig.example/remote"));
++	assert.ok("refused" in checkSignalingUrl("wss://sig.example/remote#x"));
++});
++
++test("signaling resolution: typed, then built, then this site's room", () => {
++	const at = { protocol: "https:", host: "dls.example" };
++	assert.equal(signalingBaseOf({ ...at, stored: "wss://a.example/r", built: "wss://b.example/r" }), "wss://a.example/r");
++	assert.equal(signalingBaseOf({ ...at, stored: "nonsense", built: "wss://b.example/r" }), "wss://b.example/r");
++	assert.equal(signalingBaseOf({ ...at, stored: null }), "wss://dls.example/remote");
++});
+diff --git a/web/test/dls-versions.test.ts b/web/test/dls-versions.test.ts
+new file mode 100644
+index 00000000..a7a20f45
+--- /dev/null
++++ b/web/test/dls-versions.test.ts
+@@ -0,0 +1,38 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// versions.json as the wizard reads it (src/dls-versions.ts): served entries keep their facts, 11 and 12 stay
++// unavailable until their images are built, a broken file falls back.
++//
++//   node --test web/test/dls-versions.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { defaultVersionOf, parseVersionsJson } from "../src/dls-versions.ts";
++
++const built = {
++	default: "17",
++	versions: [
++		{
++			id: "15", label: "Android 15", lineage: "22.2", available: true,
++			image: { url: "/files/distros/android15.erofs", sha256: "a".repeat(64), size: 100, format: "erofs" },
++			snapshot: { setsIndex: "/lineage/v12/15/sets.json", saved: ["1440-4"] },
++			recommended: { cpus: 4, memoryMiB: 2048 },
++		},
++	],
++};
++
++test("the built entries, plus honest unavailable 11 and 12", () => {
++	const list = parseVersionsJson(built);
++	assert.deepEqual(list.map((e) => e.id), ["11", "12", "15"]);
++	const fifteen = list.find((e) => e.id === "15")!;
++	assert.equal(fifteen.available, true);
++	assert.equal(fifteen.image?.url, "/files/distros/android15.erofs");
++	assert.equal(list.find((e) => e.id === "11")!.available, false);
++	assert.equal(list.find((e) => e.id === "12")!.image, null);
++});
++
++test("a broken file and a missing default fall back", () => {
++	assert.deepEqual(parseVersionsJson(null).map((e) => e.id), ["11", "12"]);
++	assert.deepEqual(parseVersionsJson({ versions: "no" }).map((e) => e.id), ["11", "12"]);
++	assert.equal(defaultVersionOf(built), "17");
++	assert.equal(defaultVersionOf(null), "17");
++});
+diff --git a/web/test/remote-link.test.ts b/web/test/remote-link.test.ts
+new file mode 100644
+index 00000000..b30d4129
+--- /dev/null
++++ b/web/test/remote-link.test.ts
+@@ -0,0 +1,38 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// Remote Play's pure parts (src/remote-link.ts): the pairing code from a secret, and what a QR code, a link or
++// a typed code names.
++//
++//   node --test web/test/remote-link.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { newRemoteSecret, pairingOf, parseRemoteConnect, remoteLinkOf, remoteSignalUrl } from "../src/remote-link.ts";
++import { SECRET_RE } from "../src/share-key.ts";
++
++test("a secret gives one stable code and token", async () => {
++	const secret = newRemoteSecret();
++	assert.match(secret, SECRET_RE);
++	const a = await pairingOf(secret);
++	const b = await pairingOf(secret);
++	assert.equal(a.token, b.token);
++	assert.equal(a.token.length, 8);
++	assert.match(a.code, /^[0-9A-F]{4}-[0-9A-F]{4}$/);
++	assert.equal(a.code.replace("-", "").toLowerCase(), a.token);
++});
++
++test("what a phone reads: secret, link, code, or nothing", async () => {
++	const secret = newRemoteSecret();
++	const { token, code } = await pairingOf(secret);
++	assert.deepEqual(parseRemoteConnect(secret), { secret });
++	assert.deepEqual(parseRemoteConnect(remoteLinkOf("https://dls.example", "/v12/", secret)), { secret });
++	assert.deepEqual(parseRemoteConnect(`https://dls.example/?connect=${code}`), { token });
++	assert.deepEqual(parseRemoteConnect(code.toLowerCase()), { token });
++	assert.deepEqual(parseRemoteConnect(token), { token });
++	assert.equal(parseRemoteConnect("hello"), null);
++	assert.equal(parseRemoteConnect(""), null);
++});
++
++test("the signaling URL joins base, token and side", () => {
++	assert.equal(remoteSignalUrl("wss://sig.example/remote/", "abcd1234", "guest"), "wss://sig.example/remote/abcd1234?side=guest");
++	assert.equal(remoteSignalUrl("wss://dls.example/remote", "abcd1234", "host"), "wss://dls.example/remote/abcd1234?side=host");
++});
+diff --git a/web/test/wasmdroid-kind.test.ts b/web/test/wasmdroid-kind.test.ts
+index dfb72c53..8524e8a1 100644
+--- a/web/test/wasmdroid-kind.test.ts
++++ b/web/test/wasmdroid-kind.test.ts
+@@ -34,7 +34,7 @@ test("kind: only Android 17 has a Phone row, Full or Lite; Lite fixes 480p and 4
+ 	// The page offers them so: a lite visit's fresh boot, and a continued phone by its own kind.
+ 	const { readFileSync } = await import("node:fs");
+ 	const page = readFileSync(new URL("../src/android.ts", import.meta.url), "utf8");
+-	assert.ok(page.includes("const bootOffered = kindCpus(visitVariant, cpusOffered(CPU_COUNTS, cpuWish.cores));"));
++	assert.ok(page.includes("const bootOffered = kindCpus(visitVariant, visitVariant === \"lite\" ? cpusOffered(CPU_COUNTS, cpuWish.cores) : [2, ...cpusOffered(CPU_COUNTS, cpuWish.cores)]);"));
+ 	assert.ok(page.includes("cpus = savedCpus(m, kindCpus(variantOf(m), bootOffered), cpuWish.cores);"));
+ });
+ 
+diff --git a/web/test/wasmdroid-start.test.ts b/web/test/wasmdroid-start.test.ts
+index a654724c..199796cd 100644
+--- a/web/test/wasmdroid-start.test.ts
++++ b/web/test/wasmdroid-start.test.ts
+@@ -485,12 +485,12 @@ test("android.ts: a visit's kind comes from its address (lite=1, a new tab's), a
+ 	assert.ok(once(src, 'setRes(visitVariant === "lite" ? LITE.res : newTab?.res ?? storedRes());'), "a new tab's size, else the stored one");
+ 	assert.ok(src.includes("kind: visitVariant })"), "the landing knows the visit's kind (New phone in a new tab)");
+ 	const make = fn("async function create(");
+-	assert.ok(make.includes("const memoryMiB = machineMiB(restore, phoneKind);"));
++	assert.ok(make.includes("const memoryMiB = machineMiB(restore, phoneKind, freshMemory());"));
+ 	assert.ok(make.includes("memoryMiB, vsock: true, cmdline: lineageCmdline(restore ? null : visitorNight(), DPI, !restore && phoneKind === \"lite\"),"), "the lite switch on a fresh lite boot only");
+ 	assert.ok(make.includes("holdMachine(navigator.locks, androidUi.get().debug.phone, cpus, memoryMiB)"), "its memory's lock with its CPUs'");
+ 	assert.ok(make.includes("phoneMiB = memoryMiB;"));
+ 	assert.ok(!/\bMEMORY_MIB\b/.test(src), "no page-wide memory");
+-	assert.ok(fn("async function boot(").includes("${machineMiB(undefined, phoneKind)} MiB"));
++	assert.ok(fn("async function boot(").includes("${machineMiB(undefined, phoneKind, freshMemory())} MiB"));
+ });
+ 
+ test("android.ts: a continued lite phone is held to Android 17 at 480p on 4 CPUs, as a lite file and a lite share are, before it runs", () => {
+diff --git a/web/test/wasmdroid-text.test.ts b/web/test/wasmdroid-text.test.ts
+index e4d8c6ca..8c67a97a 100644
+--- a/web/test/wasmdroid-text.test.ts
++++ b/web/test/wasmdroid-text.test.ts
+@@ -114,7 +114,7 @@ test("the constant copy is the design's, with Android 17", () => {
+ 	assert.equal(leadText("17"), "A real Android 17 phone, booted inside this tab. No app to install, no server running it: Linux compiled to WebAssembly runs it on your own device.");
+ 	assert.deepEqual(howSteps("17"), ["Your browser", "Linux in WebAssembly", "Android 17", "your screen"]);
+ 	assert.equal(REQS, "Chrome or Edge on a computer, or Chrome on an Android phone");
+-	assert.equal(FOOT, "built on unkernel · open source");
++	assert.equal(FOOT, "DLS Droid is built on wasmdroid by Aditya Salunkhe");
+ 	assert.equal(PHONES_TEXT, "wasmdroid does not run on iPhone or iPad yet. Open wasmdroid.dev on a computer, or in Chrome on an Android phone.");
+ 	assert.deepEqual(APK_WORKS, [
+ 		"Single .apk files built for 64-bit ARM phones (arm64-v8a), or apps with no native code, such as most open-source apps from F-Droid.",
+@@ -995,7 +995,7 @@ test("the settings' Phone group: Android (where more than one version is served)
+ 	assert.match(settings, /<h3 className="cc-group">\{PHONE_LABEL\}<\/h3>\s*<div className="cc-card">/);
+ 	const card = settings.slice(settings.indexOf('<div className="cc-card">'), settings.indexOf('<p className="android-pop-note cc-card-note">'));
+ 	for (const c of ['<select id="cpus" className="field h-7 px-2" disabled />', "<ResSwitch running />", 'id="look-label"']) assert.ok(card.includes(c), c);
+-	assert.equal(card.match(/className="cc-card-row"/g)?.length, 4);
++	assert.equal(card.match(/className="cc-card-row"/g)?.length, 5);
+ 	assert.match(pop, /const versionRow = useAndroidUi\(\(s\) => s\.phase === "phone" && s\.versions\.length > 1\);/);
+ 	assert.match(settings, /<div className="cc-card">\s*\{versionRow && <div className="cc-card-row"><span>Android<\/span><AndroidSwitch running \/><\/div>\}/);
+ 	assert.equal(card.match(/android-pop-note/g), null, "no row has a note of its own");
+diff --git a/web/vite.config.ts b/web/vite.config.ts
+index 81896e1b..798e1486 100644
+--- a/web/vite.config.ts
++++ b/web/vite.config.ts
+@@ -86,6 +86,7 @@ import { turnstileKeyFor } from "./scripts/turnstile.ts";
+ import { localBuildFor } from "./scripts/local-build.ts";
+ import { ANDROID_DISTRO_PATH, ANDROID_KERNEL_PATH, androidFiles, androidSource, describeAndroid, pageSource, servedName, versionFiles, type AndroidPage } from "./scripts/kernel.ts";
+ import { RELEASE, RELEASE_CHANGES, RELEASE_LITE_MEMORY_MIB, RELEASE_MEMORY_MIB, servedBuild } from "./src/releases.ts";
++import { ANDROID_VERSIONS, DEFAULT_ANDROID, VERSIONS, defaultPick } from "./src/android-versions.ts";
+ import { failed, kernelPlugin, sendImage, sendRevalidated } from "./scripts/kernel-plugin.ts";
+ import { IMMUTABLE } from "./server/range.ts";
+ 
+@@ -286,6 +287,27 @@ export default defineConfig({
+ 				const images = Object.fromEntries(Object.entries(page.versions).map(([v, d]) => [v, d.imageSha256]));
+ 				const release = { id: RELEASE, path: base, build: servedBuild(page), images, memoryMiB: RELEASE_MEMORY_MIB, liteMemoryMiB: RELEASE_LITE_MEMORY_MIB, changes: RELEASE_CHANGES };
+ 				this.emitFile({ type: "asset", fileName: "android-release.json", source: `${JSON.stringify(release, null, "\t")}\n` });
++				// versions.json (src/dls-versions.ts): the setup wizard's version list, beside android-release.json:
++				// each served version with its image and snapshot facts; a version this build has no image for is
++				// absent here and reads as unavailable (the wizard adds 11 and 12 where absent).
++				const versions = {
++					default: DEFAULT_ANDROID,
++					versions: ANDROID_VERSIONS.map((v) => {
++						const facts = VERSIONS[v];
++						const distro = v === DEFAULT_ANDROID ? page.distro : page.versions[v];
++						const pick = defaultPick(v);
++						return {
++							id: v,
++							label: `Android ${v}`,
++							lineage: facts.lineage,
++							available: !!distro,
++							image: distro ? { url: distro.url, sha256: distro.imageSha256, size: distro.size, format: "erofs" } : null,
++							snapshot: { setsIndex: facts.sets, saved: [...facts.saved] },
++							recommended: { cpus: pick.cpus, memoryMiB: RELEASE_MEMORY_MIB },
++						};
++					}),
++				};
++				this.emitFile({ type: "asset", fileName: "versions.json", source: `${JSON.stringify(versions, null, "\t")}\n` });
+ 			},
+ 		},
+ 		// src/sdk.ts's kernelUrl and kernelSmpUrl, glUrl and vkShaderUrl, and
