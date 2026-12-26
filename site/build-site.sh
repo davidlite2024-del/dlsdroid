@@ -47,6 +47,10 @@ log=${BUILD_LOG:-$R/logs/build-site.log}
 	echo "== build rc 0 $(date '+%F %T')"
 } >"$log" 2>&1
 echo "built; log $log"
+# The vite build emits android-release.json only when the android page has a build (scripts/kernel.ts
+# androidSource): with an input missing or KW_GL=0 it is null, the build still succeeds, and
+# assemble-site would fail without the reason. Name it here, from the log's own line.
+[ -f "$T/web/.output/public/android-release.json" ] || { echo "build-site.sh: the vite build emitted no android-release.json (the kernel log says why):" >&2; grep "\[kernel\] android page" "$log" >&2 || true; exit 1; }
 PREV_SITE=$PREV_SITE RELEASE_DATE=${RELEASE_DATE:-} RELAY_DIR=$R/relay RELAY_BIN_DIR=$RELAY_BIN_DIR \
 	node "$R/site/assemble-site.mjs" "$T/web/.output/public" "$SITE" "$KERNEL"
 [ "$(shasum -a 256 "$SITE/$RELEASE/_android/unkernel.wasm" | cut -d' ' -f1)" = "$KERNEL_SHA" ] || { echo "build-site.sh: the site's kernel differs" >&2; exit 1; }

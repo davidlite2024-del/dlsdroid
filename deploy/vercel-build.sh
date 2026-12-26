@@ -137,6 +137,17 @@ for tool in git curl python3 node; do
 	have "$tool" || die "$tool is missing from the build environment (Vercel's image has it; preset the artifacts and provide it otherwise)"
 done
 
+# A preset of 0 disables the piece instead of naming it: KW_GL=0 makes withGl return no renderer and
+# androidSource() then returns null silently (the vite build succeeds but emits no android-release.json,
+# and assemble-site fails downstream with no android-release.json). The Android page needs all three
+# pieces, so a preset of 0 is treated as unset and the piece is downloaded.
+for kv in KW_KERNEL KW_DISTROS KW_GL; do
+	if [ "${!kv:-}" = "0" ]; then
+		warn "$kv=0 preset ignored: 0 disables it and the Android page then has no build (no android-release.json); downloading it instead"
+		unset "$kv"
+	fi
+done
+
 # --- 1. the submodule ------------------------------------------------------------------------------
 log "initializing submodule unkernel"
 GIT_TERMINAL_PROMPT=0 git submodule update --init --recursive
@@ -340,6 +351,26 @@ log "WASMDROID_ANDROID_KERNEL=$WASMDROID_ANDROID_KERNEL"
 log "WASMDROID_IMAGE_DIR=$WASMDROID_IMAGE_DIR"
 log "KW_KERNEL=$KW_KERNEL KW_DISTROS=$KW_DISTROS KW_GL=$KW_GL"
 log "RELAY_BIN_DIR=$RELAY_BIN_DIR"
-npm install -g pnpm@10 --prefix /tmp/pnpm10
-export PATH="/tmp/pnpm10/bin:$PATH"
+# site/build-site.sh passes KW_BASE, KW_ANDROID_KERNEL_URL and KW_ANDROID_DISTRO_URL to the vite build
+# itself, so android-release.json is written when its inputs are whole. The image is never copied into
+# site/dist (the build only reads its hashes); the page loads it later from DISTRO_URL - on Vercel, host
+# android.erofs (~1 GB) on a CDN/R2 and preset DISTRO_URL to its URL.
+export DISTRO_URL=${DISTRO_URL:-/files/distros/android.erofs}
+log "DISTRO_URL=$DISTRO_URL (the android page's KW_ANDROID_DISTRO_URL; KW_BASE and KW_ANDROID_KERNEL_URL are set by site/build-site.sh)"
+# Fail here, loudly, instead of downstream: with an input missing (or KW_GL off) androidSource() returns
+# null silently, the vite build still succeeds, and only assemble-site notices the missing release file.
+for f in "$WASMDROID_ANDROID_KERNEL" "$WASMDROID_IMAGE_DIR/android.erofs" "$KW_KERNEL" "$KW_GL/virgl.mjs" "$KW_GL/virgl.wasm" "$RELAY_BIN_DIR/SHA256SUMS"; do
+	[ -f "$f" ] || die "missing build input: $f (preset it correctly or unset the preset so it can be downloaded)"
+done
+ls "$KW_DISTROS"/*.erofs >/dev/null 2>&1 || ls "$KW_DISTROS"/*.ext4 >/dev/null 2>&1 \
+	|| die "KW_DISTROS=$KW_DISTROS holds no distro image (.erofs/.ext4)"
+set +e
+bash "$R/site/build-site.sh"
+rc=$?
+set -e
+[ "$rc" -eq 0 ] && exit 0
+logtail=${BUILD_LOG:-$R/logs/build-site.log}
+echo "[vercel-build] error: site/build-site.sh failed (exit $rc); the vite build log's kernel/android lines:" >&2
+[ -f "$logtail" ] && grep -E "\[kernel\]|Error|error" "$logtail" | tail -n 40 >&2
+exit $rc
 
