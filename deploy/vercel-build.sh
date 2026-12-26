@@ -345,4 +345,6 @@ log "WASMDROID_ANDROID_KERNEL=$WASMDROID_ANDROID_KERNEL"
 log "WASMDROID_IMAGE_DIR=$WASMDROID_IMAGE_DIR"
 log "KW_KERNEL=$KW_KERNEL KW_DISTROS=$KW_DISTROS KW_GL=$KW_GL"
 log "RELAY_BIN_DIR=$RELAY_BIN_DIR"
-exec bash "$R/site/build-site.sh"
+npm install -g pnpm@10 --prefix /tmp/pnpm10
+export PATH="/tmp/pnpm10/bin:$PATH"
+
