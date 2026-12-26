@@ -4,18 +4,20 @@
 	"compatibility_date": "2026-12-01",
 	"assets": {
 		"directory": "../site/dist",
-		"run_worker_first": ["/session", "/wisp/", "/share/*", "/link/*", "/files/*", "/lineage/*", "!/lineage/*.json", "!/lineage/**/*.json"]
+		"run_worker_first": ["/session", "/wisp/", "/share/*", "/link/*", "/remote/*", "/files/*", "/lineage/*", "!/lineage/*.json", "!/lineage/**/*.json"]
 	},
 	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "wasmdroid" }],
 	"durable_objects": {
 		"bindings": [
 			{ "name": "ROOMS", "class_name": "ShareRoom" },
-			{ "name": "LINKS", "class_name": "LinkRoom" }
+			{ "name": "LINKS", "class_name": "LinkRoom" },
+			{ "name": "REMOTES", "class_name": "RemoteRoom" }
 		]
 	},
 	"migrations": [
 		{ "tag": "share-1", "new_sqlite_classes": ["ShareRoom"] },
-		{ "tag": "link-1", "new_sqlite_classes": ["LinkRoom"] }
+		{ "tag": "link-1", "new_sqlite_classes": ["LinkRoom"] },
+		{ "tag": "remote-1", "new_sqlite_classes": ["RemoteRoom"] }
 	],
 	"ratelimits": [
 		{ "name": "SHARE_MAKE", "namespace_id": "2001", "simple": { "limit": 5, "period": 60 } },
@@ -23,7 +25,9 @@
 		{ "name": "SHARE_BACK", "namespace_id": "2003", "simple": { "limit": 20, "period": 60 } },
 		{ "name": "LINK_OPEN", "namespace_id": "2004", "simple": { "limit": 5, "period": 60 } },
 		{ "name": "LINK_JOIN", "namespace_id": "2005", "simple": { "limit": 20, "period": 60 } },
-		{ "name": "LINK_BACK", "namespace_id": "2006", "simple": { "limit": 20, "period": 60 } }
+		{ "name": "LINK_BACK", "namespace_id": "2006", "simple": { "limit": 20, "period": 60 } },
+		{ "name": "REMOTE_OPEN", "namespace_id": "2007", "simple": { "limit": 5, "period": 60 } },
+		{ "name": "REMOTE_JOIN", "namespace_id": "2008", "simple": { "limit": 20, "period": 60 } }
 	],
 	"workers_dev": false,
 	"routes": [{ "pattern": "wasmdroid.dev", "custom_domain": true }]

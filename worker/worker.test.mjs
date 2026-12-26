@@ -582,7 +582,7 @@ const wrangler = (name) => {
 
 test("wrangler.jsonc runs the Worker first for /share/* and binds ROOMS, SHARE_MAKE, SHARE_JOIN, SHARE_BACK", () => {
 	const config = wrangler("wrangler.jsonc");
-	assert.deepEqual(config.assets.run_worker_first.filter((p) => p !== "/link/*"), ["/session", "/wisp/", "/share/*", "/files/*", "/lineage/*", "!/lineage/*.json", "!/lineage/**/*.json"]);
+	assert.deepEqual(config.assets.run_worker_first.filter((p) => p !== "/link/*" && p !== "/remote/*"), ["/session", "/wisp/", "/share/*", "/files/*", "/lineage/*", "!/lineage/*.json", "!/lineage/**/*.json"]);
 	assert.deepEqual(config.durable_objects.bindings[0], { name: "ROOMS", class_name: "ShareRoom" });
 	assert.deepEqual(config.migrations[0], { tag: "share-1", new_sqlite_classes: ["ShareRoom"] });
 	assert.deepEqual(config.ratelimits.filter((r) => r.name.startsWith("SHARE_")), [
@@ -792,13 +792,15 @@ test("wrangler.jsonc binds LINKS, the three limiters in their namespaces and the
 	const mod = await import("./worker.mjs");
 	assert.equal(typeof mod.LinkRoom, "function");
 	assert.equal(typeof mod.ShareRoom, "function");
+	assert.equal(typeof mod.RemoteRoom, "function");
 	for (const [name, ns] of [["wrangler.jsonc", "200"]]) {
 		const config = wrangler(name);
-		assert.deepEqual(config.assets.run_worker_first, ["/session", "/wisp/", "/share/*", "/link/*", "/files/*", "/lineage/*", "!/lineage/*.json", "!/lineage/**/*.json"], name);
-		assert.deepEqual(config.durable_objects, { bindings: [{ name: "ROOMS", class_name: "ShareRoom" }, { name: "LINKS", class_name: "LinkRoom" }] }, name);
+		assert.deepEqual(config.assets.run_worker_first, ["/session", "/wisp/", "/share/*", "/link/*", "/remote/*", "/files/*", "/lineage/*", "!/lineage/*.json", "!/lineage/**/*.json"], name);
+		assert.deepEqual(config.durable_objects, { bindings: [{ name: "ROOMS", class_name: "ShareRoom" }, { name: "LINKS", class_name: "LinkRoom" }, { name: "REMOTES", class_name: "RemoteRoom" }] }, name);
 		assert.deepEqual(config.migrations, [
 			{ tag: "share-1", new_sqlite_classes: ["ShareRoom"] },
 			{ tag: "link-1", new_sqlite_classes: ["LinkRoom"] },
+			{ tag: "remote-1", new_sqlite_classes: ["RemoteRoom"] },
 		], name);
 		assert.deepEqual(config.ratelimits, [
 			{ name: "SHARE_MAKE", namespace_id: `${ns}1`, simple: { limit: 5, period: 60 } },
@@ -807,6 +809,67 @@ test("wrangler.jsonc binds LINKS, the three limiters in their namespaces and the
 			{ name: "LINK_OPEN", namespace_id: `${ns}4`, simple: { limit: 5, period: 60 } },
 			{ name: "LINK_JOIN", namespace_id: `${ns}5`, simple: { limit: 20, period: 60 } },
 			{ name: "LINK_BACK", namespace_id: `${ns}6`, simple: { limit: 20, period: 60 } },
+			{ name: "REMOTE_OPEN", namespace_id: `${ns}7`, simple: { limit: 5, period: 60 } },
+			{ name: "REMOTE_JOIN", namespace_id: `${ns}8`, simple: { limit: 20, period: 60 } },
 		], name);
 	}
+});
+
+// --- /remote/ ---
+const CODE = "0123abcd";
+
+async function remote(target, { method = "GET", headers = {}, cookie = validCookie(), env = {}, success = true } = {}) {
+	const rooms = fakeRooms();
+	const limits = { REMOTE_OPEN: fakeLimit(success), REMOTE_JOIN: fakeLimit(success) };
+	const h = new Headers();
+	for (const [name, value] of Object.entries({ upgrade: "websocket", connection: "Upgrade", origin: SITE, ...headers })) if (value !== null) h.set(name, value);
+	if (cookie !== null) h.set("cookie", cookie);
+	const request = new Request(`${SITE}${target}`, { method, headers: h });
+	const res = await worker.fetch(request, { COOKIE_KEY, REMOTES: rooms, ...limits, ...env });
+	return { res, request, rooms, limits };
+}
+
+test("/remote/ refusals, none calling a room", async () => {
+	const host = `/remote/${CODE}?side=host`;
+	const cases = [
+		[403, host, { cookie: null }],
+		[403, host, { cookie: `wd=${mint(now() - 1)}` }],
+		[403, host, { headers: { origin: "https://evil.example" } }],
+		[403, host, { headers: { origin: "" } }],
+		[426, host, { headers: { upgrade: null, connection: null } }],
+		[426, host, { headers: { upgrade: "h2c" } }],
+		[405, host, { method: "POST" }],
+		[404, `/remote/${CODE.slice(1)}?side=host`, {}],
+		[503, `/remote/${ROOM}?side=guest`, { env: { REMOTE_JOIN: undefined } }],
+		[404, `/remote/${CODE}0?side=host`, {}],
+		[400, `/remote/${CODE}?side=send`, {}],
+		[400, `/remote/${CODE}`, {}],
+		[429, host, { success: false }],
+		[503, host, { env: { REMOTES: undefined } }],
+		[503, host, { env: { REMOTE_OPEN: undefined } }],
+	];
+	for (const [status, target, init] of cases) {
+		const what = `${status} ${target} ${JSON.stringify(init)}`;
+		const { res, rooms, limits } = await remote(target, init);
+		assert.equal(res.status, status, what);
+		assert.deepEqual(rooms.calls, [], what);
+		assert.equal(res.headers.get("x-wasmdroid"), "1", what);
+		const spent = Object.values(limits).flatMap((l) => l.keys).length;
+		assert.equal(spent, status === 429 ? 1 : 0, what);
+	}
+});
+
+test("/remote/ rate limits: host uses REMOTE_OPEN, guest REMOTE_JOIN, keyed by the cookie", async () => {
+	const value = mint(now() + 3600);
+	const sig = value.split(".")[1];
+	for (const [query, used] of [["side=host", "REMOTE_OPEN"], ["side=guest", "REMOTE_JOIN"]]) {
+		const { res, rooms, limits } = await remote(`/remote/${CODE}?${query}`, { cookie: `wd=${value}` });
+		assert.equal(res.status, 200, query);
+		for (const [name, limit] of Object.entries(limits)) assert.deepEqual(limit.keys, name === used ? [sig] : [], `${query} ${name}`);
+		assert.deepEqual(rooms.calls, [["id", CODE], ["fetch", `/remote/${CODE}?${query}`]], query);
+	}
+	// The full 32-hex room joins the same way.
+	const full = await remote(`/remote/${ROOM}?side=guest`);
+	assert.equal(full.res.status, 200);
+	assert.deepEqual(full.rooms.calls, [["id", ROOM], ["fetch", `/remote/${ROOM}?side=guest`]]);
 });

@@ -7,6 +7,7 @@
 // sees only the room id, never the link's secret it comes from, and keeps nothing.
 // /link/<room>: an AI link's room socket, passed to its Durable Object (link-room.mjs) after the link checks: the page
 // with the site's Origin and the cookie, the agent's program with no Origin at all (so no web page can be it).
+// /remote/<code>: a Remote Play room socket (remote-room.mjs), after the remote checks: both sides the site's pages.
 
 // The image: v1's name, or one named by its image id, so that two releases' images can share the bucket.
 const IMAGE_PATH = /^\/files\/(distros\/android(?:-[0-9a-f]{16})?\.erofs)$/;
@@ -207,6 +208,32 @@ export async function linkRefusal(request, env) {
 	return null;
 }
 
+/** The room id of a /remote/ path (a Remote Play code or room), else null. */
+export function remoteRoomOf(pathname) {
+	return /^\/remote\/([0-9a-f]{8}|[0-9a-f]{32})$/.exec(pathname)?.[1] ?? null;
+}
+
+/**
+ * A refusal for a /remote/ request, else null. Both peers are the site's own pages (Origin and cookie, like
+ * /share/); side=host may open 5 and side=guest join 20 times a minute, per session.
+ */
+export async function remoteRefusal(request, env) {
+	const method = request.method;
+	if (method !== "GET") return fail(405, "GET only", method, { allow: "GET" });
+	if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") return fail(426, "websocket only", method);
+	const url = new URL(request.url);
+	if (request.headers.get("origin") !== url.origin) return fail(403, "forbidden", method);
+	const session = await sessionOf(request, env);
+	if (!session) return fail(403, "forbidden", method);
+	if (!remoteRoomOf(url.pathname)) return fail(404, "not found", method);
+	const side = url.searchParams.get("side");
+	if (side !== "host" && side !== "guest") return fail(400, "bad side", method);
+	const limit = side === "host" ? env.REMOTE_OPEN : env.REMOTE_JOIN;
+	if (!env.REMOTES || !limit) return fail(503, "unavailable", method);
+	if (!(await limit.limit({ key: session })).success) return fail(429, "too many", method);
+	return null;
+}
+
 /** Files that need the cookie: the image, and everything under /lineage except json. */
 function needsSession(pathname) {
 	return pathname.startsWith("/files/") || (pathname.startsWith("/lineage/") && !pathname.endsWith(".json"));
@@ -282,6 +309,9 @@ export default {
 		if (pathname.startsWith("/link/")) {
 			return (await linkRefusal(request, env)) ?? env.LINKS.get(env.LINKS.idFromName(linkRoomOf(pathname))).fetch(request);
 		}
+		if (pathname.startsWith("/remote/")) {
+			return (await remoteRefusal(request, env)) ?? env.REMOTES.get(env.REMOTES.idFromName(remoteRoomOf(pathname))).fetch(request);
+		}
 		if (method !== "GET" && method !== "HEAD") return fail(405, "GET or HEAD only", method, { allow: "GET, HEAD" });
 		if (needsSession(pathname) && !(await hasSession(request, env))) return fail(403, "forbidden", method);
 		const key = keyFor(pathname);
@@ -333,3 +363,4 @@ export default {
 
 export { ShareRoom } from "./share-room.mjs";
 export { LinkRoom } from "./link-room.mjs";
+export { RemoteRoom } from "./remote-room.mjs";
