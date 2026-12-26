@@ -22,7 +22,7 @@ SERVE=${WASMDROID_IMAGE_DIR:?a folder with android.erofs and android.id}
 SITE=${SITE_DIR:-$R/site/dist} # env override: where the site is assembled
 TEST_KEY=1x00000000000000000000AA
 TURNSTILE_KEY=${TURNSTILE_KEY:-$TEST_KEY} # env override: the real site key for a deploy build (public)
-DISTRO_URL=${DISTRO_URL:-/files/distros/android.erofs} # env override: the image's path on the site (a deploy names it by image id)
+DISTRO_URL=${DISTRO_URL:-/files/distros/android.erofs} # env override: the image's URL as the page loads it (KW_ANDROID_DISTRO_URL). Same-origin by default: on Vercel, vercel.json rewrites this path to the wasmdroid release asset; a cross-origin URL would need CORS + Cross-Origin-Resource-Policy from its host.
 TURNSTILE_TEST=; [ "$TURNSTILE_KEY" != "$TEST_KEY" ] || TURNSTILE_TEST=1
 KERNEL_SHA=${WASMDROID_ANDROID_KERNEL_SHA256:-$(tr -d '[:space:]' <"$R/site/android-kernel.sha256")} # env override or the file
 PREV_SITE=${PREV_SITE:-} # env override: the previous deploy folder, whose kept releases the site keeps
@@ -50,9 +50,13 @@ echo "built; log $log"
 # The vite build emits android-release.json only when the android page has a build (scripts/kernel.ts
 # androidSource): with an input missing or KW_GL=0 it is null, the build still succeeds, and
 # assemble-site would fail without the reason. Name it here, from the log's own line.
-[ -f "$T/web/.output/public/android-release.json" ] || { echo "build-site.sh: the vite build emitted no android-release.json (the kernel log says why):" >&2; grep "\[kernel\] android page" "$log" >&2 || true; exit 1; }
+# Nitro's preset chooses the output folder: node -> web/.output/public, vercel -> web/.vercel/output/static
+# (vite.config.ts picks the vercel preset when VERCEL is in the env, which every Vercel build sets).
+OUT=$T/web/.output/public
+[ -f "$OUT/android-release.json" ] || OUT=$T/web/.vercel/output/static
+[ -f "$OUT/android-release.json" ] || { echo "build-site.sh: the vite build emitted no android-release.json in $T/web/.output/public or $T/web/.vercel/output/static (the kernel log says why):" >&2; grep "\[kernel\] android page" "$log" >&2 || true; exit 1; }
 PREV_SITE=$PREV_SITE RELEASE_DATE=${RELEASE_DATE:-} RELAY_DIR=$R/relay RELAY_BIN_DIR=$RELAY_BIN_DIR \
-	node "$R/site/assemble-site.mjs" "$T/web/.output/public" "$SITE" "$KERNEL"
+	node "$R/site/assemble-site.mjs" "$OUT" "$SITE" "$KERNEL"
 [ "$(shasum -a 256 "$SITE/$RELEASE/_android/unkernel.wasm" | cut -d' ' -f1)" = "$KERNEL_SHA" ] || { echo "build-site.sh: the site's kernel differs" >&2; exit 1; }
 [ -z "$(find "$SITE" -size +25M)" ] || { echo "build-site.sh: a file over 25 MiB in the site" >&2; exit 1; }
 # The kernels (binary) hold the string "mirror.unkernel.dev" as compiled-in data; the page text must not name them.
@@ -61,7 +65,7 @@ if [ -n "$REMAP_JSON" ]; then
 	node "$R/site/check-remap.mjs" "$SITE/$RELEASE" "$REMAP_JSON" || { echo "build-site.sh: the site does not carry the chunk map $REMAP_JSON" >&2; exit 1; }
 fi
 # The release's build facts against the files themselves (as unkernel/web/scripts/kernel.ts reads them), and / against the latest.
-node --input-type=module - "$SITE" "$RELEASE" "$KERNEL" "$SERVE/android.erofs" "$T/web/.output/public/android-release.json" <<'EOF' || { echo "build-site.sh: releases.json does not name this build" >&2; exit 1; }
+node --input-type=module - "$SITE" "$RELEASE" "$KERNEL" "$SERVE/android.erofs" "$OUT/android-release.json" <<'EOF' || { echo "build-site.sh: releases.json does not name this build" >&2; exit 1; }
 const { createHash } = await import("node:crypto");
 const { createReadStream, existsSync, readFileSync, readdirSync } = await import("node:fs");
 const path = await import("node:path");
