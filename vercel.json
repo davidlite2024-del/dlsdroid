@@ -1,4 +1,6 @@
 {
+	"buildCommand": "bash deploy/vercel-build.sh",
+	"outputDirectory": "site/dist",
 	"headers": [
 		{
 			"source": "/(.*)",
