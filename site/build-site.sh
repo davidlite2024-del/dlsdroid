@@ -50,11 +50,15 @@ echo "built; log $log"
 # The vite build emits android-release.json only when the android page has a build (scripts/kernel.ts
 # androidSource): with an input missing or KW_GL=0 it is null, the build still succeeds, and
 # assemble-site would fail without the reason. Name it here, from the log's own line.
-# Nitro's preset chooses the output folder: node -> web/.output/public, vercel -> web/.vercel/output/static
-# (vite.config.ts picks the vercel preset when VERCEL is in the env, which every Vercel build sets).
-OUT=$T/web/.output/public
-[ -f "$OUT/android-release.json" ] || OUT=$T/web/.vercel/output/static
-[ -f "$OUT/android-release.json" ] || { echo "build-site.sh: the vite build emitted no android-release.json in $T/web/.output/public or $T/web/.vercel/output/static (the kernel log says why):" >&2; grep "\[kernel\] android page" "$log" >&2 || true; exit 1; }
+# Nitro's preset chooses the output folder: node -> web/.output/public; vercel -> web/.vercel/output/static
+# with the release folder inside it (on that preset Nitro's publicDir carries the base, so the emitted
+# android-release.json and android.html sit in static/<release>/). vite.config.ts picks the vercel preset
+# when VERCEL is in the env, which every Vercel build sets.
+OUT=
+for cand in "$T/web/.output/public" "$T/web/.vercel/output/static/$RELEASE" "$T/web/.vercel/output/static"; do
+	[ -f "$cand/android-release.json" ] && { OUT=$cand; break; }
+done
+[ -n "$OUT" ] || { echo "build-site.sh: the vite build emitted no android-release.json in $T/web/.output/public, $T/web/.vercel/output/static/$RELEASE or $T/web/.vercel/output/static (the kernel log says why):" >&2; grep "\[kernel\] android page" "$log" >&2 || true; exit 1; }
 PREV_SITE=$PREV_SITE RELEASE_DATE=${RELEASE_DATE:-} RELAY_DIR=$R/relay RELAY_BIN_DIR=$RELAY_BIN_DIR \
 	node "$R/site/assemble-site.mjs" "$OUT" "$SITE" "$KERNEL"
 [ "$(shasum -a 256 "$SITE/$RELEASE/_android/unkernel.wasm" | cut -d' ' -f1)" = "$KERNEL_SHA" ] || { echo "build-site.sh: the site's kernel differs" >&2; exit 1; }
