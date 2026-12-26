@@ -1,22 +1,19 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/wasmdroid-header-dark.svg">
-    <img src="docs/wasmdroid-header-light.svg" width="549" alt="wasmdroid">
-  </picture>
-</h1>
+<h1 align="center">DLS Droid</h1>
 
-<p align="center">Real Android in a browser tab, for your apps and for your AI agent.</p>
+<p align="center">Real Android in a browser tab, for your apps and for your AI agent — with a first-launch setup wizard, Remote Play to a phone, a physical phone over USB, custom images and an installable PWA.</p>
+
+<p align="center"><b>DLS Droid</b> is an extended fork of <a href="https://github.com/Aditya1404Sal/wasmdroid">wasmdroid</a> by Aditya Salunkhe (MIT / GPL-2.0): the same Android-in-a-tab, grown with the additions below. The original project lives at <a href="https://github.com/Aditya1404Sal/wasmdroid">github.com/Aditya1404Sal/wasmdroid</a> and runs live at <a href="https://wasmdroid.dev">wasmdroid.dev</a>.</p>
 
 <p align="center">
-  <a href="https://wasmdroid.dev"><img src="https://img.shields.io/badge/Try_it_live-wasmdroid.dev-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Try it live: wasmdroid.dev"></a>
+  <a href="https://wasmdroid.dev"><img src="https://img.shields.io/badge/Original_live_demo-wasmdroid.dev-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Original live demo: wasmdroid.dev"></a>
+  <a href="#whats-new-in-dls-droid"><img src="https://img.shields.io/badge/What's_new-DLS_Droid_additions-1f2328?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Docs: what's new in DLS Droid"></a>
   <a href="#how-it-works"><img src="https://img.shields.io/badge/Docs-how_it_works-1f2328?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Docs: how it works"></a>
-  <a href="https://github.com/Aditya1404Sal/wasmdroid/releases"><img src="https://img.shields.io/github/v/release/Aditya1404Sal/wasmdroid?filter=v*&sort=semver&label=Releases&style=for-the-badge&logo=github" alt="Releases"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aditya1404Sal/wasmdroid/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Aditya1404Sal/wasmdroid/ci.yml?branch=main&label=CI&style=flat-square" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Aditya1404Sal/wasmdroid?style=flat-square" alt="License"></a>
-  <a href="https://github.com/Aditya1404Sal/wasmdroid/stargazers"><img src="https://img.shields.io/github/stars/Aditya1404Sal/wasmdroid?style=flat-square" alt="Stars"></a>
+  <a href="https://github.com/davidlite2024-del/dlsdroid/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/davidlite2024-del/dlsdroid/ci.yml?branch=main&label=CI&style=flat-square" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/davidlite2024-del/dlsdroid?style=flat-square" alt="License"></a>
+  <a href="https://github.com/davidlite2024-del/dlsdroid/stargazers"><img src="https://img.shields.io/github/stars/davidlite2024-del/dlsdroid?style=flat-square" alt="Stars"></a>
   <a href="#features"><img src="https://img.shields.io/badge/Android-15_%7C_16_%7C_17-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 15, 16 and 17"></a>
   <a href="#how-it-works"><img src="https://img.shields.io/badge/runs_on-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white" alt="Runs on WebAssembly"></a>
   <a href="relay/README.md#ai-agents"><img src="https://img.shields.io/badge/agents-MCP-1f2328?style=flat-square" alt="Agents over MCP"></a>
@@ -43,9 +40,113 @@
       </p>
     </td>
   </tr>
-</table>
 
-## Quick start
+## Overview
+
+DLS Droid runs a real Android phone (LineageOS 22.2 / 23.2 / 24 on Android 15, 16 and 17) entirely in a browser
+tab: the Linux kernel is compiled to WebAssembly, the arm64 system runs on unkernel's JIT, and the screen is drawn
+by a WebGL2 renderer on your own device. There is no server-side rendering and no phone in a data center — your
+apps, files and saved phones stay in this browser (OPFS), and every download is checked by SHA-256.
+
+DLS Droid is a fork of [wasmdroid](https://github.com/Aditya1404Sal/wasmdroid) by Aditya Salunkhe. It keeps
+wasmdroid's base — the phones, the apps, Debug and adb, AI agents over MCP, saved and shared phones
+([Features](#features)) — and adds a setup wizard, a versions registry with custom images, Remote Play from a PC to
+a phone, a Developer Mode with a WebUSB lane to a physical phone, and an installable PWA (details in
+[What's New in DLS Droid](#whats-new-in-dls-droid)).
+
+The upstream project: [github.com/Aditya1404Sal/wasmdroid](https://github.com/Aditya1404Sal/wasmdroid) · its live
+demo: <https://wasmdroid.dev>
+
+## What's New in DLS Droid
+
+### Setup Wizard
+
+The first visit opens a three-step sheet (reopen it any time from Settings → *Set up again*). Choices are kept in
+this browser under `wasmdroid.*` keys; *Cancel and exit* closes the wizard and leaves the landing page usable with
+the defaults.
+
+1. **Check this device** — reads only what this browser reports (nothing is sent anywhere): cross-origin isolation
+   (`SharedArrayBuffer`), WebGL2, JSPI (`WebAssembly.Suspending`), CPU threads, device memory and the WebGL2 GPU
+   renderer. Each check is ✓ optimal, — may lag, or ✕ critical. A critical verdict asks you to tick
+   *I understand the risks* before continuing.
+2. **Personalize** —
+   - Android version, from the build's `versions.json` registry (15, 16 and 17 are built; 11 and 12 are listed as
+     "not built yet" until their images exist);
+   - an optional custom image URL (below);
+   - CPU profile: **2, 4 or 8** — 2 boots fresh only, without a saved snapshot;
+   - phone memory (RAM): **1024, 1536 or 2048 MiB** for a fresh boot (a restored phone keeps its snapshot's memory);
+   - internet on or off (through the Wisp relay chosen in Settings, or no network at all);
+   - the guest battery's source: this device's real charge, or 100% on mains;
+   - Developer Mode (below).
+3. **Install** — *Install and start* writes every choice and, on the first launch, reloads the page so the boot
+   takes them.
+
+### Multiple versions and custom images
+
+Every build writes **`versions.json`** beside `android-release.json`: the default version plus, per version, its
+id, label, LineageOS release, availability, image (`url`, `sha256`, `size`, `format`), snapshot facts and the
+recommended CPUs/memory. The wizard reads it (a missing or broken file falls back to the build's own list), and the
+site assembly ships it no-cache, so a new registry is picked up at once.
+
+With a **custom image URL** the page boots your own erofs or ext4 system image instead of the served one. The
+first 64 KiB are sniffed — erofs magic at offset 0, ext4 magic `0xEF53` at 0x38 — and anything else (qcow2, raw
+disks) is refused with the reason. The image is range-read over HTTP(S) and always **cold-boots** (about a minute;
+no snapshot is restored). A phone saved from a custom image does not continue on a standard page: its build
+identity is its own.
+
+### Remote Play (PC → phone)
+
+Settings → **Remote Play** turns the PC page into a host: a WebRTC video track streams the phone's screen canvas
+(taken only when you accept), and a data channel carries the phone's finger, wheel and keys back. Pair by QR code,
+by copyable link, or by the short 8-hex code read aloud.
+
+- The link's secret lives only after the `#` in the URL. Both sides derive the room and the two check words from
+  it (HKDF-SHA256 under DLS-specific names; the words come from the peers' ECDSA P-256 certificate fingerprints).
+  The PC shows its two words and the phone shows two words too — accept only if they match. With only a code there
+  are no words: the host's Accept is the consent.
+- Signaling is a small WebSocket room protocol (`offer` / `answer` / `ice` / `bye`, rooms expire after 10 minutes)
+  — no media server and no third-party video service; the stream itself is peer-to-peer. The included Worker
+  (`worker/`) or `local/serve-local.mjs` implements the rooms; a static deployment names one with
+  `VITE_REMOTE_SIGNALING_URL` (see [Deploy to Vercel](#deploy-to-vercel)) or with the per-browser field in the
+  sheet.
+- On a phone browser the same tile is the guest side instead: *Connect to a PC* (code or link, then a full-screen
+  stage with touch and Back/Home/Apps), or *Run locally on this phone*.
+
+### Developer Mode and WebUSB [BETA]
+
+Developer Mode is off for everyday use. Turning it on (wizard step 2, or the switch in Settings → Phone) adds three
+tabs to Debug:
+
+- **Terminal** — the root shell in the phone (the wide panel, or the line console on a narrow window);
+- **Install APK** — pick a `.apk` / `.apks` / `.xapk` / `.apkm` this browser already holds and install it into the
+  phone in this tab;
+- **USB phone [BETA]** — a physical Android phone over WebUSB/WebADB. The `@yume-chan/adb` client loads as a lazy
+  chunk only when you connect (Chrome on a computer); the ADB keypair stays in `localStorage`
+  (`wasmdroid.usb-key`), so the phone's *allow this computer* answer persists. **Live View** polls
+  `screencap -p` into a canvas and sends taps/swipes back with `input`; **Clone an app** pulls the app's base (and
+  split) APKs off the cabled phone (`pm path` + sync read) and installs them into the phone in this tab.
+
+> USB (WebADB) is beta. A cabled phone is driven over ADB from this tab: wrong commands can break its software or
+> lose its data. The authors of DLS Droid are not responsible for damage to a phone's software or loss of data from
+> ADB work.
+
+### PWA
+
+DLS Droid is installable: `manifest.webmanifest` (standalone display, DLS Droid name and icons) plus a service
+worker scoped to the release folder that caches **only this build's hashed assets**
+(`/<release>/assets/*.{js,mjs,css,woff2,svg,png,ico}`). The page, `versions.json`, the system image and the kernel
+always come from the network, so a new build is never served stale. The `Cross-Origin-Opener-Policy: same-origin`
+and `Cross-Origin-Embedder-Policy: require-corp` headers the page needs for `SharedArrayBuffer` are unchanged
+(the site's generated `_headers` on Workers, `vercel.json` on Vercel), installed or not.
+
+## Quick Start
+
+1. Open a DLS Droid deployment — or the original at [wasmdroid.dev](https://wasmdroid.dev) to compare. The first
+   visit runs the [setup wizard](#setup-wizard); then press **Start**.
+2. Use the phone: drop an `.apk` (or an app bundle) to install it, open the root terminal and Debug, and save the
+   phone in this browser or download it as a file.
+
+Once it runs, the everyday flows are the same as upstream's:
 
 | Test an app | Connect an AI agent |
 | --- | --- |
@@ -63,6 +164,100 @@ irm https://wasmdroid.dev/agent.ps1 | iex
 
 </details>
 
+### Run a release locally (no build)
+
+```
+git clone https://github.com/davidlite2024-del/dlsdroid
+cd dlsdroid
+node local/run.mjs
+```
+
+Then open <http://127.0.0.1:8497> (Ctrl+C stops it). This serves an upstream release build — Android 17 only, an
+earlier release without the AI link, Lite or the smaller screens; see [Run it locally](#run-it-locally).
+
+### Run from source (development build)
+
+```
+git clone https://github.com/davidlite2024-del/dlsdroid
+cd dlsdroid
+git submodule update --init unkernel
+corepack pnpm --dir unkernel/web install
+corepack pnpm --dir unkernel/web dev
+```
+
+The dev server needs the kernel build: set `KW_KERNEL`, `KW_DISTROS` and `KW_GL` (see
+[Build and deploy](CONTRIBUTING.md#build-and-deploy-outline)), or let it fetch the unkernel release. Open the
+printed `/android.html` URL. After `site/build-site.sh`, `node local/serve-local.mjs` serves the built site —
+Worker rooms included — on <http://127.0.0.1:8497>.
+
+## Deploy to Vercel
+
+DLS Droid is a static site: build `site/dist` once, then host that folder. The page needs the COOP/COEP headers
+(below) and, for Remote Play pairing, a signaling endpoint.
+
+### 1. Build the static site
+
+`site/build-site.sh` builds the page from `./unkernel` and assembles `site/dist` (the release folder `/<id>/`,
+`/index.html`, `/releases.json`, `_headers`). It takes its inputs from the environment (full outline in
+[CONTRIBUTING.md](CONTRIBUTING.md#build-and-deploy-outline)):
+
+| Variable | Names |
+| --- | --- |
+| `WASMDROID_ANDROID_KERNEL` | the built Android kernel bundle (`android-wasmdroid.wasm`) |
+| `WASMDROID_IMAGE_DIR` | a folder with `android.erofs` and `android.id` |
+| `KW_KERNEL`, `KW_DISTROS`, `KW_GL` | the default kernel bundle, the distros folder, the GL build |
+| `RELAY_BIN_DIR` | the relay programs and their `SHA256SUMS` (`relay/build.sh OUT`) |
+| `KW_WISP` (optional) | the Wisp server the phone's internet uses |
+| `PREV_SITE` (optional) | the previous deploy folder, whose kept releases the site keeps |
+
+### 2. Create the Vercel project
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | the repository root — so the committed `vercel.json` is read |
+| Output Directory | `site/dist` |
+| Framework Preset | Other |
+| Build Command | empty when `site/dist` is built beforehand, or the `site/build-site.sh` invocation with the variables above as project environment variables |
+
+Equivalently, deploy the built folder directly:
+
+```
+cp vercel.json site/dist/
+cd site/dist && vercel --prod
+```
+
+The committed [`vercel.json`](vercel.json) sets the two headers on every path:
+
+```json
+{
+	"headers": [
+		{
+			"source": "/(.*)",
+			"headers": [
+				{ "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+				{ "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
+			]
+		}
+	]
+}
+```
+
+> Do not drop these headers: without cross-origin isolation the browser withholds `SharedArrayBuffer` and the
+> kernel cannot start. (On the Workers deployment the same headers come from the site's generated `_headers`.)
+
+### 3. Remote Play signaling
+
+A pure static host has no signaling rooms, and pairing needs one. Two ways to name it:
+
+- **Build-time (every visitor):** set the project environment variable
+  `VITE_REMOTE_SIGNALING_URL=wss://<your-signaling-host>/remote` and rebuild.
+- **Per browser:** Remote Play sheet → *Signaling server* field (kept in `localStorage` as
+  `wasmdroid.remote-signaling`); empty means "this site's own rooms".
+
+The signaling server is the `/remote/` rooms of the included Worker in [`worker/`](worker/) — deploy it with
+`cd worker && wrangler deploy` — or `node local/serve-local.mjs` for a LAN test, or any compatible `wss://`
+endpoint speaking the room protocol. Without one, Remote Play cannot pair; everything else works without it.
+
 ## New in v12
 
 - **The AI link:** AI, beside Debug. Turn on Let an AI use this phone, give the AI the link, and it drives the phone
@@ -78,7 +273,6 @@ irm https://wasmdroid.dev/agent.ps1 | iex
 - **Smaller phones:** 720p and 480p, on Android 15, 16 and 17: about 4 % and 7 % less memory than 1080p.
 - **Android 17 Lite:** 1.5 GB for Android, 480p and 4 CPUs. It runs your apps, microG and Aurora Store too.
 - **Older releases** stay at their own address, and each has a card in What's new.
-
 ## Features
 
 | | | |
@@ -224,7 +418,6 @@ irm https://wasmdroid.dev/agent.ps1 | iex
 <p align="center"><sub>The app drawer · Aurora Store · A website in Fennec through a private relay · Add files · the root terminal · the private relay guide</sub></p>
 
 </details>
-
 ## How it works
 
 Built on [unkernel](https://github.com/pithings/unkernel) by Pooya Parsa (@pi0): the Linux kernel compiled to
@@ -275,6 +468,16 @@ they talk over WebRTC data channels, encrypted: one for the agent's calls, one f
 the phone's internet, which then leaves through the AI's computer. There is no relay server for the link: as with Share,
 the two computers must connect directly.
 
+Remote Play follows the same pattern: an ECDSA P-256 certificate per peer, check words from the fingerprints under
+HKDF keys derived from the link secret (DLS-specific names), and the secret only in the URL fragment. The host
+captures its screen canvas only after Accept (30 fps); the guest's normalized touches, wheel steps and
+Back/Home/Apps keys return over the data channel. Rooms (`offer`/`answer`/`ice`/`bye`) live on the Worker's
+`/remote/` (10 minutes) or a compatible `wss://` server.
+
+The build also writes `versions.json` beside `android-release.json` (the default version; per version: image
+url/sha256/size/format, snapshot facts, recommended CPUs/memory). A custom image URL replaces the served distro
+with a range-read erofs/ext4 image and always cold-boots; the wizard sniffs the first 64 KiB before allowing it.
+
 ## Limits
 
 | | |
@@ -320,7 +523,6 @@ the two computers must connect directly.
   page's: the page offers it.
 
 </details>
-
 ## Run it locally
 
 wasmdroid also runs on your own computer, from the files of a GitHub release.
@@ -352,7 +554,12 @@ To build the page, the image or the phones yourself, see [Build and deploy](CONT
 
 ## Contributing
 
-[Contributing guide](CONTRIBUTING.md) · [Report a bug](https://github.com/Aditya1404Sal/wasmdroid/issues/new/choose) ·
+DLS Droid's additions sit alongside the wasmdroid base: pure helpers in `unkernel/web/src/dls-*.ts` and
+`remote-*.ts`, all UI strings in `unkernel/web/src/wasmdroid-text.ts`, components in
+`unkernel/web/src/components/android/`. Keep the `wasmdroid.*` storage keys, the OPFS folders and the `/v12/`
+release paths untouched — a renamed key loses visitors' saved phones and settings.
+
+[Contributing guide](CONTRIBUTING.md) · [Report a bug](https://github.com/davidlite2024-del/dlsdroid/issues/new/choose) ·
 [Security](SECURITY.md) · [Build and deploy](CONTRIBUTING.md#build-and-deploy-outline) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## Legal and license
@@ -367,3 +574,18 @@ modules that `relay/LICENSES.md` lists ([github.com/coder/websocket](https://git
 github.com/wlynxg/anet and golang.org/x/crypto, net, sys and time (BSD-3-Clause)), and the mascot. The `unkernel` submodule keeps its own licenses: GPL-2.0-or-later unless a file says otherwise,
 GPL-2.0-only for the Linux kernel patches, and MIT for the JavaScript SDK and the page (`js/`, `web/`).
 The Android images that the site serves, one per Android version, hold LineageOS and six F-Droid apps (Calculator, Notes and File Manager from Fossify, Etar, Fennec F-Droid and Aurora Store) and microG, each under its own license. [Legal](https://wasmdroid.dev/legal) lists the sources of each version.
+
+DLS Droid's own additions — the setup wizard, Remote Play, the WebUSB lane, the PWA worker and manifest, and this
+README — are MIT under this repository's license; new source files carry their SPDX MIT header. The `unkernel`
+submodule, the kernel and the Android images keep the licenses above.
+
+## Acknowledgements
+
+- **wasmdroid** — the original project this fork is built on, by **Aditya Salunkhe** and its contributors:
+  <https://github.com/Aditya1404Sal/wasmdroid> (live at <https://wasmdroid.dev>).
+- **unkernel** — the Linux kernel compiled to WebAssembly, by **Pooya Parsa (@pi0)** and its contributors:
+  <https://github.com/pithings/unkernel>. The Android port rides in the `./unkernel` submodule (branch
+  `wasmdroid/v12`); the submodule keeps its own licenses, as listed above.
+- **LineageOS**, **microG** and the F-Droid applications inside the system images, each under its own license (see
+  Legal).
+- **@yume-chan/adb** and **@yume-chan/adb-daemon-webusb** — the WebUSB ADB client behind the USB phone tab [BETA].

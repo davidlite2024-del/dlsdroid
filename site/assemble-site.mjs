@@ -176,6 +176,9 @@ for (const f of keep) {
 	cpSync(path.join(pub, f), to);
 }
 cpSync(path.join(pub, "legal.html"), path.join(dir, "legal.html"));
+// versions.json (the build's, beside android-release.json): the setup wizard reads it at runtime by a relative
+// fetch, which the filename scan above may miss, so it is copied by name (absent in a build without the wizard).
+if (existsSync(path.join(pub, "versions.json"))) cpSync(path.join(pub, "versions.json"), path.join(dir, "versions.json"));
 mkdirSync(path.join(dir, "_android"), { recursive: true });
 cpSync(kernel, path.join(dir, "_android/unkernel.wasm"));
 for (const r of kept) if (r.id !== rel.id) cpSync(path.join(prev, r.id), path.join(site, r.id), { recursive: true });
@@ -186,7 +189,7 @@ writeFileSync(path.join(site, "releases.json"), `${JSON.stringify(kept, null, "\
 for (const f of Object.keys(relayPins)) cpSync(path.join(relayDir, f), path.join(site, f));
 mkdirSync(path.join(site, "relay"), { recursive: true });
 for (const [, , name] of programs) cpSync(path.join(relayBin, name), path.join(site, "relay", name));
-const noCache = ["/", "/index.html", "/releases.json", "/legal", "/legal.html", ...kept.flatMap((r) => [r.path, `${r.path}index.html`])];
+const noCache = ["/", "/index.html", "/releases.json", "/legal", "/legal.html", ...kept.flatMap((r) => [r.path, `${r.path}index.html`, `${r.path}versions.json`])];
 writeFileSync(path.join(site, "_headers"),
 	"/*\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Embedder-Policy: require-corp\n  Cross-Origin-Resource-Policy: same-origin\n" +
 	noCache.map((p) => `${p}\n  Cache-Control: no-cache\n`).join("") +

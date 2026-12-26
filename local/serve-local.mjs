@@ -29,9 +29,10 @@ import { appendFileSync, createReadStream, existsSync, readFileSync, statSync } 
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Readable } from "node:stream";
-import worker, { roomOf, shareRefusal, linkRoomOf, linkRefusal } from "../worker/worker.mjs";
+import worker, { roomOf, shareRefusal, linkRoomOf, linkRefusal, remoteRoomOf, remoteRefusal } from "../worker/worker.mjs";
 import { Room, STALL_MS } from "../worker/share-room.mjs";
 import { Link } from "../worker/link-room.mjs";
+import { Remote } from "../worker/remote-room.mjs";
 import { fileBucket } from "../worker/file-bucket.mjs";
 import { acceptWisp } from "./wisp.mjs";
 
@@ -97,6 +98,8 @@ const allow = { limit: async () => ({ success: true }) };
 const shareEnv = { COOKIE_KEY, ROOMS: "serve-local", SHARE_MAKE: allow, SHARE_JOIN: allow, SHARE_BACK: allow };
 // AI links. LINKS only passes linkRefusal's check: each server's Links (serveLocal) take the request.
 const linkEnv = { COOKIE_KEY, LINKS: "serve-local", LINK_OPEN: allow, LINK_JOIN: allow, LINK_BACK: allow };
+// Remote Play. REMOTES only passes remoteRefusal's check: each server's Remotes (serveLocal) take the request.
+const remoteEnv = { COOKIE_KEY, REMOTES: "serve-local", REMOTE_OPEN: allow, REMOTE_JOIN: allow };
 
 function shareLog(id, side, what) {
 	if (SHARE_LOG) appendFileSync(SHARE_LOG, `${new Date().toISOString()} ${id.slice(0, 8)} ${side} ${what}\n`);
@@ -184,6 +187,14 @@ async function linkPlain(req, res, port) {
 	res.end(req.method === "HEAD" ? undefined : await r.text());
 }
 
+/** A /remote/ request without a WebSocket upgrade: the Worker's refusal (405 or 426). */
+async function remotePlain(req, res, port) {
+	const url = urlOn(req, port);
+	const r = (url && (await remoteRefusal(shareRequest(req, url), remoteEnv))) ?? new Response("websocket only\n", { status: 426 });
+	res.writeHead(r.status, Object.fromEntries(r.headers));
+	res.end(req.method === "HEAD" ? undefined : await r.text());
+}
+
 /** A /share/ request without a WebSocket upgrade: the Worker's refusal (405 or 426). */
 async function sharePlain(req, res, port) {
 	const url = urlOn(req, port);
@@ -210,6 +221,7 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 	const rooms = new Map(); // room id -> { room, tamper, helloDone, conns: Set<{ side, raw }> }
 	let nextRoom = {}; // /__share's join and tamper, for the next room a send opens
 	const links = new Map(); // room id -> { link, socks: Set, timers: Set }
+	const remotes = new Map(); // room code -> { remote, socks: Set, timers: Set }
 
 	async function openSession(req, res) {
 		if (req.method !== "POST") return reply(res, 405, "POST only\n", "text/plain; charset=utf-8", { allow: "POST" });
@@ -433,6 +445,69 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 		rec.link.connect(sock, { side, back, token: q.get("token") });
 	}
 
+	/** A Remote with no socket and no pending timer holds nothing: it goes. */
+	function dropIdleRemote(id, rec) {
+		if (!rec.socks.size && !rec.timers.size && remotes.get(id) === rec) remotes.delete(id);
+	}
+
+	function remoteOf(id) {
+		const known = remotes.get(id);
+		if (known) return known;
+		const rec = { remote: null, socks: new Set(), timers: new Set() };
+		rec.remote = new Remote({
+			now: () => Date.now(),
+			setTimer: (fn, ms) => {
+				const h = setTimeout(() => {
+					rec.timers.delete(h);
+					fn();
+					dropIdleRemote(id, rec);
+				}, ms);
+				rec.timers.add(h);
+				return h;
+			},
+			clearTimer: (h) => {
+				if (rec.timers.delete(h)) clearTimeout(h);
+			},
+		});
+		remotes.set(id, rec);
+		return rec;
+	}
+
+	function onRemoteMessage(rec, id, side, sock, buf) {
+		const text = buf.toString("utf8");
+		let msg = null;
+		try {
+			msg = JSON.parse(text);
+		} catch {}
+		shareLog(id, side, typeOf(msg));
+		rec.remote.message(sock, text);
+	}
+
+	/** A /remote/ upgrade: the Worker's checks, then its Remote's connect with the query's side. */
+	async function remoteUpgrade(req, raw, head) {
+		raw.on("error", () => {});
+		const url = urlOn(req, port);
+		const status = url ? (await remoteRefusal(shareRequest(req, url), remoteEnv))?.status : 400;
+		if (status) return refuseUpgrade(raw, status);
+		const accept = await acceptWebSocket();
+		if (raw.destroyed) return;
+		const id = remoteRoomOf(url.pathname), side = url.searchParams.get("side");
+		const rec = remoteOf(id);
+		shareLog(id, side, "connect");
+		const sock = {
+			send: (text) => ws.send(Buffer.from(text, "utf8")),
+			close: (code) => ws.close(code),
+		};
+		const ws = accept(req, raw, head, (buf) => onRemoteMessage(rec, id, side, sock, buf), () => {
+			rec.socks.delete(sock);
+			rec.remote.closed(sock);
+			dropIdleRemote(id, rec);
+		});
+		raw.on("end", () => raw.end());
+		rec.socks.add(sock);
+		rec.remote.connect(sock, side);
+	}
+
 	/** /__share: join and tamper wait for the next room a send opens; close drops that side's live sockets now. */
 	function shareControl(url, res) {
 		const next = { ...nextRoom };
@@ -462,7 +537,7 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 	// shouldUpgradeCallback sends it to the upgrade handler, which refuses it).
 	const upgrades = (req) => {
 		const p = urlOn(req, port)?.pathname;
-		return p === "/wisp/" || !!p?.startsWith("/share/") || !!p?.startsWith("/link/");
+		return p === "/wisp/" || !!p?.startsWith("/share/") || !!p?.startsWith("/link/") || !!p?.startsWith("/remote/");
 	};
 	const server = http.createServer({ shouldUpgradeCallback: upgrades }, async (req, res) => {
 		res.bytesSent = 0;
@@ -475,7 +550,7 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 		}
 		try {
 			const url = new URL(req.url, `http://${HOST}:${port}`);
-			if (!url.pathname.startsWith("/__") && !url.pathname.startsWith("/share/") && !url.pathname.startsWith("/link/")) {
+			if (!url.pathname.startsWith("/__") && !url.pathname.startsWith("/share/") && !url.pathname.startsWith("/link/") && !url.pathname.startsWith("/remote/")) {
 				if (!t0) t0 = Date.now();
 				const entry = { t: Date.now(), method: req.method, host: req.headers.host, url: req.url, range: req.headers.range ?? null, status: null };
 				res.on("close", () => { entry.status = res.statusCode; });
@@ -501,6 +576,7 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 			}
 			if (url.pathname.startsWith("/share/")) return await sharePlain(req, res, port);
 			if (url.pathname.startsWith("/link/")) return await linkPlain(req, res, port);
+			if (url.pathname.startsWith("/remote/")) return await remotePlain(req, res, port);
 			if (url.pathname === "/session" || url.pathname.startsWith("/lineage/") || url.pathname.startsWith("/files/")) return await sendWorker(req, res, url);
 			sendStatic(req, res, url.pathname);
 		} catch (e) {
@@ -520,6 +596,12 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 		if (urlOn(req, port)?.pathname.startsWith("/link/")) {
 			return linkUpgrade(req, socket, head).catch((e) => {
 				console.error(`serve-local: a /link/ upgrade failed (${e?.name ?? "error"})`);
+				socket.destroy();
+			});
+		}
+		if (urlOn(req, port)?.pathname.startsWith("/remote/")) {
+			return remoteUpgrade(req, socket, head).catch((e) => {
+				console.error(`serve-local: a /remote/ upgrade failed (${e?.name ?? "error"})`);
 				socket.destroy();
 			});
 		}
