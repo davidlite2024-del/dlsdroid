@@ -109,11 +109,12 @@ elif mode == "mindistro":    # mindistro <page.json> -> file size sha256 of the 
     if ds:
         d = min(ds, key=lambda d: d.get("size", 0))
         print(d["file"], d["size"], d["sha256"])
-elif mode == "zipfind":      # zipfind <zip> <suffix> <dest>: extract the first entry ending with suffix
+elif mode == "zipfind":      # zipfind <zip> <suffix> <dest>: extract the first entry matching suffix, at the zip's root or in a folder
     z = zipfile.ZipFile(sys.argv[2])
-    ms = [n for n in z.namelist() if n.endswith(sys.argv[3]) and not n.endswith("/")]
+    suf = sys.argv[3].lstrip("/")
+    ms = [n for n in z.namelist() if (n == suf or n.endswith("/" + suf)) and not n.endswith("/")]
     if not ms:
-        print("zipfind: no entry ending " + sys.argv[3], file=sys.stderr); sys.exit(3)
+        print("zipfind: no entry matching " + suf, file=sys.stderr); sys.exit(3)
     dest = Path(sys.argv[4]); dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(z.read(ms[0])); print(ms[0])
 elif mode == "kpins":        # kpins <relay.sh>: the SUMS block the script pins
