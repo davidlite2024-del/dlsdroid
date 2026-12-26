@@ -1,0 +1,163 @@
+diff --git a/web/src/android.css b/web/src/android.css
+index c93ae5b..cfbb8bc 100644
+--- a/web/src/android.css
++++ b/web/src/android.css
+@@ -1051,6 +1051,25 @@ button.files-hud { pointer-events: auto; cursor: pointer; }
+ }
+ /* iOS zooms into a field under 16 px when it takes the focus. */
+ @supports (-webkit-touch-callout: none) { #cpus { font-size: 16px; } }
++/* The first-launch setup (SetupWizard.tsx, a sheet dialog): the check list, the rows' URL field stretches with its
++   own line under the label, the summary wraps instead of running past the edge, and the risk tick is told apart. */
++.dls-setup-checks { margin: 6px 0; padding-left: 1.15em; list-style: disc; font-size: 13px; overflow-wrap: anywhere; }
++.dls-setup-checks li { margin-block: 3px; }
++.dls-setup-checks b { font-family: var(--font-mono); }
++.dls-setup-risks { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 13px; overflow-wrap: anywhere; }
++.dls-setup-risks input { flex: 0 0 auto; margin-top: 2px; }
++.dls-setup-personal .cc-card-row { flex-wrap: wrap; }
++.dls-setup-personal input[type="url"] { flex: 1 1 12rem; min-width: 0; }
++.dls-setup-summary { margin: 8px 0; padding-left: 1.15em; list-style: disc; overflow-wrap: anywhere; }
++.dls-setup-summary li { margin-block: 3px; }
++/* The Debug panel's USB phone tab (WebAdbPane.tsx): the clone row wraps, the package field shrinks instead of
++   pushing Clone off the edge, and the no-WebUSB note fits. */
++.dbg-webadb { display: flex; flex-direction: column; gap: 6px; }
++.dbg-webadb-clone { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
++.dbg-webadb-clone input { flex: 1 1 10rem; min-width: 0; }
++.dbg-webadb-clone .android-pop-note { flex: 1 1 100%; }
++.dbg-webadb-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
++.webadb-screen { display: block; max-width: 100%; height: auto; }
+ @media (max-width: 639.98px) {
+ 	#android[data-layout="stack"] :is(#android-settings, #files-sheet) {
+ 		position: fixed; left: 0; right: 0; bottom: 0; translate: none; width: auto; max-height: 80dvh;
+diff --git a/web/src/dls-webadb.ts b/web/src/dls-webadb.ts
+index 2e7c101..3d8a5a3 100644
+--- a/web/src/dls-webadb.ts
++++ b/web/src/dls-webadb.ts
+@@ -40,20 +40,38 @@ export interface WebAdbSession {
+ 	close(): Promise<void>;
+ }
+ 
+-/** The APK paths of `pm path <pkg>` output: `package:/data/app/…/base.apk=pkg` lines (split APKs included). */
++/**
++ * The APK paths of `pm path <pkg>` output: one `package:<path>` line per APK (split APKs included).
++ * Android 11 and later print no `=<pkg>` suffix (that form is `pm list packages -f`); a suffix is
++ * stripped only when what follows the last "=" holds no "/" (a package name, never a path tail).
++ */
+ export function apkPathsOf(text: string): string[] {
+ 	const out: string[] = [];
+ 	for (const line of text.split(/\r?\n/)) {
+ 		const t = line.trim();
+ 		if (!t.startsWith("package:")) continue;
+-		const eq = t.lastIndexOf("=");
+-		if (eq > "package:".length) out.push(t.slice("package:".length, eq));
++		let p = t.slice("package:".length).trim();
++		const eq = p.lastIndexOf("=");
++		if (eq > 0 && !p.slice(eq + 1).includes("/")) p = p.slice(0, eq);
++		if (p) out.push(p);
+ 	}
+ 	return out;
+ }
+ 
++/** The PNG inside a screencap's bytes, cut to its signature: the none protocol can mix shell noise around
++ * stdout on some ROMs (LineageOS 18.1 included), and createImageBitmap refuses a blob that starts with it. */
++export function pngBytesOf(bytes: Uint8Array): Uint8Array {
++	const SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
++	const limit = Math.min(bytes.length - SIG.length, 65536);
++	for (let i = 1; i <= limit; i++) {
++		if (SIG.every((b, j) => bytes[i + j] === b)) return bytes.slice(i);
++	}
++	return bytes;
++}
++
+ /** `pm path` output's paths as cloneable APK files, each named by its file name (base.apk, split_config…apk). */
+ export async function cloneApkFiles(session: Pick<WebAdbSession, "shell" | "pull">, pkg: string): Promise<File[]> {
++	if (!/^[A-Za-z0-9._]+$/.test(pkg)) throw new Error(`bad package name: ${pkg}`);
+ 	const paths = apkPathsOf(await session.shell(`pm path ${pkg}`));
+ 	if (!paths.length) throw new Error(`no APK paths for ${pkg}`);
+ 	const files: File[] = [];
+@@ -150,7 +168,7 @@ export async function connectWebAdb(): Promise<WebAdbSession> {
+ 		name: device.name,
+ 		shell,
+ 		async screencap() {
+-			const bytes = await adb.subprocess.noneProtocol.spawnWait("screencap -p");
++			const bytes = pngBytesOf(await adb.subprocess.noneProtocol.spawnWait("screencap -p"));
+ 			return new Blob([bytes.slice().buffer as ArrayBuffer], { type: "image/png" });
+ 		},
+ 		async tap(x, y) {
+diff --git a/web/test/dls-webadb.test.ts b/web/test/dls-webadb.test.ts
+new file mode 100644
+index 0000000..ae6655c
+--- /dev/null
++++ b/web/test/dls-webadb.test.ts
+@@ -0,0 +1,72 @@
++// SPDX-License-Identifier: MIT
++// Copyright (C) 2026 Aditya Salunkhe
++// The WebUSB pane's output parsers (src/dls-webadb.ts): `pm path` on Android 11+ has no `=<pkg>` suffix,
++// the older suffixed form keeps working, and paths with "=" in them survive. Cloning pulls those paths.
++//
++//   node --test web/test/dls-webadb.test.ts
++import test from "node:test";
++import assert from "node:assert/strict";
++import { apkPathsOf, cloneApkFiles, pngBytesOf } from "../src/dls-webadb.ts";
++
++test("Android 11+ pm path output (no =<pkg> suffix) yields its paths", () => {
++	assert.deepEqual(
++		apkPathsOf("package:/data/app/~~x/com.example-y/base.apk\r\npackage:/data/app/~~x/com.example-y/split_config.arm64_v8a.apk\r\n"),
++		["/data/app/~~x/com.example-y/base.apk", "/data/app/~~x/com.example-y/split_config.arm64_v8a.apk"],
++	);
++});
++
++test("the suffixed form (pm list packages -f style) still yields its paths", () => {
++	assert.deepEqual(
++		apkPathsOf("package:/data/app/com.example/base.apk=com.example\r\n"),
++		["/data/app/com.example/base.apk"],
++	);
++});
++
++test("a path containing = keeps everything past it", () => {
++	assert.deepEqual(apkPathsOf("package:/data/app/a=b/base.apk\n"), ["/data/app/a=b/base.apk"]);
++});
++
++test("empty and unrelated lines yield nothing", () => {
++	assert.deepEqual(apkPathsOf(""), []);
++	assert.deepEqual(apkPathsOf("Unknown package: com.example\n"), []);
++	assert.deepEqual(apkPathsOf("package:\n"), []);
++});
++
++test("cloneApkFiles pulls each pm path and names the file by its last segment", async () => {
++	const pulled: string[] = [];
++	const files = await cloneApkFiles(
++		{
++			shell: async () => "package:/data/app/x/base.apk\npackage:/data/app/x/split_config.en.apk\n",
++			pull: async (path: string) => {
++				pulled.push(path);
++				return new Uint8Array([1, 2, 3]);
++			},
++		},
++		"com.example",
++	);
++	assert.deepEqual(pulled, ["/data/app/x/base.apk", "/data/app/x/split_config.en.apk"]);
++	assert.deepEqual(files.map((f) => f.name), ["base.apk", "split_config.en.apk"]);
++	for (const f of files) assert.equal(f.size, 3);
++});
++
++test("pngBytesOf cuts shell noise before the PNG signature (older ROMs mix it into stdout)", () => {
++	const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
++	assert.deepEqual([...pngBytesOf(png)], [...png]);
++	const noisy = new Uint8Array([0x24, 0x20, ...png]);
++	assert.deepEqual([...pngBytesOf(noisy)], [...png]);
++	assert.deepEqual([...pngBytesOf(new Uint8Array([1, 2]))], [1, 2]);
++});
++
++test("cloneApkFiles refuses a package name with shell characters", async () => {
++	await assert.rejects(
++		cloneApkFiles({ shell: async () => "", pull: async () => new Uint8Array() }, "com.example; rm -rf /"),
++		/bad package name/,
++	);
++});
++
++test("cloneApkFiles refuses when pm path names no APK", async () => {
++	await assert.rejects(
++		cloneApkFiles({ shell: async () => "", pull: async () => new Uint8Array() }, "com.example"),
++		/no APK paths/,
++	);
++});

@@ -9,6 +9,10 @@
 		{
 			"source": "/session",
 			"destination": "/api/session"
+		},
+		{
+			"source": "/lineage/v12/:path*",
+			"destination": "https://wasmdroid.dev/lineage/v12/:path*"
 		}
 	],
 	"headers": [

@@ -153,6 +153,25 @@ log "initializing submodule unkernel"
 GIT_TERMINAL_PROMPT=0 git submodule update --init --recursive
 [ -f "$T/web/scripts/kernel.ts" ] || die "unkernel/web/scripts/kernel.ts is missing: the unkernel submodule did not initialize (git submodule update --init --recursive)"
 
+# --- 1a. the DLS incremental patch on the pinned unkernel --------------------------------------------
+# The fork's wasmdroid/v12 branch (the pinned gitlink) does not yet carry every DLS fix: the WebUSB
+# `pm path` Android 11 parsing, the screencap PNG trim and the setup/WebUSB pane CSS ride as a patch
+# this build applies onto the clean checkout (patches/unkernel-webadb-ui.patch). A patch that no
+# longer applies fails the build loudly instead of shipping without the fix. When the fork carries
+# these changes, bump the gitlink and delete the patch (and this step) together.
+PATCH="$R/patches/unkernel-webadb-ui.patch"
+if [ -f "$PATCH" ]; then
+	git -C "$T" apply --check "$PATCH" || die "patches/unkernel-webadb-ui.patch does not apply to unkernel $(git -C "$T" rev-parse --short HEAD): refresh the patch or bump the gitlink past it"
+	git -C "$T" apply "$PATCH" || die "applying patches/unkernel-webadb-ui.patch failed"
+	log "applied patches/unkernel-webadb-ui.patch onto unkernel $(git -C "$T" rev-parse --short HEAD)"
+fi
+
+# The saved-phone sets (/lineage/v12/**: sets.json, the per-look manifests and the full/data/diff files)
+# are not copied into this build: vercel.json rewrites /lineage/v12/:path* to the upstream wasmdroid
+# site (https://wasmdroid.dev), which serves the same tree this page was built for. A fresh build
+# otherwise ships no /lineage at all (assemble-site logs "0 set files at /lineage/") and every
+# restore 404s at /lineage/v12/<ver>/<res>/set.json before falling back to a fresh boot.
+
 # --- 2. the Android kernel (and the original build's facts) from the wasmdroid release -------------
 WD_TAG=${WASMDROID_RELEASE_TAG:-}
 [ -n "$WD_TAG" ] || WD_TAG=$(py get "$R/local/release.json" tag 2>/dev/null || true)
