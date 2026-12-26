@@ -5,10 +5,63 @@
 // fetch" before any response. This handler forwards Range (and If-Range) upstream, follows github.com's
 // redirect to its asset store server-side, and streams the 200/206 answer back same-origin - so no CORS
 // or Cross-Origin-Resource-Policy from github.com is needed under the page's COEP: require-corp.
+//
+// ?probe=1 answers a small JSON diagnostic instead of the image (upstream HEAD and a 256-byte Range, for
+// the pinned asset and for wasmdroid.dev's own copy): it exists so a broken delivery path can be told
+// apart from a broken page without a browser. It serves no guest bytes.
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+
 const DISTRO_URL =
 	"https://github.com/Aditya1404Sal/wasmdroid/releases/download/v0.0.1/android-25b3694716302df8.erofs";
+const UPSTREAMS = {
+	githubAsset: DISTRO_URL,
+	wasmdroidDev: "https://wasmdroid.dev/files/distros/android.erofs",
+};
 
 export const config = { maxDuration: 60 };
+
+const headOf = async (url) => {
+	const r = await fetch(url, { method: "HEAD", redirect: "follow" });
+	return {
+		status: r.status,
+		contentLength: r.headers.get("content-length"),
+		contentType: r.headers.get("content-type"),
+		acceptRanges: r.headers.get("accept-ranges"),
+		etag: r.headers.get("etag"),
+	};
+};
+
+const rangeOf = async (url) => {
+	const r = await fetch(url, { headers: { range: "bytes=0-255" }, redirect: "follow" });
+	const buf = new Uint8Array(await r.arrayBuffer());
+	return {
+		status: r.status,
+		contentRange: r.headers.get("content-range"),
+		contentLength: r.headers.get("content-length"),
+		bytes: buf.length,
+		headHex: [...buf.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""),
+	};
+};
+
+async function probe() {
+	const out = {};
+	for (const [name, url] of Object.entries(UPSTREAMS)) {
+		const one = {};
+		try {
+			one.head = await headOf(url);
+		} catch (e) {
+			one.head = { error: String(e?.message ?? e) };
+		}
+		try {
+			one.range = await rangeOf(url);
+		} catch (e) {
+			one.range = { error: String(e?.message ?? e) };
+		}
+		out[name] = one;
+	}
+	return out;
+}
 
 export default async function handler(req, res) {
 	res.setHeader("access-control-allow-origin", "*");
@@ -27,6 +80,13 @@ export default async function handler(req, res) {
 		res.setHeader("allow", "GET, HEAD, OPTIONS");
 		res.statusCode = 405;
 		return res.end();
+	}
+
+	const url = new URL(req.url ?? "/", "http://distro.invalid");
+	if (url.searchParams.has("probe")) {
+		res.statusCode = 200;
+		res.setHeader("content-type", "application/json; charset=utf-8");
+		return res.end(JSON.stringify(await probe()));
 	}
 
 	const headers = {};
@@ -50,11 +110,16 @@ export default async function handler(req, res) {
 	if (req.method === "HEAD" || !upstream.body) return res.end();
 
 	try {
-		for await (const chunk of upstream.body) {
-			if (!res.write(chunk)) await new Promise((resolve) => res.once("drain", resolve));
-		}
+		await pipeline(Readable.fromWeb(upstream.body), res);
 	} catch {
-		// The client went away mid-range; nothing useful can be sent on this response anymore.
+		// The client went away mid-range (or the upstream stream broke): if no headers went out yet the
+		// 502 below still can; after them, only destroying the response is left.
+		if (!res.headersSent) {
+			res.statusCode = 502;
+			res.setHeader("content-type", "text/plain; charset=utf-8");
+			res.end("distro proxy: upstream stream failed");
+		} else {
+			res.destroy();
+		}
 	}
-	return res.end();
 }
