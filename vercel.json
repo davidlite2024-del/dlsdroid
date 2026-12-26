@@ -5,6 +5,10 @@
 		{
 			"source": "/files/distros/android.erofs",
 			"destination": "https://github.com/Aditya1404Sal/wasmdroid/releases/download/v0.0.1/android-25b3694716302df8.erofs"
+		},
+		{
+			"source": "/session",
+			"destination": "/api/session"
 		}
 	],
 	"headers": [
